@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-23 21:54] - core_claim_plus
+- Restored `scripts/run.sh` to run the two-seed Qwen3-1.7B residual-disentanglement reproduction and all evaluation slices.
+- Expanded `scoring/scores.json` to include the declared hierarchy, orthogonality-gain, and probe-specificity metrics computed from the existing artifacts.
+- Re-ran compile, evaluation, train/test evaluation, and `python validate.py --compare`; all checks pass.
+
 ### [2026-06-23 21:34] - core_claim_plus
 - Continuation audit after milestone reset confirmed the implementation still qualifies as the paper's actual residual-disentanglement algorithm rather than a surrogate.
 - Re-ran the packaging and scoring checks: `python validate.py --compare` and standalone multi-artifact evaluation pass.

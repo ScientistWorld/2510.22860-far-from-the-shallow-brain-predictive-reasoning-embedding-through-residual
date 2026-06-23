@@ -62,6 +62,8 @@ Latest lightweight checks on 2026-06-23:
 - `python -m py_compile data/minimal_pairs.py eval/evaluate_residuals.py method/residual_disentanglement.py`
 - `python validate.py --compare`
 - `bash scripts/evaluate.sh checkpoints/residual_disentanglement/residual_results.json checkpoints/residual_disentanglement_seed21/residual_results.json`
+- `bash scripts/evaluate_train.sh checkpoints/residual_disentanglement/residual_results.json checkpoints/residual_disentanglement_seed21/residual_results.json`
+- `bash scripts/evaluate_test.sh checkpoints/residual_disentanglement/residual_results.json checkpoints/residual_disentanglement_seed21/residual_results.json`
 
 Current submission prepared at 2026-06-23 18:47 UTC:
 
@@ -74,6 +76,12 @@ Continuation audit at 2026-06-23 21:34 UTC:
 - Audited `method/`, `data/`, `eval/`, scripts, scoring docs, and environment files.
 - Confirmed `eval/` does not import `method/` and scores are computed from existing GPU-run artifacts rather than copied from the paper.
 - Restored the reset milestone to `core_claim_plus`; no implementation defect was found that would require rewriting working files.
+
+Packaging correction at 2026-06-23 21:54 UTC:
+
+- Restored `scripts/run.sh` to the two-seed residual-disentanglement reproduction job that produced `core_claim_plus`, followed by public, train-slice, and test-slice evaluation.
+- Expanded `eval/evaluate_residuals.py` so `scoring/scores.json` includes the full metric set declared in `scoring/reference.json` when those metrics are computable from existing artifacts.
+- Re-ran lightweight validation; `python validate.py --compare` passes.
 
 ## Remaining
 

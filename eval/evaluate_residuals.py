@@ -12,7 +12,7 @@ def _load(path: Path) -> dict:
         return json.load(handle)
 
 
-def _diag_and_offdiag(probe: dict[str, dict[str, float]]) -> tuple[float, float, float]:
+def _diag_and_offdiag(probe: dict[str, dict[str, float]]) -> tuple[float, float, float, float, float]:
     tasks = ["syntax", "meaning", "reasoning"]
     diag = []
     offdiag = []
@@ -24,7 +24,8 @@ def _diag_and_offdiag(probe: dict[str, dict[str, float]]) -> tuple[float, float,
                 offdiag.append(float(value))
     diag_mean = sum(diag) / len(diag) if diag else 0.0
     offdiag_mean = sum(offdiag) / len(offdiag) if offdiag else 0.0
-    return diag_mean, offdiag_mean, diag_mean - offdiag_mean
+    worst_gap = min(diag) - max(offdiag) if diag and offdiag else 0.0
+    return diag_mean, offdiag_mean, diag_mean - offdiag_mean, worst_gap, max(offdiag) if offdiag else 0.0
 
 
 def _evaluate_one(artifact: dict) -> dict:
@@ -32,7 +33,9 @@ def _evaluate_one(artifact: dict) -> dict:
     hierarchy_correct = int(layers["lexicon"] < layers["syntax"] < layers["meaning"] < layers["reasoning"])
     syntax_meaning_gap = layers["meaning"] - layers["syntax"]
     meaning_reasoning_gap = layers["reasoning"] - layers["meaning"]
-    _, _, specificity_gap = _diag_and_offdiag(artifact["feature_probe"])
+    matching_acc, cross_acc, specificity_gap, worst_gap, _ = _diag_and_offdiag(artifact["feature_probe"])
+    raw_mean = float(artifact["raw_offdiag_mean_abs_cosine"])
+    residual_mean = float(artifact["residual_offdiag_mean_abs_cosine"])
 
     return {
         "experiments": {
@@ -45,6 +48,7 @@ def _evaluate_one(artifact: dict) -> dict:
                         "hierarchy_correct": hierarchy_correct,
                         "syntax_meaning_gap": syntax_meaning_gap,
                         "meaning_reasoning_gap": meaning_reasoning_gap,
+                        "min_hierarchy_gap": min(syntax_meaning_gap, meaning_reasoning_gap),
                     }
                 }
             },
@@ -57,6 +61,8 @@ def _evaluate_one(artifact: dict) -> dict:
                     "residual_disentanglement": {
                         "offdiag_mean_abs_cosine": artifact["residual_offdiag_mean_abs_cosine"],
                         "offdiag_max_abs_cosine": artifact["residual_offdiag_max_abs_cosine"],
+                        "orthogonality_gain": raw_mean - residual_mean,
+                        "residual_to_raw_cosine_ratio": residual_mean / max(raw_mean, 1e-8),
                     },
                 }
             },
@@ -64,6 +70,9 @@ def _evaluate_one(artifact: dict) -> dict:
                 "results": {
                     "residual_disentanglement": {
                         "specificity_gap": specificity_gap,
+                        "matching_probe_accuracy": matching_acc,
+                        "cross_probe_accuracy": cross_acc,
+                        "worst_case_specificity_gap": worst_gap,
                     }
                 }
             },

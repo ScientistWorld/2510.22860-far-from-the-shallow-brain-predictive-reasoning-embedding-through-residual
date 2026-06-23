@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited packaging paths and made run scripts resolve the repo root from their own location; public download sources and validate.py pass."
+notes: "Core claim plus is complete. Restored run.sh to the two-seed residual-disentanglement reproduction, expanded scores.json metrics, and validate.py --compare passes."
