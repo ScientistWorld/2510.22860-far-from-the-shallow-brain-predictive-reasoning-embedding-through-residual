@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-23 22:07] - core_claim_plus
+- Final verification confirmed the workspace remains at `core_claim_plus`.
+- Rechecked method/problem separation, download URLs, evaluator artifact handling, train/test scoring slices, and `python validate.py --compare`.
+- Regenerated `scoring/scores.json` from the packaged two-seed artifacts; no additional reproduction jobs were needed.
+
 ### [2026-06-23 22:04] - core_claim_plus
 - Audited the completed reproduction with two subagents and a local validation pass.
 - Fixed `scripts/baseline.sh` so it forwards the requested artifact to `scripts/evaluate.sh`.
