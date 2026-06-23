@@ -27,16 +27,7 @@ def _diag_and_offdiag(probe: dict[str, dict[str, float]]) -> tuple[float, float,
     return diag_mean, offdiag_mean, diag_mean - offdiag_mean
 
 
-def _method_name(artifact: dict, index: int) -> str:
-    if index == 0:
-        return "residual_disentanglement"
-    seed = artifact.get("seed")
-    if seed is None:
-        return f"residual_disentanglement_run{index + 1}"
-    return f"residual_disentanglement_seed{seed}"
-
-
-def _evaluate_one(artifact: dict, method_name: str) -> dict:
+def _evaluate_one(artifact: dict) -> dict:
     layers = artifact["layers"]
     hierarchy_correct = int(layers["lexicon"] < layers["syntax"] < layers["meaning"] < layers["reasoning"])
     syntax_meaning_gap = layers["meaning"] - layers["syntax"]
@@ -47,7 +38,7 @@ def _evaluate_one(artifact: dict, method_name: str) -> dict:
         "experiments": {
             "scaled_qwen_layer_hierarchy": {
                 "results": {
-                    method_name: {
+                    "residual_disentanglement": {
                         "syntax_layer": layers["syntax"],
                         "meaning_layer": layers["meaning"],
                         "reasoning_layer": layers["reasoning"],
@@ -59,11 +50,11 @@ def _evaluate_one(artifact: dict, method_name: str) -> dict:
             },
             "residual_orthogonality": {
                 "results": {
-                    f"raw_hidden_states_{method_name}": {
+                    "raw_hidden_states": {
                         "offdiag_mean_abs_cosine": artifact["raw_offdiag_mean_abs_cosine"],
                         "offdiag_max_abs_cosine": artifact["raw_offdiag_max_abs_cosine"],
                     },
-                    method_name: {
+                    "residual_disentanglement": {
                         "offdiag_mean_abs_cosine": artifact["residual_offdiag_mean_abs_cosine"],
                         "offdiag_max_abs_cosine": artifact["residual_offdiag_max_abs_cosine"],
                     },
@@ -71,7 +62,7 @@ def _evaluate_one(artifact: dict, method_name: str) -> dict:
             },
             "residual_probe_specificity": {
                 "results": {
-                    method_name: {
+                    "residual_disentanglement": {
                         "specificity_gap": specificity_gap,
                     }
                 }
@@ -81,19 +72,31 @@ def _evaluate_one(artifact: dict, method_name: str) -> dict:
 
 
 def evaluate(artifacts: list[dict]) -> dict:
-    merged = {"experiments": {}}
-    for index, artifact in enumerate(artifacts):
-        name = _method_name(artifact, index)
-        partial = _evaluate_one(artifact, name)
-        for experiment, payload in partial["experiments"].items():
-            bucket = merged["experiments"].setdefault(experiment, {"results": {}})
-            bucket["results"].update(payload["results"])
+    """Evaluate one or more artifacts.
 
-    # Keep the original method names for the first run so automated comparison
-    # lines up with reference.json.
-    orth = merged["experiments"]["residual_orthogonality"]["results"]
-    if "raw_hidden_states_residual_disentanglement" in orth:
-        orth["raw_hidden_states"] = orth.pop("raw_hidden_states_residual_disentanglement")
+    Multiple artifacts are repeated runs of the same method. Aggregate them
+    under the reference method names so scores.json remains directly
+    comparable to reference.json; per-seed details stay in the artifacts.
+    """
+
+    buckets: dict[str, dict[str, dict[str, list[float]]]] = {}
+    for artifact in artifacts:
+        partial = _evaluate_one(artifact)
+        for experiment, payload in partial["experiments"].items():
+            exp_bucket = buckets.setdefault(experiment, {})
+            for method, metrics in payload["results"].items():
+                metric_bucket = exp_bucket.setdefault(method, {})
+                for metric, value in metrics.items():
+                    metric_bucket.setdefault(metric, []).append(float(value))
+
+    merged = {"experiments": {}}
+    for experiment, methods in buckets.items():
+        merged["experiments"][experiment] = {"results": {}}
+        for method, metrics in methods.items():
+            merged["experiments"][experiment]["results"][method] = {
+                metric: float(sum(values) / len(values))
+                for metric, values in metrics.items()
+            }
     return merged
 
 
