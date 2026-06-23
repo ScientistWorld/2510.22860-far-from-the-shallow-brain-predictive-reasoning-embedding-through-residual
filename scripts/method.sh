@@ -8,7 +8,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python method/residual_disentanglement.py \
   --model-path data/downloads/Qwen3-1.7B \

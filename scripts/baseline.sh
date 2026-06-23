@@ -15,7 +15,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 ARTIFACT="${1:-checkpoints/residual_disentanglement/residual_results.json}"
 

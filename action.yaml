@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "artifact-pair train/test split; 17 train metric values, 17 test metric values; primary gaps now differ (hierarchy min gap 5.0 train vs 5.5 test; residual cosine 0.06717 vs 0.06595); probe specificity is harder on test (0.16927 vs 0.23698); validate.py passes."
+notes: "Audited packaging paths and made run scripts resolve the repo root from their own location; public download sources and validate.py pass."
