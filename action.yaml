@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: fixed layer-index scoring, added train/test margin and specificity metrics, added slice markers and design notes. Notes: evaluator remains artifact-based; runner should verify artifact keys and saturation."
+notes: "Run train/test split evaluators against frozen residual_results.json artifacts; populate scores_train.json and scores_test.json."
