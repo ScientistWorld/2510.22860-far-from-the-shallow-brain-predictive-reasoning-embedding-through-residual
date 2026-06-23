@@ -35,7 +35,6 @@
       "results": {
         "raw_hidden_states": {
           "type": "baseline",
-          "offdiag_mean_abs_cosine": 0.751,
           "offdiag_max_abs_cosine": 0.751
         },
         "residual_disentanglement": {
