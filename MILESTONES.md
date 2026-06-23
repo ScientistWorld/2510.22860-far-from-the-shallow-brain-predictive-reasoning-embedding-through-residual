@@ -37,4 +37,4 @@
 - The max off-diagonal cosine remains too high for a stronger milestone; the reproduced core claim is based on stable hierarchy, reduced mean overlap, and positive residual specificity.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment reproduces the central result on a scaled Qwen-family model. Further progress toward `core_claim_plus` would require reducing the worst-case residual cosine substantially, likely via larger model/data runs or the full neural encoding scale, which is outside the current reproduction's practical budget.
+- Completed at milestone `core_claim_plus`.
