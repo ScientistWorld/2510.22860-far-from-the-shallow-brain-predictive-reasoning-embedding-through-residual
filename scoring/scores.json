@@ -15,19 +15,19 @@
     "residual_orthogonality": {
       "results": {
         "raw_hidden_states": {
-          "offdiag_mean_abs_cosine": 0.3983180234984805,
-          "offdiag_max_abs_cosine": 0.911973237991333
+          "offdiag_mean_abs_cosine": 0.39823414913068217,
+          "offdiag_max_abs_cosine": 0.9116832613945007
         },
         "residual_disentanglement": {
-          "offdiag_mean_abs_cosine": 0.07365073019419753,
-          "offdiag_max_abs_cosine": 0.33503504295500947
+          "offdiag_mean_abs_cosine": 0.06220070857636245,
+          "offdiag_max_abs_cosine": 0.2651813648584066
         }
       }
     },
     "residual_probe_specificity": {
       "results": {
         "residual_disentanglement": {
-          "specificity_gap": 0.19270833333333326
+          "specificity_gap": 0.20703125
         }
       }
     }
