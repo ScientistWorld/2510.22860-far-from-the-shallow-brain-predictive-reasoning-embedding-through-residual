@@ -44,7 +44,7 @@ The fourth run kept the grouped-CV probe setting and increased `RESIDUAL_CORPUS_
 - Residual max overlap improved from 0.335 to 0.265.
 - Residual probe specificity improved from 0.193 to 0.207.
 
-This establishes `core_claim_plus`: the main claim is reproduced in the minimum grouped-CV setting and remains positive under a larger residual-corpus scale.
+This strengthens `core_claim`: the main claim is reproduced in the minimum grouped-CV setting and remains positive under a larger residual-corpus scale. It does not establish `core_claim_plus` because the token-wise max residual cosine remains substantially above the paper's reported bound.
 
 Latest lightweight checks on 2026-06-23:
 
@@ -54,6 +54,7 @@ Latest lightweight checks on 2026-06-23:
 ## Remaining
 
 - Full ECoG encoding remains a larger extension.
+- `core_claim_plus` would require either a new setting beyond residual-corpus scale or a stronger reproduction of the max-cosine orthogonality constraint.
 - Reproducing the paper's full main-table scale would require Qwen2.5-14B and the full neural encoding protocol; the packaged gym currently targets the algorithmic core.
 
 ## Issues
@@ -63,7 +64,7 @@ Latest lightweight checks on 2026-06-23:
 - A previous version of the reproduction selected later feature layers with monotonic ordering constraints. That made `hierarchy_correct` partially tautological. The selector has been corrected so the run itself must establish the ordering.
 - The completed reduced run showed that repeated local COMPS-style fixtures make the meaning task too easy at shallow layers. The loader now uses real COMPS generated stimuli from the downloaded repository when available.
 - The completed real-COMPS run showed that random folds still allow property-level leakage. Probe classifiers now use grouped folds by COMPS property.
-- The grouped-CV runs support the central claim, but residual max cosine remains higher than the paper's number even after increasing residual-corpus size. Mean residual overlap is close to the paper-derived reference; the remaining gap is likely tied to model scale, dataset scale, and the reduced residual corpus.
+- The grouped-CV runs support the central claim, but residual max cosine remains 0.265 versus the paper's `<=0.045` bound even after increasing residual-corpus size. Mean residual overlap is close to the paper-derived reference; the remaining gap is likely tied to model scale, dataset scale, and the reduced residual corpus.
 
 ## Deviations from Paper
 

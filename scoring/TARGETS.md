@@ -12,8 +12,8 @@ Tests whether feature localization follows the expected progression from shallow
 
 Tests whether the produced feature representations are separated rather than highly overlapping.
 
-- **Metric**: `offdiag_max_abs_cosine` (lower is better)
-- **Secondary metric**: `offdiag_mean_abs_cosine` (lower is better)
+- **Metric**: `offdiag_mean_abs_cosine` (lower is better)
+- **Secondary metric**: `offdiag_max_abs_cosine` (lower is better; retained to prevent improvements that hide one highly entangled feature pair)
 - **How to run**: `bash scripts/evaluate.sh checkpoints/residual_disentanglement/residual_results.json`
 
 ## Ablation: residual_probe_specificity

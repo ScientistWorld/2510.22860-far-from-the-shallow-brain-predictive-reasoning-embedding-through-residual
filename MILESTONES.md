@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -29,11 +29,12 @@
 - Residualization reduces mean off-diagonal cosine from 0.398 to 0.074 and residual probes show a positive matching-feature specificity gap of 0.193.
 - This supports the central claim at reduced scale, though residual max cosine remains higher than the paper's reported value.
 
-### [2026-06-23 18:41] - core_claim_plus
+### [2026-06-23 18:41] - core_claim
 - Completed a second grouped-CV setting with a larger residual corpus while keeping the paper's residual-disentanglement algorithm unchanged.
 - The layer hierarchy remained stable at syntax 5, meaning 13, reasoning 15.
 - Residual orthogonality improved: mean off-diagonal cosine dropped from 0.074 to 0.062, and max off-diagonal cosine dropped from 0.335 to 0.265.
 - Residual probe specificity improved from 0.193 to 0.207.
+- The max off-diagonal cosine remains too high for a stronger milestone; the reproduced core claim is based on stable hierarchy, reduced mean overlap, and positive residual specificity.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment reproduces the central result on a scaled Qwen-family model and an additional residual-corpus scale. Further progress would require larger model/data runs or the full ECoG encoding study, which is outside the current reproduction's practical budget.
+- Stopping at `core_claim`: the reusable environment reproduces the central result on a scaled Qwen-family model. Further progress toward `core_claim_plus` would require reducing the worst-case residual cosine substantially, likely via larger model/data runs or the full neural encoding scale, which is outside the current reproduction's practical budget.

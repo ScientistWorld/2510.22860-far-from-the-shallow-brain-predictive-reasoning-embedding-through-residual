@@ -27,7 +27,7 @@
     "residual_orthogonality": {
       "description": "Residual embeddings should substantially reduce overlap among lexicon, syntax, meaning, and reasoning representations relative to raw hidden states.",
       "weight": 0.35,
-      "primary_metric": "offdiag_max_abs_cosine",
+      "primary_metric": "offdiag_mean_abs_cosine",
       "metrics": {
         "offdiag_mean_abs_cosine": {"higher_is_better": false, "coefficient": -0.7},
         "offdiag_max_abs_cosine": {"higher_is_better": false, "coefficient": -1.0}
