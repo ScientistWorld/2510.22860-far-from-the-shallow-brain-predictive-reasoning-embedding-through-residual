@@ -3,31 +3,31 @@
     "scaled_qwen_layer_hierarchy": {
       "results": {
         "residual_disentanglement": {
-          "syntax_layer": 4,
-          "meaning_layer": 1,
-          "reasoning_layer": 6,
-          "hierarchy_correct": 0,
-          "syntax_meaning_gap": -3,
-          "meaning_reasoning_gap": 5
+          "syntax_layer": 5,
+          "meaning_layer": 13,
+          "reasoning_layer": 15,
+          "hierarchy_correct": 1,
+          "syntax_meaning_gap": 8,
+          "meaning_reasoning_gap": 2
         }
       }
     },
     "residual_orthogonality": {
       "results": {
         "raw_hidden_states": {
-          "offdiag_mean_abs_cosine": 0.4064527473722895,
-          "offdiag_max_abs_cosine": 0.873185396194458
+          "offdiag_mean_abs_cosine": 0.3983180234984805,
+          "offdiag_max_abs_cosine": 0.911973237991333
         },
         "residual_disentanglement": {
-          "offdiag_mean_abs_cosine": 0.036473446334027174,
-          "offdiag_max_abs_cosine": 0.10273326336106778
+          "offdiag_mean_abs_cosine": 0.07365073019419753,
+          "offdiag_max_abs_cosine": 0.33503504295500947
         }
       }
     },
     "residual_probe_specificity": {
       "results": {
         "residual_disentanglement": {
-          "specificity_gap": 0.02018229166666663
+          "specificity_gap": 0.19270833333333326
         }
       }
     }
