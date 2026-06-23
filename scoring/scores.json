@@ -9,6 +9,14 @@
           "hierarchy_correct": 1,
           "syntax_meaning_gap": 8,
           "meaning_reasoning_gap": 2
+        },
+        "residual_disentanglement_seed21": {
+          "syntax_layer": 5,
+          "meaning_layer": 14,
+          "reasoning_layer": 24,
+          "hierarchy_correct": 1,
+          "syntax_meaning_gap": 9,
+          "meaning_reasoning_gap": 10
         }
       }
     },
@@ -17,6 +25,14 @@
         "residual_disentanglement": {
           "offdiag_mean_abs_cosine": 0.06220070857636245,
           "offdiag_max_abs_cosine": 0.2651813648584066
+        },
+        "raw_hidden_states_residual_disentanglement_seed21": {
+          "offdiag_mean_abs_cosine": 0.26712666219100356,
+          "offdiag_max_abs_cosine": 0.7227357029914856
+        },
+        "residual_disentanglement_seed21": {
+          "offdiag_mean_abs_cosine": 0.02474326888802,
+          "offdiag_max_abs_cosine": 0.044141741277381595
         },
         "raw_hidden_states": {
           "offdiag_mean_abs_cosine": 0.39823414913068217,
@@ -28,6 +44,9 @@
       "results": {
         "residual_disentanglement": {
           "specificity_gap": 0.20703125
+        },
+        "residual_disentanglement_seed21": {
+          "specificity_gap": 0.19921875
         }
       }
     }
