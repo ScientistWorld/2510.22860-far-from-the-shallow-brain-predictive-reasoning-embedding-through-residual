@@ -25,4 +25,4 @@ if [ ! -f "$ARTIFACT" ]; then
   exit 1
 fi
 
-OUTPUT_ARTIFACT="$ARTIFACT" bash scripts/evaluate.sh
+bash scripts/evaluate.sh "$ARTIFACT"

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed. Method-agnostic docs were tightened, download URLs were checked, and validate.py --compare passes."
+notes: "Final verification passed. Fixed baseline evaluation forwarding, pinned working dependency versions, restored aggregate two-seed scores, and validate.py --compare passes."

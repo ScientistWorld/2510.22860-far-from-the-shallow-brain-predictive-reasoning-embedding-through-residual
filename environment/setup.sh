@@ -21,10 +21,10 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 uv pip install --system \
-  torch \
-  transformers \
-  accelerate \
-  scikit-learn \
-  numpy \
-  scipy \
-  huggingface_hub
+  torch==2.12.1 \
+  transformers==5.12.1 \
+  accelerate==1.14.0 \
+  scikit-learn==1.7.2 \
+  numpy==2.2.6 \
+  scipy==1.15.3 \
+  huggingface_hub==1.20.1

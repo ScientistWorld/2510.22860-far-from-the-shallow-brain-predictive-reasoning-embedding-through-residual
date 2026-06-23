@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-23 22:04] - core_claim_plus
+- Audited the completed reproduction with two subagents and a local validation pass.
+- Fixed `scripts/baseline.sh` so it forwards the requested artifact to `scripts/evaluate.sh`.
+- Pinned Python dependencies to the versions already used by the successful container setup and re-ran compile, baseline evaluation, aggregate evaluation, and `python validate.py --compare`.
+
 ### [2026-06-23 21:59] - core_claim_plus
 - Final verification kept the milestone at `core_claim_plus`.
 - Tightened method-agnostic documentation and evaluator interface comments for future scientist agents.

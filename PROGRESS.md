@@ -83,6 +83,13 @@ Packaging correction at 2026-06-23 21:54 UTC:
 - Expanded `eval/evaluate_residuals.py` so `scoring/scores.json` includes the full metric set declared in `scoring/reference.json` when those metrics are computable from existing artifacts.
 - Re-ran lightweight validation; `python validate.py --compare` passes.
 
+Packaging correction at 2026-06-23 22:04 UTC:
+
+- Audited the workspace with two subagents plus local checks.
+- Fixed `scripts/baseline.sh` so its artifact argument is actually passed to `scripts/evaluate.sh`.
+- Pinned the Python packages in `environment/setup.sh` to the versions that successfully built and ran.
+- Verified `scripts/baseline.sh`, restored the aggregate two-seed `scoring/scores.json`, and re-ran `python validate.py --compare`.
+
 ## Remaining
 
 - Full ECoG encoding remains a larger extension.
