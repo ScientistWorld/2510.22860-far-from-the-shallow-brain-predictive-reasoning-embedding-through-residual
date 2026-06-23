@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -22,5 +22,11 @@
 - Completed a larger one-GPU run with real COMPS base and COMPS-WUGS-DIST stimuli.
 - The method still runs end to end, but the core hierarchy and specificity claims remain unsupported because COMPS properties/concepts leak across random folds.
 - Added property-grouped probe cross-validation so the next run must generalize to held-out COMPS properties instead of memorizing repeated lexical cues.
+
+### [2026-06-23 18:35] - core_claim
+- Completed the grouped-CV Qwen3-1.7B reproduction with real COMPS stimuli.
+- The scaled layer hierarchy now matches the paper's ordering: syntax 5, meaning 13, reasoning 15, with `hierarchy_correct=1`.
+- Residualization reduces mean off-diagonal cosine from 0.398 to 0.074 and residual probes show a positive matching-feature specificity gap of 0.193.
+- This supports the central claim at reduced scale, though residual max cosine remains higher than the paper's reported value.
 
 ## Stop Justification

@@ -27,6 +27,16 @@ The second run used real COMPS stimuli with `LIMIT_PER_TASK=128` and `RESIDUAL_C
 
 This indicates that random folds over COMPS stimuli leak repeated properties/concepts into train and test splits. The probe protocol now uses grouped cross-validation keyed by COMPS property to reduce that leakage.
 
+The third run used the same real COMPS stimuli and budget, but with grouped cross-validation for all minimal-pair probes.
+
+- Layer hierarchy reproduced at reduced scale: syntax 5, meaning 13, reasoning 15, `hierarchy_correct=1`.
+- The syntax-meaning and meaning-reasoning gaps are close to the Qwen3-1.7B appendix reference: 8 and 2 reproduced versus 7 and 3 reported.
+- Residual mean overlap dropped from 0.398 for raw hidden states to 0.074 for residual embeddings.
+- Residual max overlap also dropped from 0.912 to 0.335, but remains weaker than the paper's 0.045 reference.
+- Residual probe specificity is positive: `specificity_gap=0.193` versus the paper-derived reference of 0.300.
+
+This establishes `core_claim`: the paper's actual hidden-state probing, saturation-layer selection, ridge residualization, and residual-specificity evaluation run end to end and support the central disentanglement claim on a scaled Qwen-family setting.
+
 Latest lightweight checks on 2026-06-23:
 
 - `python -m py_compile data/minimal_pairs.py eval/evaluate_residuals.py method/residual_disentanglement.py`
@@ -34,8 +44,8 @@ Latest lightweight checks on 2026-06-23:
 
 ## Remaining
 
-- Re-run with real COMPS stimuli, grouped probe cross-validation, `LIMIT_PER_TASK=128`, and `RESIDUAL_CORPUS_SIZE=512`.
-- Inspect `scoring/scores.json` after the grouped-CV job and decide whether the metrics support `core_claim`.
+- Re-run with a larger residual corpus to test whether the high residual max cosine is sample-limited.
+- If the larger-corpus job improves orthogonality while retaining the layer hierarchy and specificity gap, promote the milestone to `core_claim_plus`.
 - Full ECoG encoding remains a larger extension.
 
 ## Issues
@@ -45,6 +55,7 @@ Latest lightweight checks on 2026-06-23:
 - A previous version of the reproduction selected later feature layers with monotonic ordering constraints. That made `hierarchy_correct` partially tautological. The selector has been corrected so the run itself must establish the ordering.
 - The completed reduced run showed that repeated local COMPS-style fixtures make the meaning task too easy at shallow layers. The loader now uses real COMPS generated stimuli from the downloaded repository when available.
 - The completed real-COMPS run showed that random folds still allow property-level leakage. Probe classifiers now use grouped folds by COMPS property.
+- The grouped-CV run supports the central claim, but the residual max cosine remains higher than the paper's number. The next job increases residual-corpus size while keeping the same algorithm and evaluation.
 
 ## Deviations from Paper
 

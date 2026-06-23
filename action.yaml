@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Re-run scaled Qwen3-1.7B residual-disentanglement pipeline with real COMPS stimuli and property-grouped probe cross-validation to reduce leakage; target core_claim."
+milestone: core_claim
+notes: "Run the same grouped-CV Qwen3-1.7B residual-disentanglement pipeline with a larger residual corpus to improve orthogonality and target core_claim_plus."
