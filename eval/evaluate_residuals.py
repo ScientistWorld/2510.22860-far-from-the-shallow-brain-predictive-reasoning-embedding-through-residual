@@ -32,7 +32,7 @@ def evaluate(artifact: dict) -> dict:
     hierarchy_correct = int(layers["lexicon"] < layers["syntax"] < layers["meaning"] < layers["reasoning"])
     syntax_meaning_gap = layers["meaning"] - layers["syntax"]
     meaning_reasoning_gap = layers["reasoning"] - layers["meaning"]
-    diag_mean, offdiag_mean, specificity_gap = _diag_and_offdiag(artifact["feature_probe"])
+    _, _, specificity_gap = _diag_and_offdiag(artifact["feature_probe"])
 
     return {
         "experiments": {
@@ -63,8 +63,6 @@ def evaluate(artifact: dict) -> dict:
             "residual_probe_specificity": {
                 "results": {
                     "residual_disentanglement": {
-                        "diagonal_probe_accuracy": diag_mean,
-                        "offdiagonal_probe_accuracy": offdiag_mean,
                         "specificity_gap": specificity_gap,
                     }
                 }

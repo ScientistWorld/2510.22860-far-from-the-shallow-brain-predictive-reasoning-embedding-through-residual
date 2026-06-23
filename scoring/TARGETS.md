@@ -21,5 +21,4 @@ Tests whether the produced feature representations are separated rather than hig
 Tests whether the separated feature representations remain more predictive for their matching task than for non-matching tasks.
 
 - **Metric**: `specificity_gap` (higher is better)
-- **Secondary metrics**: `diagonal_probe_accuracy` (higher is better), `offdiagonal_probe_accuracy` (lower is better)
 - **How to run**: `bash scripts/evaluate.sh checkpoints/residual_disentanglement/residual_results.json`

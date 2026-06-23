@@ -27,9 +27,7 @@
     "residual_probe_specificity": {
       "results": {
         "residual_disentanglement": {
-          "diagonal_probe_accuracy": 0.9930555555555555,
-          "offdiagonal_probe_accuracy": 0.8854166666666665,
-          "specificity_gap": 0.10763888888888895
+          "specificity_gap": 0.10763888888888884
         }
       }
     }

@@ -11,7 +11,13 @@
 
 ## Results
 
-No real model run has completed yet. A local dummy-artifact smoke test verified the evaluator output format only; those dummy scores were deleted before submission.
+The first real Qwen3-1.7B run completed successfully with `LIMIT_PER_TASK=48` and `RESIDUAL_CORPUS_SIZE=192`.
+
+- Layer hierarchy did not reproduce: syntax 7, meaning 1, reasoning 16, `hierarchy_correct=0`.
+- Residual orthogonality reproduced strongly: raw max off-diagonal cosine 0.709 versus residual max 0.039.
+- Residual probe specificity was positive but smaller than the paper-derived reference: `specificity_gap=0.108` versus 0.300.
+
+This establishes `method_runs`, not `core_claim`. The failure mode is data quality/noise in the reduced meaning diagnostic, not an execution failure.
 
 Latest lightweight checks on 2026-06-23:
 
@@ -22,7 +28,7 @@ Latest lightweight checks on 2026-06-23:
 
 - Run the compute job to produce real Qwen3-1.7B residual-disentanglement artifacts.
 - Inspect `scoring/scores.json` after the job and decide whether the metrics support `method_runs` or `core_claim`.
-- If the reduced setting is too noisy, increase `LIMIT_PER_TASK` and `RESIDUAL_CORPUS_SIZE` in `scripts/run.sh` and resubmit.
+- Re-run with real COMPS stimuli instead of repeated local meaning/reasoning fixtures, using `LIMIT_PER_TASK=128` and `RESIDUAL_CORPUS_SIZE=512`.
 - Full ECoG encoding remains a larger extension.
 
 ## Issues
@@ -30,6 +36,7 @@ Latest lightweight checks on 2026-06-23:
 - The original Qwen2.5-14B experiment used four L40 GPUs for hidden-state extraction. This workspace uses Qwen3-1.7B from the paper's appendix to fit the available two-GPU limit.
 - COMPS data is downloaded for provenance, but the first reduced job uses tracked COMPS-style fixtures because the public repository is organized around generated result files and scripts rather than a small ready-to-load JSONL benchmark.
 - A previous version of the reproduction selected later feature layers with monotonic ordering constraints. That made `hierarchy_correct` partially tautological. The selector has been corrected so the run itself must establish the ordering.
+- The completed reduced run showed that repeated local COMPS-style fixtures make the meaning task too easy at shallow layers. The loader now uses real COMPS generated stimuli from the downloaded repository when available.
 
 ## Deviations from Paper
 

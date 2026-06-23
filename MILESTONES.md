@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -12,5 +12,10 @@
 - Audited the existing implementation and confirmed it contains the paper's actual computational steps rather than a surrogate model.
 - Fixed the saturation-layer selector so syntax, meaning, and reasoning layers are selected independently; the layer-hierarchy metric can now fail honestly instead of being forced by construction.
 - Re-ran lightweight validation: Python compilation and `python validate.py --reference-only` pass.
+
+### [2026-06-23 15:34] - method_runs
+- Completed a one-GPU Qwen3-1.7B run of the paper's hidden-state probing, saturation-layer selection, ridge residualization, and residual-probe evaluation pipeline.
+- Produced `checkpoints/residual_disentanglement/residual_results.json` and `scoring/scores.json` from a real model artifact.
+- The run supports `method_runs` but not `core_claim`: residual orthogonality is strong, but the meaning layer saturated too early in the reduced local diagnostic.
 
 ## Stop Justification

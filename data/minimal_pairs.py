@@ -26,22 +26,39 @@ ROOT = Path(__file__).resolve().parents[1]
 DOWNLOADS = ROOT / "data" / "downloads"
 
 
-def _read_blimp_file(path: Path, limit: int) -> list[MinimalPair]:
-    pairs: list[MinimalPair] = []
+def _read_jsonl(path: Path):
     with path.open("r", encoding="utf-8") as handle:
         for line in handle:
-            if len(pairs) >= limit:
-                break
-            row = json.loads(line)
-            pairs.append(
-                MinimalPair(
-                    good=row["sentence_good"],
-                    bad=row["sentence_bad"],
-                    task="syntax",
-                    source=f"BLiMP:{path.stem}",
-                )
+            if line.strip():
+                yield json.loads(line)
+
+
+def _read_blimp_file(path: Path, limit: int) -> list[MinimalPair]:
+    pairs: list[MinimalPair] = []
+    for row in _read_jsonl(path):
+        if len(pairs) >= limit:
+            break
+        pairs.append(
+            MinimalPair(
+                good=row["sentence_good"],
+                bad=row["sentence_bad"],
+                task="syntax",
+                source=f"BLiMP:{path.stem}",
             )
+        )
     return pairs
+
+
+def _dedupe_and_sample(pairs: list[MinimalPair], limit: int, seed: int) -> list[MinimalPair]:
+    seen: set[tuple[str, str]] = set()
+    unique: list[MinimalPair] = []
+    for pair in pairs:
+        key = (pair.good, pair.bad)
+        if key not in seen:
+            seen.add(key)
+            unique.append(pair)
+    random.Random(seed).shuffle(unique)
+    return unique[:limit]
 
 
 def load_syntax_pairs(limit: int = 256, seed: int = 13) -> list[MinimalPair]:
@@ -79,6 +96,23 @@ def load_syntax_pairs(limit: int = 256, seed: int = 13) -> list[MinimalPair]:
 def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
     """Return COMPS-style property minimal pairs for surface meaning."""
 
+    comps_base = DOWNLOADS / "comps" / "data" / "results" / "comps_base_gpt2_results.jsonl"
+    if comps_base.exists():
+        pairs: list[MinimalPair] = []
+        for row in _read_jsonl(comps_base):
+            good = f"{row['prefix_acceptable']} {row['property_phrase']}"
+            bad = f"{row['prefix_unacceptable']} {row['property_phrase']}"
+            pairs.append(
+                MinimalPair(
+                    good=good,
+                    bad=bad,
+                    task="meaning",
+                    source=f"COMPS:base:{row.get('condition', 'unknown')}",
+                )
+            )
+        if len(pairs) >= limit:
+            return _dedupe_and_sample(pairs, limit, seed)
+
     concepts = [
         ("oven", "refrigerator", "can heat food"),
         ("hammer", "pillow", "can drive nails"),
@@ -112,6 +146,27 @@ def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
 
 def load_reasoning_pairs(limit: int = 256, seed: int = 19) -> list[MinimalPair]:
     """Return COMPS-WUGS-DIST-style inference pairs with distractors."""
+
+    comps_wugs = DOWNLOADS / "comps" / "data" / "results" / "comps_wugs_dist_isa_gpt2_results.jsonl"
+    if comps_wugs.exists():
+        pairs: list[MinimalPair] = []
+        for row in _read_jsonl(comps_wugs):
+            good = f"{row['prefix_acceptable']} {row['property_phrase']}"
+            bad = f"{row['prefix_unacceptable']} {row['property_phrase']}"
+            pairs.append(
+                MinimalPair(
+                    good=good,
+                    bad=bad,
+                    task="reasoning",
+                    source=(
+                        "COMPS:wugs_dist_isa:"
+                        f"{row.get('negative_sample_type', 'unknown')}:"
+                        f"{row.get('distraction_type', 'unknown')}"
+                    ),
+                )
+            )
+        if len(pairs) >= limit:
+            return _dedupe_and_sample(pairs, limit, seed)
 
     concepts = [
         ("oven", "refrigerator", "can heat food"),

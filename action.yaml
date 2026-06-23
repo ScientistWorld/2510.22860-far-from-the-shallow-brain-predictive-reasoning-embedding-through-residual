@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Run scaled Qwen3-1.7B residual-disentanglement pipeline after audit fix to independently select feature saturation layers; expect first real artifact and scores.json for method_runs/core_claim assessment."
+milestone: method_runs
+notes: "Re-run scaled Qwen3-1.7B residual-disentanglement pipeline with real COMPS meaning/reasoning stimuli and larger probing/residual sets; target core_claim after fixing the too-easy reduced diagnostic."
