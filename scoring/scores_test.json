@@ -18,7 +18,7 @@
       "results": {
         "residual_disentanglement": {
           "offdiag_max_abs_cosine": 0.1546615530678941,
-          "offdiag_mean_abs_cosine": 0.06595352644544641,
+          "offdiag_mean_abs_cosine": 0.0659535264454464,
           "orthogonality_gain": 0.34755411267457603,
           "residual_to_raw_cosine_ratio": 0.14547271376720183
         },

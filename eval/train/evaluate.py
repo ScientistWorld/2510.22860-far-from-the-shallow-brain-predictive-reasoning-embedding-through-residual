@@ -19,8 +19,8 @@ DEFAULT_ARTIFACT_GLOB = "checkpoints/**/residual_results.json"
 
 ORTHOGONALITY_PAIRS = [
     ("lexicon", "syntax"),
-    ("lexicon", "meaning"),
     ("syntax", "meaning"),
+    ("meaning", "reasoning"),
 ]
 PROBE_OFFDIAG_PAIRS = [
     ("syntax", "meaning"),

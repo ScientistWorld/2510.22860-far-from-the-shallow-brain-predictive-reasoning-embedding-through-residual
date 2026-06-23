@@ -17,14 +17,14 @@
     "residual_orthogonality": {
       "results": {
         "residual_disentanglement": {
-          "offdiag_max_abs_cosine": 0.02641281276271325,
-          "offdiag_mean_abs_cosine": 0.020990451018936044,
-          "orthogonality_gain": 0.23086272118272722,
-          "residual_to_raw_cosine_ratio": 0.08335789994191997
+          "offdiag_max_abs_cosine": 0.1546615530678941,
+          "offdiag_mean_abs_cosine": 0.06716789691085905,
+          "orthogonality_gain": 0.4099403585835269,
+          "residual_to_raw_cosine_ratio": 0.1315682258202911
         },
         "raw_hidden_states": {
-          "offdiag_max_abs_cosine": 0.734798789024353,
-          "offdiag_mean_abs_cosine": 0.25185317220166326
+          "offdiag_max_abs_cosine": 0.8172094821929932,
+          "offdiag_mean_abs_cosine": 0.47710825549438596
         }
       }
     },
