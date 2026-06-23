@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-06-23 21:32] - core_claim_plus
+- Reproduced the paper's residual-disentanglement algorithm on the scaled Qwen3-1.7B setting across two seeds.
+- Latest aggregate scores show ordered feature emergence (`hierarchy_correct=1.0`), reduced residual overlap (`offdiag_mean_abs_cosine=0.043` versus raw `0.333`), and positive residual probe specificity (`specificity_gap=0.203`).
+- `python validate.py --compare` passes, and `eval/` remains separated from `method/`.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
