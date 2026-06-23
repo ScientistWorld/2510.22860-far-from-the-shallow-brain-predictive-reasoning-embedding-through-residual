@@ -1,18 +1,8 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
-### [2026-06-23 18:47] - core_claim
-- Prepared a follow-up two-seed run to test stability beyond the minimum setting.
-- Added multi-artifact evaluation support while preserving the original reference-matched method names for the first run.
-
-### [2026-06-23 21:28] - core_claim_plus
-- Completed a second grouped-CV seed with the same Qwen3-1.7B scale and residual-corpus size.
-- Both seeds reproduced the ordered syntax-meaning-reasoning layer hierarchy.
-- The seed-21 run matched the paper's residual orthogonality bound closely: residual max cosine 0.044 versus reference 0.045.
-- Aggregated two-seed scores validate against `reference.json`.
-
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
