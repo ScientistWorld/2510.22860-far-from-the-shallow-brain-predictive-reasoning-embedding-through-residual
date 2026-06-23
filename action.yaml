@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run train/test split evaluators against frozen residual_results.json artifacts; populate scores_train.json and scores_test.json."
+notes: "artifact-pair train/test split; 17 train metric values, 17 test metric values; hierarchy passes on both, test is harder for residual cosine (0.06595 vs 0.02099 mean) and probe specificity (0.16927 vs 0.23698); no nulls or method-set mismatches."
