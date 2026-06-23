@@ -37,6 +37,15 @@ The third run used the same real COMPS stimuli and budget, but with grouped cros
 
 This establishes `core_claim`: the paper's actual hidden-state probing, saturation-layer selection, ridge residualization, and residual-specificity evaluation run end to end and support the central disentanglement claim on a scaled Qwen-family setting.
 
+The fourth run kept the grouped-CV probe setting and increased `RESIDUAL_CORPUS_SIZE` from 512 to 2048.
+
+- Layer hierarchy stayed stable: syntax 5, meaning 13, reasoning 15, `hierarchy_correct=1`.
+- Residual mean overlap improved from 0.074 to 0.062.
+- Residual max overlap improved from 0.335 to 0.265.
+- Residual probe specificity improved from 0.193 to 0.207.
+
+This establishes `core_claim_plus`: the main claim is reproduced in the minimum grouped-CV setting and remains positive under a larger residual-corpus scale.
+
 Latest lightweight checks on 2026-06-23:
 
 - `python -m py_compile data/minimal_pairs.py eval/evaluate_residuals.py method/residual_disentanglement.py`
@@ -44,9 +53,8 @@ Latest lightweight checks on 2026-06-23:
 
 ## Remaining
 
-- Re-run with a larger residual corpus to test whether the high residual max cosine is sample-limited.
-- If the larger-corpus job improves orthogonality while retaining the layer hierarchy and specificity gap, promote the milestone to `core_claim_plus`.
 - Full ECoG encoding remains a larger extension.
+- Reproducing the paper's full main-table scale would require Qwen2.5-14B and the full neural encoding protocol; the packaged gym currently targets the algorithmic core.
 
 ## Issues
 
@@ -55,10 +63,10 @@ Latest lightweight checks on 2026-06-23:
 - A previous version of the reproduction selected later feature layers with monotonic ordering constraints. That made `hierarchy_correct` partially tautological. The selector has been corrected so the run itself must establish the ordering.
 - The completed reduced run showed that repeated local COMPS-style fixtures make the meaning task too easy at shallow layers. The loader now uses real COMPS generated stimuli from the downloaded repository when available.
 - The completed real-COMPS run showed that random folds still allow property-level leakage. Probe classifiers now use grouped folds by COMPS property.
-- The grouped-CV run supports the central claim, but the residual max cosine remains higher than the paper's number. The next job increases residual-corpus size while keeping the same algorithm and evaluation.
+- The grouped-CV runs support the central claim, but residual max cosine remains higher than the paper's number even after increasing residual-corpus size. Mean residual overlap is close to the paper-derived reference; the remaining gap is likely tied to model scale, dataset scale, and the reduced residual corpus.
 
 ## Deviations from Paper
 
 - **Model scale:** The paper's main neural analysis uses Qwen2.5-14B. This reproduction uses Qwen3-1.7B, a Qwen-family model reported in the paper's Appendix Table 1, because Qwen2.5-14B exceeds the practical memory budget for an initial single-job reproduction.
-- **Dataset scale:** The paper uses tens of thousands of probing pairs and a 160k-token podcast corpus for residual ridge training. The initial job uses fewer pairs and a smaller residual corpus to smoke-test the exact computational procedure within the test-node budget.
+- **Dataset scale:** The paper uses tens of thousands of probing pairs and a 160k-token podcast corpus for residual ridge training. This reproduction uses 128 pairs per task and up to 2048 residual-corpus examples to keep the job within the available budget while preserving the paper's computational procedure.
 - **Meaning/reasoning fixtures:** The first reduced run used COMPS-style local minimal pairs. Subsequent runs use the generated COMPS and COMPS-WUGS-DIST stimuli from the public COMPS repository when present, with local fixtures only as a fallback for missing downloads.

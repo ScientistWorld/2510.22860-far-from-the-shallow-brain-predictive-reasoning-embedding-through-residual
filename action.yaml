@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run the same grouped-CV Qwen3-1.7B residual-disentanglement pipeline with a larger residual corpus to improve orthogonality and target core_claim_plus."
+action: done
+milestone: core_claim_plus
+notes: "Reached core_claim_plus: grouped-CV Qwen3-1.7B reproduction supports the hierarchy, residual orthogonality, and residual probe specificity claims, and the larger residual-corpus setting improves orthogonality and specificity."

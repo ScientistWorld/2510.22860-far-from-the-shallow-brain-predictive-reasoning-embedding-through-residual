@@ -17,4 +17,12 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+ARTIFACT="${1:-checkpoints/residual_disentanglement/residual_results.json}"
+
+if [ ! -f "$ARTIFACT" ]; then
+  echo "Missing method artifact: $ARTIFACT" >&2
+  echo "Run scripts/method.sh first. The raw hidden-state baseline is evaluated from the same hidden-state artifact as the residual method." >&2
+  exit 1
+fi
+
+OUTPUT_ARTIFACT="$ARTIFACT" bash scripts/evaluate.sh
