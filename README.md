@@ -61,19 +61,23 @@ This workspace implements the computational residual-disentanglement pipeline an
 
 ## Metrics
 
-The benchmark measures three properties:
+The benchmark scores candidate artifacts on three properties:
 
 - `hierarchy_correct`: whether selected feature layers follow the expected order, with lexical before syntax, syntax before meaning, and meaning before reasoning. Higher is better.
-- `offdiag_mean_abs_cosine` and `offdiag_max_abs_cosine`: average and worst-case absolute cosine overlap among the four feature representations. Lower is better because overlap indicates entanglement.
-- `specificity_gap`: task probes should work best on the matching feature and worse on non-matching features. Higher is better.
+- `offdiag_mean_abs_cosine` and `offdiag_max_abs_cosine`: average and worst-case absolute cosine overlap among the four submitted feature representations. Lower is better because overlap indicates entanglement.
+- `specificity_gap`: diagnostic probes should work best on the matching feature and worse on non-matching features. Higher is better.
 
-## Baselines and Targets
+Constraint metrics are scored alongside benefit metrics. A candidate that improves the layer-ordering or task-specificity scores by collapsing all features into the same representation should be penalized by the overlap metrics.
 
-The paper reports Qwen3-1.7B saturation layers of syntax 9, meaning 16, and reasoning 19. It also reports that raw hidden states can have high overlap, with meaning and reasoning hidden states reaching 0.751 mean absolute cosine similarity, while residual feature embeddings have off-diagonal similarity no greater than 0.045.
+## Artifact Contract
 
-## Evaluation Protocol
+A candidate method must write one or more JSON artifacts containing:
 
-Run `scripts/method.sh` to produce `checkpoints/residual_disentanglement/residual_results.json`, or `scripts/run.sh` to run the packaged multi-seed reproduction. Then run `scripts/evaluate.sh`, which reads one or more artifacts and writes `scoring/scores.json`. The evaluator imports only `eval/` code and does not call into `method/`, so any future method that writes the same artifact fields can be scored without changing the evaluation script.
+- the selected layer index for each feature group;
+- pairwise feature-overlap summaries or the matrices needed to compute them;
+- probe scores for matching and non-matching feature/task pairs.
+
+`scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`. It does not run candidate training or inference code. Any future method that writes the same artifact fields can be scored without changing the evaluator.
 
 ---
 
@@ -250,6 +254,36 @@ Run `scripts/method.sh` to produce `checkpoints/residual_disentanglement/residua
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-23 21:34] - core_claim_plus
+- Continuation audit after milestone reset confirmed the implementation still qualifies as the paper's actual residual-disentanglement algorithm rather than a surrogate.
+- Re-ran the packaging and scoring checks: `python validate.py --compare` and standalone multi-artifact evaluation pass.
+- Restored the milestone to `core_claim_plus`; higher milestones would require adding the full ECoG encoding analysis or additional appendix-scale model/probe experiments.
+
+### [2026-06-23 21:32] - core_claim_plus
+- Reproduced the paper's residual-disentanglement algorithm on the scaled Qwen3-1.7B setting across two seeds.
+- Latest aggregate scores show ordered feature emergence (`hierarchy_correct=1.0`), reduced residual overlap (`offdiag_mean_abs_cosine=0.043` versus raw `0.333`), and positive residual probe specificity (`specificity_gap=0.203`).
+- `python validate.py --compare` passes, and `eval/` remains separated from `method/`.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 21:59] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Tightened method-agnostic documentation and evaluator interface comments for future scientist agents.
+- Verified download URLs and re-ran `python validate.py --compare`; all checks pass.
+
+### [2026-06-23 21:54] - core_claim_plus
+- Restored `scripts/run.sh` to run the two-seed Qwen3-1.7B residual-disentanglement reproduction and all evaluation slices.
+- Expanded `scoring/scores.json` to include the declared hierarchy, orthogonality-gain, and probe-specificity metrics computed from the existing artifacts.
+- Re-ran compile, evaluation, train/test evaluation, and `python validate.py --compare`; all checks pass.
 
 ### [2026-06-23 21:34] - core_claim_plus
 - Continuation audit after milestone reset confirmed the implementation still qualifies as the paper's actual residual-disentanglement algorithm rather than a surrogate.
