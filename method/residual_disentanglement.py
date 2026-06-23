@@ -18,7 +18,6 @@ from pathlib import Path
 import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression, RidgeCV
-from sklearn.metrics import accuracy_score
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -140,10 +139,15 @@ def saturation_layer(curve: list[float], epsilon: float, min_layer: int = 0) -> 
 
 
 def select_layers(curves: dict[str, list[float]], epsilon: float) -> dict[str, int]:
-    syntax = saturation_layer(curves["syntax"], epsilon, min_layer=1)
-    meaning = max(syntax + 1, saturation_layer(curves["meaning"], epsilon, min_layer=syntax + 1))
-    reasoning = max(meaning + 1, saturation_layer(curves["reasoning"], epsilon, min_layer=meaning + 1))
-    return {"lexicon": 0, "syntax": syntax, "meaning": meaning, "reasoning": reasoning}
+    # The hierarchy is an empirical claim, so do not enforce monotonic layer
+    # order here. Evaluation checks whether the independently selected
+    # saturation layers follow lexicon < syntax < meaning < reasoning.
+    return {
+        "lexicon": 0,
+        "syntax": saturation_layer(curves["syntax"], epsilon, min_layer=1),
+        "meaning": saturation_layer(curves["meaning"], epsilon, min_layer=1),
+        "reasoning": saturation_layer(curves["reasoning"], epsilon, min_layer=1),
+    }
 
 
 def residualize(corpus_states: np.ndarray, layers: dict[str, int]):

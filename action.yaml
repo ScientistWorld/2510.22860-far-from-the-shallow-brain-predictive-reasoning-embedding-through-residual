@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "Run scaled Qwen3-1.7B residual-disentanglement pipeline on reduced probing data; expect first real artifact and scores.json for method_runs/core_claim assessment."
+notes: "Run scaled Qwen3-1.7B residual-disentanglement pipeline after audit fix to independently select feature saturation layers; expect first real artifact and scores.json for method_runs/core_claim assessment."
