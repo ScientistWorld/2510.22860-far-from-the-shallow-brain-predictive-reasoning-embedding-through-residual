@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "scaled_qwen_layer_hierarchy": {
+      "description": "Layer-wise feature emergence order for the scaled Qwen-family model used in this reproduction, based on Appendix Table 1 for Qwen3-1.7B.",
+      "weight": 0.55,
+      "primary_metric": "hierarchy_correct",
+      "metrics": {
+        "syntax_layer": {"higher_is_better": false, "coefficient": -0.05},
+        "meaning_layer": {"higher_is_better": false, "coefficient": -0.05},
+        "reasoning_layer": {"higher_is_better": false, "coefficient": -0.05},
+        "hierarchy_correct": {"higher_is_better": true, "coefficient": 1.0},
+        "syntax_meaning_gap": {"higher_is_better": true, "coefficient": 0.15},
+        "meaning_reasoning_gap": {"higher_is_better": true, "coefficient": 0.15}
+      },
+      "results": {
+        "residual_disentanglement": {
+          "type": "proposed",
+          "syntax_layer": 9,
+          "meaning_layer": 16,
+          "reasoning_layer": 19,
+          "hierarchy_correct": 1,
+          "syntax_meaning_gap": 7,
+          "meaning_reasoning_gap": 3
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "description": "Residual embeddings should substantially reduce overlap among lexicon, syntax, meaning, and reasoning representations relative to raw hidden states.",
+      "weight": 0.35,
+      "primary_metric": "offdiag_max_abs_cosine",
+      "metrics": {
+        "offdiag_mean_abs_cosine": {"higher_is_better": false, "coefficient": -0.7},
+        "offdiag_max_abs_cosine": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "raw_hidden_states": {
+          "type": "baseline",
+          "offdiag_mean_abs_cosine": 0.751,
+          "offdiag_max_abs_cosine": 0.751
+        },
+        "residual_disentanglement": {
+          "type": "proposed",
+          "offdiag_mean_abs_cosine": 0.045,
+          "offdiag_max_abs_cosine": 0.045
+        }
+      }
+    },
+    "residual_probe_specificity": {
+      "description": "Feature probes on residual embeddings should prefer the matching feature over unrelated features; the text reports cross-task drops of 33.8%, 36.8%, and 19.4%.",
+      "weight": 0.10,
+      "primary_metric": "specificity_gap",
+      "metrics": {
+        "specificity_gap": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "residual_disentanglement": {
+          "type": "proposed",
+          "specificity_gap": 0.300
+        }
+      }
+    }
+  }
+}

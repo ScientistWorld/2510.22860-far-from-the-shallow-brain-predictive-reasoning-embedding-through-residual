@@ -13,8 +13,8 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+LIMIT_PER_TASK="${LIMIT_PER_TASK:-48}" \
+RESIDUAL_CORPUS_SIZE="${RESIDUAL_CORPUS_SIZE:-192}" \
+BATCH_SIZE="${BATCH_SIZE:-2}" \
+MAX_LENGTH="${MAX_LENGTH:-96}" \
+bash scripts/method.sh

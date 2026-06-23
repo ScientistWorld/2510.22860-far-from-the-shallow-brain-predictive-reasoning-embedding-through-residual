@@ -2,20 +2,10 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-23 15:10] - none
+- Read the paper and identified the core method: layer-wise minimal-pair probing followed by ridge residualization of lower-level hidden states out of higher-level hidden states.
+- Implemented a scaled Qwen-family reproduction pipeline and prepared the first compute job, but no method artifact from a real model run has completed yet.
 
 ## Stop Justification
-- Completed at milestone `none`.

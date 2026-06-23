@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Language-model hidden states mix several linguistic and cognitive signals. The problem is to separate representations associated with shallow linguistic processing from representations associated with deeper inference, then test whether those separated signals behave like distinct components rather than one entangled feature space.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Brain and behavior analyses that use full language-model hidden states can over-credit easy lexical or syntactic information. A useful benchmark should reward systems that expose deeper reasoning-related information while controlling for lower-level confounds.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should identify an ordered progression from lexical and syntactic information to meaning and reasoning, produce feature representations that are minimally redundant with one another, and preserve enough task-relevant information that each feature remains most useful for its intended probing task.

@@ -16,4 +16,11 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch \
+  transformers \
+  accelerate \
+  scikit-learn \
+  numpy \
+  scipy \
+  huggingface_hub
