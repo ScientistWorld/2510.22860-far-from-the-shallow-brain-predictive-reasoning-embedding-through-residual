@@ -20,6 +20,7 @@ class MinimalPair:
     bad: str
     task: str
     source: str
+    group: str = ""
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,7 @@ def _read_blimp_file(path: Path, limit: int) -> list[MinimalPair]:
                 bad=row["sentence_bad"],
                 task="syntax",
                 source=f"BLiMP:{path.stem}",
+                group=f"BLiMP:{path.stem}:{len(pairs)}",
             )
         )
     return pairs
@@ -90,7 +92,10 @@ def load_syntax_pairs(limit: int = 256, seed: int = 13) -> list[MinimalPair]:
         ("A teacher knows herself.", "A teacher knows themselves."),
         ("The dog chased itself.", "The dog chased themselves."),
     ]
-    return [MinimalPair(g, b, "syntax", "local_syntax") for g, b in fallback]
+    return [
+        MinimalPair(g, b, "syntax", "local_syntax", f"local_syntax:{idx}")
+        for idx, (g, b) in enumerate(fallback)
+    ]
 
 
 def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
@@ -108,6 +113,7 @@ def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
                     bad=bad,
                     task="meaning",
                     source=f"COMPS:base:{row.get('condition', 'unknown')}",
+                    group=f"COMPS:property:{row['property']}",
                 )
             )
         if len(pairs) >= limit:
@@ -139,6 +145,7 @@ def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
                 bad=f"{article_b} {bad} {prop}.",
                 task="meaning",
                 source="COMPS_style_local_base",
+                group=f"local_property:{prop}",
             )
         )
     return pairs
@@ -163,6 +170,7 @@ def load_reasoning_pairs(limit: int = 256, seed: int = 19) -> list[MinimalPair]:
                         f"{row.get('negative_sample_type', 'unknown')}:"
                         f"{row.get('distraction_type', 'unknown')}"
                     ),
+                    group=f"COMPS:wugs_property:{row['property']}",
                 )
             )
         if len(pairs) >= limit:
@@ -202,6 +210,7 @@ def load_reasoning_pairs(limit: int = 256, seed: int = 19) -> list[MinimalPair]:
                 bad=f"{prefix} Therefore, a {bad_word} {prop}.",
                 task="reasoning",
                 source="COMPS_WUGS_DIST_style_local",
+                group=f"local_wugs_property:{prop}",
             )
         )
     return pairs

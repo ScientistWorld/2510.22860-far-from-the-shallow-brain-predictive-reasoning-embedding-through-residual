@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Re-run scaled Qwen3-1.7B residual-disentanglement pipeline with real COMPS meaning/reasoning stimuli and larger probing/residual sets; target core_claim after fixing the too-easy reduced diagnostic."
+notes: "Re-run scaled Qwen3-1.7B residual-disentanglement pipeline with real COMPS stimuli and property-grouped probe cross-validation to reduce leakage; target core_claim."

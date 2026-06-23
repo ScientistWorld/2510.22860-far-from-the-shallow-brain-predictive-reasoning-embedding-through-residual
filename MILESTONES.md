@@ -18,4 +18,9 @@
 - Produced `checkpoints/residual_disentanglement/residual_results.json` and `scoring/scores.json` from a real model artifact.
 - The run supports `method_runs` but not `core_claim`: residual orthogonality is strong, but the meaning layer saturated too early in the reduced local diagnostic.
 
+### [2026-06-23 15:41] - method_runs
+- Completed a larger one-GPU run with real COMPS base and COMPS-WUGS-DIST stimuli.
+- The method still runs end to end, but the core hierarchy and specificity claims remain unsupported because COMPS properties/concepts leak across random folds.
+- Added property-grouped probe cross-validation so the next run must generalize to held-out COMPS properties instead of memorizing repeated lexical cues.
+
 ## Stop Justification

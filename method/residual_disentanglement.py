@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression, RidgeCV
-from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.model_selection import GroupKFold, StratifiedKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -80,20 +80,28 @@ def extract_hidden_states(
     return np.concatenate(chunks, axis=0).astype(np.float32)
 
 
-def pairs_to_sentences(pairs: list[MinimalPair]) -> tuple[list[str], np.ndarray]:
+def pairs_to_sentences(pairs: list[MinimalPair]) -> tuple[list[str], np.ndarray, np.ndarray]:
     sentences: list[str] = []
     labels: list[int] = []
+    groups: list[str] = []
     for pair in pairs:
         sentences.extend([pair.good, pair.bad])
         labels.extend([1, 0])
-    return sentences, np.asarray(labels, dtype=np.int64)
+        group = pair.group or f"{pair.source}:{len(groups) // 2}"
+        groups.extend([group, group])
+    return sentences, np.asarray(labels, dtype=np.int64), np.asarray(groups)
 
 
-def pair_difference_dataset(states: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def pair_difference_dataset(
+    states: np.ndarray,
+    labels: np.ndarray,
+    groups: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
     """Create balanced pair-difference examples from good/bad sentence states."""
 
     positives: list[np.ndarray] = []
     negatives: list[np.ndarray] = []
+    pair_groups: list[str] = []
     for idx in range(0, len(labels), 2):
         a, b = states[idx], states[idx + 1]
         if labels[idx] == 1:
@@ -102,13 +110,23 @@ def pair_difference_dataset(states: np.ndarray, labels: np.ndarray) -> tuple[np.
             good, bad = b, a
         positives.append(good - bad)
         negatives.append(bad - good)
+        if groups is not None:
+            pair_groups.append(str(groups[idx]))
     x = np.concatenate([np.stack(positives), np.stack(negatives)], axis=0)
     y = np.concatenate([np.ones(len(positives)), np.zeros(len(negatives))], axis=0)
-    return x, y.astype(np.int64)
+    if groups is None:
+        return x, y.astype(np.int64), None
+    split_groups = np.asarray(pair_groups + pair_groups)
+    return x, y.astype(np.int64), split_groups
 
 
-def probe_accuracy(states: np.ndarray, labels: np.ndarray, seed: int) -> float:
-    x, y = pair_difference_dataset(states, labels)
+def probe_accuracy(
+    states: np.ndarray,
+    labels: np.ndarray,
+    seed: int,
+    groups: np.ndarray | None = None,
+) -> float:
+    x, y, split_groups = pair_difference_dataset(states, labels, groups)
     splits = min(4, int(np.bincount(y).min()))
     if splits < 2:
         return float("nan")
@@ -116,15 +134,26 @@ def probe_accuracy(states: np.ndarray, labels: np.ndarray, seed: int) -> float:
         StandardScaler(),
         LogisticRegression(max_iter=1000, solver="liblinear", random_state=seed),
     )
+    if split_groups is not None and len(set(split_groups)) >= splits:
+        cv = GroupKFold(n_splits=splits)
+        return float(cross_val_score(clf, x, y, cv=cv, groups=split_groups, scoring="accuracy").mean())
     cv = StratifiedKFold(n_splits=splits, shuffle=True, random_state=seed)
     return float(cross_val_score(clf, x, y, cv=cv, scoring="accuracy").mean())
 
 
-def layer_probe_curves(task_states: dict[str, np.ndarray], task_labels: dict[str, np.ndarray], seed: int):
+def layer_probe_curves(
+    task_states: dict[str, np.ndarray],
+    task_labels: dict[str, np.ndarray],
+    task_groups: dict[str, np.ndarray],
+    seed: int,
+):
     curves: dict[str, list[float]] = {}
     n_layers = next(iter(task_states.values())).shape[1]
     for task, states in task_states.items():
-        curves[task] = [probe_accuracy(states[:, layer, :], task_labels[task], seed) for layer in range(n_layers)]
+        curves[task] = [
+            probe_accuracy(states[:, layer, :], task_labels[task], seed, task_groups.get(task))
+            for layer in range(n_layers)
+        ]
     return curves
 
 
@@ -210,6 +239,7 @@ def offdiag_stats(matrix: dict[str, dict[str, float]]) -> tuple[float, float]:
 def residual_probe_matrix(
     task_sentences: dict[str, list[str]],
     task_labels: dict[str, np.ndarray],
+    task_groups: dict[str, np.ndarray],
     tokenizer,
     model,
     layers: dict[str, int],
@@ -227,7 +257,12 @@ def residual_probe_matrix(
         task_residuals = apply_residual_maps(states, layers, estimators)
         scores[task] = {}
         for feature in layer_names:
-            scores[task][feature] = probe_accuracy(task_residuals[feature], task_labels[task], seed)
+            scores[task][feature] = probe_accuracy(
+                task_residuals[feature],
+                task_labels[task],
+                seed,
+                task_groups.get(task),
+            )
     return scores
 
 
@@ -253,15 +288,17 @@ def main() -> None:
     tasks = load_all_tasks(args.limit_per_task, args.seed)
     task_sentences: dict[str, list[str]] = {}
     task_labels: dict[str, np.ndarray] = {}
+    task_groups: dict[str, np.ndarray] = {}
     task_states: dict[str, np.ndarray] = {}
 
     for task, pairs in tasks.items():
-        sentences, labels = pairs_to_sentences(pairs)
+        sentences, labels, groups = pairs_to_sentences(pairs)
         task_sentences[task] = sentences
         task_labels[task] = labels
+        task_groups[task] = groups
         task_states[task] = extract_hidden_states(sentences, tokenizer, model, args.batch_size, args.max_length)
 
-    curves = layer_probe_curves(task_states, task_labels, args.seed)
+    curves = layer_probe_curves(task_states, task_labels, task_groups, args.seed)
     layers = select_layers(curves, args.epsilon)
 
     corpus = load_residual_corpus(args.residual_corpus_size, args.seed)
@@ -275,6 +312,7 @@ def main() -> None:
     feature_probe = residual_probe_matrix(
         task_sentences,
         task_labels,
+        task_groups,
         tokenizer,
         model,
         layers,
