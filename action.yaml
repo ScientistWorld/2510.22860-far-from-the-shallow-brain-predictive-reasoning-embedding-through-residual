@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Residual-disentanglement reproduction completed on scaled Qwen3-1.7B with two GPU-run seeds. Validation passes and scores support hierarchy, orthogonality, and residual specificity."
+notes: "Continuation audit restored core_claim_plus: implementation is the actual residual-disentanglement method, standalone evaluation passes, and two GPU-run seeds support hierarchy, orthogonality, and residual specificity."

@@ -8,6 +8,7 @@
 - `eval/evaluate_residuals.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
 - Scripts and container setup are prepared for GPU reproduction jobs.
 - Audit found and fixed one integrity issue: saturation layers are now selected independently instead of forcing the target hierarchy during selection.
+- Continuation audit on 2026-06-23 confirmed the current implementation is a real reproduction of the paper's computational method and that evaluation remains method-independent.
 
 ## Results
 
@@ -60,12 +61,19 @@ Latest lightweight checks on 2026-06-23:
 
 - `python -m py_compile data/minimal_pairs.py eval/evaluate_residuals.py method/residual_disentanglement.py`
 - `python validate.py --compare`
+- `bash scripts/evaluate.sh checkpoints/residual_disentanglement/residual_results.json checkpoints/residual_disentanglement_seed21/residual_results.json`
 
 Current submission prepared at 2026-06-23 18:47 UTC:
 
 - `scripts/run.sh` now runs the established seed-13 setting plus an additional seed-21 setting with the same grouped-CV protocol and residual-corpus scale.
 - `eval/evaluate_residuals.py` can merge multiple method artifacts into one `scoring/scores.json` without importing method code.
 - The next job is intended to test whether the core claim is stable across a second sampling seed; if it succeeds, this may justify `core_claim_plus`.
+
+Continuation audit at 2026-06-23 21:34 UTC:
+
+- Audited `method/`, `data/`, `eval/`, scripts, scoring docs, and environment files.
+- Confirmed `eval/` does not import `method/` and scores are computed from existing GPU-run artifacts rather than copied from the paper.
+- Restored the reset milestone to `core_claim_plus`; no implementation defect was found that would require rewriting working files.
 
 ## Remaining
 
