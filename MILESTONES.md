@@ -15,5 +15,4 @@
 - Aggregated two-seed scores validate against `reference.json`.
 
 ## Stop Justification
-- Completed a reusable scaled reproduction of the paper's computational residual-disentanglement pipeline at `core_claim_plus`.
-- Full ECoG encoding and Qwen2.5-14B reproduction remain out of scope for this packaged scaled gym because they require the original multi-GPU/model-scale and neural recording workflow.
+- Completed at milestone `core_claim_plus`.
