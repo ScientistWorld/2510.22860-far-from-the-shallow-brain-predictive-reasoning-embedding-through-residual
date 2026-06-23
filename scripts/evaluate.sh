@@ -15,8 +15,9 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   ./evaluate.sh                                                   # evaluate packaged default artifact
+#   ./evaluate.sh checkpoints/run_a/residual_results.json           # evaluate one artifact
+#   ./evaluate.sh checkpoints/run_a/residual_results.json checkpoints/run_b/residual_results.json
 #
 # Called from run.sh after training, or independently.
 

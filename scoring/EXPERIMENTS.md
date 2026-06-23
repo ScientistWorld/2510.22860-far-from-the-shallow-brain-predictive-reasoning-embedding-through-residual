@@ -6,8 +6,8 @@ Tests whether a system can identify a depth-ordered progression of linguistic an
 
 ## residual_orthogonality
 
-Tests whether the produced feature spaces are separated from one another instead of all reflecting the same entangled hidden-state signal. This is the main constraint target: a system should not improve by keeping high overlap among features.
+Tests whether the submitted feature spaces are separated from one another instead of all reflecting the same entangled hidden-state signal. This is the main constraint target: a system should not improve by keeping high overlap among features.
 
 ## residual_probe_specificity
 
-Tests whether separated representations retain task-relevant information. A useful separation should make each feature more predictive for its matching diagnostic task than for unrelated tasks.
+Tests whether submitted feature representations retain task-relevant information. A useful representation set should make each feature more predictive for its matching diagnostic task than for unrelated tasks.

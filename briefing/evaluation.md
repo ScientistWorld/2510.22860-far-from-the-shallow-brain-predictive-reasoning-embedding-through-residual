@@ -2,16 +2,20 @@
 
 ## Metrics
 
-The benchmark measures three properties:
+The benchmark scores candidate artifacts on three properties:
 
 - `hierarchy_correct`: whether selected feature layers follow the expected order, with lexical before syntax, syntax before meaning, and meaning before reasoning. Higher is better.
-- `offdiag_mean_abs_cosine` and `offdiag_max_abs_cosine`: average and worst-case absolute cosine overlap among the four feature representations. Lower is better because overlap indicates entanglement.
-- `specificity_gap`: task probes should work best on the matching feature and worse on non-matching features. Higher is better.
+- `offdiag_mean_abs_cosine` and `offdiag_max_abs_cosine`: average and worst-case absolute cosine overlap among the four submitted feature representations. Lower is better because overlap indicates entanglement.
+- `specificity_gap`: diagnostic probes should work best on the matching feature and worse on non-matching features. Higher is better.
 
-## Baselines and Targets
+Constraint metrics are scored alongside benefit metrics. A candidate that improves the layer-ordering or task-specificity scores by collapsing all features into the same representation should be penalized by the overlap metrics.
 
-The paper reports Qwen3-1.7B saturation layers of syntax 9, meaning 16, and reasoning 19. It also reports that raw hidden states can have high overlap, with meaning and reasoning hidden states reaching 0.751 mean absolute cosine similarity, while residual feature embeddings have off-diagonal similarity no greater than 0.045.
+## Artifact Contract
 
-## Evaluation Protocol
+A candidate method must write one or more JSON artifacts containing:
 
-Run `scripts/method.sh` to produce `checkpoints/residual_disentanglement/residual_results.json`, or `scripts/run.sh` to run the packaged multi-seed reproduction. Then run `scripts/evaluate.sh`, which reads one or more artifacts and writes `scoring/scores.json`. The evaluator imports only `eval/` code and does not call into `method/`, so any future method that writes the same artifact fields can be scored without changing the evaluation script.
+- the selected layer index for each feature group;
+- pairwise feature-overlap summaries or the matrices needed to compute them;
+- probe scores for matching and non-matching feature/task pairs.
+
+`scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`. It does not run candidate training or inference code. Any future method that writes the same artifact fields can be scored without changing the evaluator.

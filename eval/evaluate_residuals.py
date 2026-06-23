@@ -115,7 +115,7 @@ def main() -> None:
         "--artifact",
         action="append",
         default=None,
-        help="Path to a method artifact produced by scripts/method.sh. May be provided multiple times.",
+        help="Path to a candidate artifact JSON file. May be provided multiple times.",
     )
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()

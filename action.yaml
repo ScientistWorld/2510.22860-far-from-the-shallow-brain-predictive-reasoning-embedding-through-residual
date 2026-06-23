@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim plus is complete. Restored run.sh to the two-seed residual-disentanglement reproduction, expanded scores.json metrics, and validate.py --compare passes."
+notes: "Final verification passed. Method-agnostic docs were tightened, download URLs were checked, and validate.py --compare passes."
