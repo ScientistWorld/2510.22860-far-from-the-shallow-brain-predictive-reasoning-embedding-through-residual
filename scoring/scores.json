@@ -14,13 +14,13 @@
     },
     "residual_orthogonality": {
       "results": {
-        "raw_hidden_states": {
-          "offdiag_mean_abs_cosine": 0.39823414913068217,
-          "offdiag_max_abs_cosine": 0.9116832613945007
-        },
         "residual_disentanglement": {
           "offdiag_mean_abs_cosine": 0.06220070857636245,
           "offdiag_max_abs_cosine": 0.2651813648584066
+        },
+        "raw_hidden_states": {
+          "offdiag_mean_abs_cosine": 0.39823414913068217,
+          "offdiag_max_abs_cosine": 0.9116832613945007
         }
       }
     },

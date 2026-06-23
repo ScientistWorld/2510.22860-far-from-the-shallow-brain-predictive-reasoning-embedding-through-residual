@@ -51,6 +51,12 @@ Latest lightweight checks on 2026-06-23:
 - `python -m py_compile data/minimal_pairs.py eval/evaluate_residuals.py method/residual_disentanglement.py`
 - `python validate.py --compare`
 
+Current submission prepared at 2026-06-23 18:47 UTC:
+
+- `scripts/run.sh` now runs the established seed-13 setting plus an additional seed-21 setting with the same grouped-CV protocol and residual-corpus scale.
+- `eval/evaluate_residuals.py` can merge multiple method artifacts into one `scoring/scores.json` without importing method code.
+- The next job is intended to test whether the core claim is stable across a second sampling seed; if it succeeds, this may justify `core_claim_plus`.
+
 ## Remaining
 
 - Full ECoG encoding remains a larger extension.

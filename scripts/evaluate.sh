@@ -26,5 +26,13 @@ cd /home/user
 
 mkdir -p scoring
 
-ARTIFACT="${1:-checkpoints/residual_disentanglement/residual_results.json}"
-python eval/evaluate_residuals.py --artifact "$ARTIFACT" --output scoring/scores.json
+if [ "$#" -eq 0 ]; then
+  set -- checkpoints/residual_disentanglement/residual_results.json
+fi
+
+ARGS=()
+for ARTIFACT in "$@"; do
+  ARGS+=(--artifact "$ARTIFACT")
+done
+
+python eval/evaluate_residuals.py "${ARGS[@]}" --output scoring/scores.json

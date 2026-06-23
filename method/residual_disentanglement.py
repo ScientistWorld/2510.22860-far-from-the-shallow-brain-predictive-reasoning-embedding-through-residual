@@ -325,6 +325,7 @@ def main() -> None:
     artifact = {
         "model_path": args.model_path,
         "device": _device(),
+        "seed": args.seed,
         "limit_per_task": args.limit_per_task,
         "residual_corpus_size": args.residual_corpus_size,
         "epsilon": args.epsilon,

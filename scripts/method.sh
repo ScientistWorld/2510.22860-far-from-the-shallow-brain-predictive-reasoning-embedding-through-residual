@@ -12,11 +12,12 @@ cd /home/user
 
 python method/residual_disentanglement.py \
   --model-path data/downloads/Qwen3-1.7B \
-  --output-dir checkpoints/residual_disentanglement \
+  --output-dir "${OUTPUT_DIR:-checkpoints/residual_disentanglement}" \
   --limit-per-task "${LIMIT_PER_TASK:-96}" \
   --residual-corpus-size "${RESIDUAL_CORPUS_SIZE:-384}" \
   --batch-size "${BATCH_SIZE:-2}" \
   --max-length "${MAX_LENGTH:-96}" \
-  --epsilon "${SATURATION_EPSILON:-0.02}"
+  --epsilon "${SATURATION_EPSILON:-0.02}" \
+  --seed "${SEED:-13}"
 
-bash scripts/evaluate.sh checkpoints/residual_disentanglement/residual_results.json
+bash scripts/evaluate.sh "${OUTPUT_DIR:-checkpoints/residual_disentanglement}/residual_results.json"
