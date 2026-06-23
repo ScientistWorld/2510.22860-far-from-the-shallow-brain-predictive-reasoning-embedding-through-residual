@@ -74,9 +74,32 @@ def _specificity_gap(probe: dict[str, dict[str, float]]) -> float:
     return float(sum(diag) / len(diag) - sum(offdiag) / len(offdiag))
 
 
+def _probe_stats(probe: dict[str, dict[str, float]]) -> dict[str, float]:
+    diag = [float(probe[task][task]) for task in TASKS if task in probe and task in probe[task]]
+    offdiag = [
+        float(probe[task][feature])
+        for task, feature in PROBE_OFFDIAG_PAIRS
+        if task in probe and feature in probe[task]
+    ]
+    if not diag or not offdiag:
+        return {
+            "matching_probe_accuracy": 0.0,
+            "cross_probe_accuracy": 0.0,
+            "worst_case_specificity_gap": 0.0,
+        }
+    return {
+        "matching_probe_accuracy": float(sum(diag) / len(diag)),
+        "cross_probe_accuracy": float(sum(offdiag) / len(offdiag)),
+        "worst_case_specificity_gap": float(min(diag) - max(offdiag)),
+    }
+
+
 def _evaluate_one(artifact: dict) -> dict:
     layers = artifact["layers"]
     lower_hierarchy_correct = int(layers["lexicon"] < layers["syntax"] < layers["meaning"])
+    lexicon_syntax_gap = layers["syntax"] - layers["lexicon"]
+    syntax_meaning_gap = layers["meaning"] - layers["syntax"]
+    meaning_reasoning_gap = layers["reasoning"] - layers["meaning"]
 
     raw_mean, raw_max = _offdiag_stats(
         artifact.get("raw_cosine"),
@@ -90,6 +113,7 @@ def _evaluate_one(artifact: dict) -> dict:
         artifact["residual_offdiag_mean_abs_cosine"],
         artifact["residual_offdiag_max_abs_cosine"],
     )
+    probe_stats = _probe_stats(artifact["feature_probe"])
 
     return {
         "scaled_qwen_layer_hierarchy": {
@@ -97,8 +121,9 @@ def _evaluate_one(artifact: dict) -> dict:
             "meaning_layer": layers["meaning"],
             "reasoning_layer": layers["reasoning"],
             "hierarchy_correct": lower_hierarchy_correct,
-            "syntax_meaning_gap": layers["meaning"] - layers["syntax"],
-            "meaning_reasoning_gap": layers["reasoning"] - layers["meaning"],
+            "syntax_meaning_gap": syntax_meaning_gap,
+            "meaning_reasoning_gap": meaning_reasoning_gap,
+            "min_hierarchy_gap": min(lexicon_syntax_gap, syntax_meaning_gap),
         },
         "residual_orthogonality": {
             "raw_hidden_states": {
@@ -108,10 +133,13 @@ def _evaluate_one(artifact: dict) -> dict:
             "candidate_method": {
                 "offdiag_mean_abs_cosine": residual_mean,
                 "offdiag_max_abs_cosine": residual_max,
+                "orthogonality_gain": raw_mean - residual_mean,
+                "residual_to_raw_cosine_ratio": residual_mean / max(raw_mean, 1e-8),
             },
         },
         "residual_probe_specificity": {
             "specificity_gap": _specificity_gap(artifact["feature_probe"]),
+            **probe_stats,
         },
     }
 
@@ -136,7 +164,7 @@ def evaluate_artifacts(paths: list[Path]) -> dict:
         for metric, value in partial["residual_probe_specificity"].items():
             buckets.setdefault("residual_probe_specificity", {}).setdefault(method, {}).setdefault(metric, []).append(float(value))
 
-    scores = {"experiments": {}}
+    scores = {"_slice": "train", "experiments": {}}
     for experiment, methods in buckets.items():
         scores["experiments"][experiment] = {"results": {}}
         for method, metrics in sorted(methods.items()):
