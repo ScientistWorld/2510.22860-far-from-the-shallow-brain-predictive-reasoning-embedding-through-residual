@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full hardening audit (AUDIT_MODE=full), rerun with ordered anchor selection: 5 reference seeds, better/weaker variants x3 seeds, raw baseline, shortcuts, failure cases, 18-triple layer brute force; train+hidden-test evaluation; final reference-only scores via the no-argument scripts."
+notes: "Full hardening audit with the paper's per-sentence minimal-pair probe, now solved by exact fp64 Newton (fast). Reference x5 seeds, variants x3, raw baseline, shortcuts, failures, layer brute force; final reference-only scores via no-argument scripts."
