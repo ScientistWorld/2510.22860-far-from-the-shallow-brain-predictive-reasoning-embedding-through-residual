@@ -1,0 +1,37 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "residual_probe_specificity": {
+      "results": {
+        "vprobe_layers_4_10_22": {
+          "specificity_gap": -0.04388888888888894,
+          "matching_probe_accuracy": 0.6666666666666666,
+          "reasoning_probe_accuracy": 0.5854166666666667,
+          "lower_task_leakage": 0.2947222222222223
+        },
+        "vref_seed144": {
+          "specificity_gap": 0.02083333333333337,
+          "matching_probe_accuracy": 0.6963888888888888,
+          "reasoning_probe_accuracy": 0.5983333333333334,
+          "lower_task_leakage": 0.27486111111111106
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "results": {
+        "vprobe_layers_4_10_22": {
+          "lower_feature_r2": 0.04761577450855459,
+          "reasoning_lower_r2": 0.1112740174159913,
+          "offdiag_mean_abs_cosine": 0.030267748050391674,
+          "offdiag_max_abs_cosine": 0.03997981920838356
+        },
+        "vref_seed144": {
+          "lower_feature_r2": 0.010823334401804644,
+          "reasoning_lower_r2": 0.015633292363010143,
+          "offdiag_mean_abs_cosine": 0.03053188944856326,
+          "offdiag_max_abs_cosine": 0.051958803087472916
+        }
+      }
+    }
+  }
+}
