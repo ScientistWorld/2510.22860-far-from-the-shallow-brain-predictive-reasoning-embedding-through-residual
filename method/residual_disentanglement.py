@@ -297,6 +297,17 @@ class RidgeStats:
         }
 
 
+def tal_corpus_documents(seed: int) -> list[str]:
+    """Fit-split TAL episodes in a seed-dependent random order.
+
+    The corpus is the first `--corpus-tokens` tokens of this order, i.e. a random
+    subset of episodes; a larger budget with the same seed is a superset.
+    """
+    docs = [text for _, text in load_tal_documents("fit")]
+    order = np.random.default_rng(seed).permutation(len(docs))
+    return [docs[i] for i in order]
+
+
 def mapping_plan(layers: dict[str, int], residualize: str) -> dict[str, list[str]]:
     if residualize == "previous":
         return {"syntax": ["lexicon"], "meaning": ["syntax"], "reasoning": ["meaning"]}
@@ -315,11 +326,11 @@ def fit_residual_maps(args, tokenizer, model, layers, plan):
         f: RidgeStats(d * len(lows), d, folds, dev) for f, lows in plan.items() if lows
     }
     if not stats:
-        return {}, {}, {"corpus_tokens": 0}
+        return {}, {"corpus_tokens": 0, "corpus_documents": 0, "ridge": {}}
     anchor_layers = sorted({layers[f] for f in FEATURES})
     n_tokens = 0
     if args.corpus == "tal":
-        docs = [text for _, text in load_tal_documents("fit")]
+        docs = tal_corpus_documents(args.seed)
         # CV folds interleave blocks of `batch_size` windows (about 800 tokens),
         # so the four folds stay balanced even when the corpus is one episode.
         for batch_index, doc_index, states in iterate_text_states(

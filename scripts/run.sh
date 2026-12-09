@@ -7,4 +7,4 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-bash redteam/hardening/audit_job.sh "${AUDIT_MODE:-smoke}"
+bash redteam/hardening/audit_job.sh "${AUDIT_MODE:-full}"

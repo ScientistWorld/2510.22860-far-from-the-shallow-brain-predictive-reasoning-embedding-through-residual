@@ -31,15 +31,15 @@ SYN, MEAN, REAS = [4, 6], [11, 14, 17], [19, 22, 25]
 def fit(args) -> None:
     import torch
 
-    from data.minimal_pairs import load_tal_documents
-    from method.residual_disentanglement import RidgeStats, device, iterate_text_states, load_model, log
+    from method.residual_disentanglement import (
+        RidgeStats, device, iterate_text_states, load_model, log, tal_corpus_documents)
 
     tokenizer, model = load_model(ROOT / "data/downloads/Qwen3-1.7B")
     dev = device()
     maps = [(0, s) for s in SYN] + [(s, m) for s in SYN for m in MEAN] + [(m, r) for m in MEAN for r in REAS if r > m]
     stats = {k: RidgeStats(2048, 2048, 4, dev) for k in maps}
     layers = sorted({0, *SYN, *MEAN, *REAS})
-    docs = [t for _, t in load_tal_documents("fit")]
+    docs = tal_corpus_documents(13)  # the same episode sample as reference seed 13
     n = 0
     for batch_index, _, st in iterate_text_states(docs, tokenizer, model, layers, 32, 50, 25, args.corpus_tokens):
         for low, high in maps:
