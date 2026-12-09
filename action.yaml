@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening audit: held-out TAL episodes removed from the visible corpus (now only under eval/test/downloads), so the reference corpus sample changes; brute-force grid widened to 27 triples around the reference layers. Reference x5, variants x3, raw baseline, shortcuts, failures; final reference-only scores via no-argument scripts."
+notes: "Hardening complete (see HARDENING.md). Evaluators rebuild features from the frozen model on held-out inputs and recompute every metric; per-sentence probes as in the paper; worst values for any failure. Reference = 5-seed mean. Better variants +1.16/+1.15 vs seed sd 0.77; raw baseline -225; shortcuts -99 to -106; train-selected brute force -0.05; failures -749. Orthogonality reproduced; probe specificity only in direction. ECoG not reproduced."
