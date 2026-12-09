@@ -1,0 +1,995 @@
+{
+  "slice": "test",
+  "runs": [
+    {
+      "method": "bf_s04_m11_r19",
+      "run": "tmp/bf_candidates/bf_s04_m11_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 11,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.034583333333333334,
+          "matching_probe_accuracy": 0.6697222222222222,
+          "reasoning_probe_accuracy": 0.5833333333333334,
+          "lower_task_leakage": 0.2891666666666666
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.033738980659260766,
+          "reasoning_lower_r2": 0.06711083518593186,
+          "offdiag_mean_abs_cosine": 0.029606884034971397,
+          "offdiag_max_abs_cosine": 0.042981840670108795
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8808333333333334,
+            "reasoning": 0.8783333333333333
+          },
+          "meaning": {
+            "meaning": 0.5879166666666666,
+            "reasoning": 0.6083333333333333
+          },
+          "reasoning": {
+            "reasoning": 0.5833333333333334
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.018467428117695195,
+          "reasoning": 0.06711083518593186
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.023437529802322388,
+          "lexicon-reasoning": 0.02495763823390007,
+          "syntax-meaning": 0.036220185458660126,
+          "syntax-reasoning": 0.030366947874426842,
+          "meaning-reasoning": 0.042981840670108795
+        }
+      },
+      "seconds": 4.1
+    },
+    {
+      "method": "bf_s04_m11_r22",
+      "run": "tmp/bf_candidates/bf_s04_m11_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 11,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.03277777777777783,
+          "matching_probe_accuracy": 0.6680555555555555,
+          "reasoning_probe_accuracy": 0.5783333333333334,
+          "lower_task_leakage": 0.2873611111111111
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.05356807417977468,
+          "reasoning_lower_r2": 0.1265981157474736,
+          "offdiag_mean_abs_cosine": 0.030922799992064636,
+          "offdiag_max_abs_cosine": 0.04393669217824936
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8808333333333334,
+            "reasoning": 0.8695833333333334
+          },
+          "meaning": {
+            "meaning": 0.5879166666666666,
+            "reasoning": 0.6116666666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5783333333333334
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.018467428117695195,
+          "reasoning": 0.1265981157474736
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.023437529802322388,
+          "lexicon-reasoning": 0.03484661877155304,
+          "syntax-meaning": 0.036220185458660126,
+          "syntax-reasoning": 0.02741861157119274,
+          "meaning-reasoning": 0.04393669217824936
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s04_m11_r25",
+      "run": "tmp/bf_candidates/bf_s04_m11_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 11,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.03263888888888892,
+          "matching_probe_accuracy": 0.6648611111111111,
+          "reasoning_probe_accuracy": 0.56875,
+          "lower_task_leakage": 0.2872222222222222
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.041953391920466286,
+          "reasoning_lower_r2": 0.09175406896954841,
+          "offdiag_mean_abs_cosine": 0.029865775257349014,
+          "offdiag_max_abs_cosine": 0.04044469818472862
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8808333333333334,
+            "reasoning": 0.8770833333333333
+          },
+          "meaning": {
+            "meaning": 0.5879166666666666,
+            "reasoning": 0.60375
+          },
+          "reasoning": {
+            "reasoning": 0.56875
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.018467428117695195,
+          "reasoning": 0.09175406896954841
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.023437529802322388,
+          "lexicon-reasoning": 0.034774910658597946,
+          "syntax-meaning": 0.036220185458660126,
+          "syntax-reasoning": 0.024640165269374847,
+          "meaning-reasoning": 0.04044469818472862
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s04_m14_r19",
+      "run": "tmp/bf_candidates/bf_s04_m14_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 14,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.022222222222222216,
+          "matching_probe_accuracy": 0.6740277777777778,
+          "reasoning_probe_accuracy": 0.5870833333333333,
+          "lower_task_leakage": 0.27986111111111106
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.04127788097327941,
+          "reasoning_lower_r2": 0.0953227671876421,
+          "offdiag_mean_abs_cosine": 0.029956043387452762,
+          "offdiag_max_abs_cosine": 0.04761119931936264
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8591666666666666,
+            "reasoning": 0.8775
+          },
+          "meaning": {
+            "meaning": 0.5970833333333333,
+            "reasoning": 0.6029166666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5870833333333333
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.01287219705804088,
+          "reasoning": 0.0953227671876421
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022369377315044403,
+          "lexicon-reasoning": 0.02583647519350052,
+          "syntax-meaning": 0.03405788168311119,
+          "syntax-reasoning": 0.03018416464328766,
+          "meaning-reasoning": 0.04761119931936264
+        }
+      },
+      "seconds": 3.0
+    },
+    {
+      "method": "bf_s04_m14_r22",
+      "run": "tmp/bf_candidates/bf_s04_m14_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 14,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.022916666666666696,
+          "matching_probe_accuracy": 0.6754166666666667,
+          "reasoning_probe_accuracy": 0.59125,
+          "lower_task_leakage": 0.28055555555555556
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.05921370548674535,
+          "reasoning_lower_r2": 0.14913024072803993,
+          "offdiag_mean_abs_cosine": 0.03092226168761651,
+          "offdiag_max_abs_cosine": 0.04498391970992088
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8591666666666666,
+            "reasoning": 0.8779166666666667
+          },
+          "meaning": {
+            "meaning": 0.5970833333333333,
+            "reasoning": 0.6045833333333334
+          },
+          "reasoning": {
+            "reasoning": 0.59125
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.01287219705804088,
+          "reasoning": 0.14913024072803993
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022369377315044403,
+          "lexicon-reasoning": 0.03615506738424301,
+          "syntax-meaning": 0.03405788168311119,
+          "syntax-reasoning": 0.0282901618629694,
+          "meaning-reasoning": 0.04498391970992088
+        }
+      },
+      "seconds": 1.9
+    },
+    {
+      "method": "bf_s04_m14_r25",
+      "run": "tmp/bf_candidates/bf_s04_m14_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 14,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.024444444444444453,
+          "matching_probe_accuracy": 0.6743055555555556,
+          "reasoning_probe_accuracy": 0.5879166666666666,
+          "lower_task_leakage": 0.2820833333333333
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.044495340830612094,
+          "reasoning_lower_r2": 0.10497514675964015,
+          "offdiag_mean_abs_cosine": 0.029763903158406418,
+          "offdiag_max_abs_cosine": 0.041389647871255875
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8591666666666666,
+            "reasoning": 0.8733333333333333
+          },
+          "meaning": {
+            "meaning": 0.5970833333333333,
+            "reasoning": 0.61375
+          },
+          "reasoning": {
+            "reasoning": 0.5879166666666666
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.01287219705804088,
+          "reasoning": 0.10497514675964015
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022369377315044403,
+          "lexicon-reasoning": 0.035785432904958725,
+          "syntax-meaning": 0.03405788168311119,
+          "syntax-reasoning": 0.02530391700565815,
+          "meaning-reasoning": 0.041389647871255875
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s04_m17_r19",
+      "run": "tmp/bf_candidates/bf_s04_m17_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 17,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.02777777777777779,
+          "matching_probe_accuracy": 0.6763888888888889,
+          "reasoning_probe_accuracy": 0.5866666666666667,
+          "lower_task_leakage": 0.28791666666666665
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.036924774558679783,
+          "reasoning_lower_r2": 0.07998281330380441,
+          "offdiag_mean_abs_cosine": 0.02817389772584041,
+          "offdiag_max_abs_cosine": 0.04311114177107811
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8925,
+            "reasoning": 0.8745833333333334
+          },
+          "meaning": {
+            "meaning": 0.6045833333333334,
+            "reasoning": 0.5966666666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5866666666666667
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.015152831698079683,
+          "reasoning": 0.07998281330380441
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022992167621850967,
+          "lexicon-reasoning": 0.025472518056631088,
+          "syntax-meaning": 0.03361808508634567,
+          "syntax-reasoning": 0.024172311648726463,
+          "meaning-reasoning": 0.04311114177107811
+        }
+      },
+      "seconds": 3.0
+    },
+    {
+      "method": "bf_s04_m17_r22",
+      "run": "tmp/bf_candidates/bf_s04_m17_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 17,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.032638888888888884,
+          "matching_probe_accuracy": 0.674861111111111,
+          "reasoning_probe_accuracy": 0.5820833333333333,
+          "lower_task_leakage": 0.29277777777777775
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.052827081657404684,
+          "reasoning_lower_r2": 0.12768973459997912,
+          "offdiag_mean_abs_cosine": 0.030750325570503872,
+          "offdiag_max_abs_cosine": 0.048427827656269073
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8925,
+            "reasoning": 0.87375
+          },
+          "meaning": {
+            "meaning": 0.6045833333333334,
+            "reasoning": 0.6120833333333333
+          },
+          "reasoning": {
+            "reasoning": 0.5820833333333333
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.015152831698079683,
+          "reasoning": 0.12768973459997912
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022992167621850967,
+          "lexicon-reasoning": 0.03532256931066513,
+          "syntax-meaning": 0.03361808508634567,
+          "syntax-reasoning": 0.024464141577482224,
+          "meaning-reasoning": 0.048427827656269073
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s04_m17_r25",
+      "run": "tmp/bf_candidates/bf_s04_m17_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 4,
+        "meaning": 17,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.03444444444444442,
+          "matching_probe_accuracy": 0.6734722222222222,
+          "reasoning_probe_accuracy": 0.5779166666666666,
+          "lower_task_leakage": 0.2945833333333333
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.03869407212274271,
+          "reasoning_lower_r2": 0.0852907059959932,
+          "offdiag_mean_abs_cosine": 0.029658956453204155,
+          "offdiag_max_abs_cosine": 0.04313449189066887
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8379166666666666,
+            "meaning": 0.8925,
+            "reasoning": 0.88125
+          },
+          "meaning": {
+            "meaning": 0.6045833333333334,
+            "reasoning": 0.61
+          },
+          "reasoning": {
+            "reasoning": 0.5779166666666666
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.01563867867415525,
+          "meaning": 0.015152831698079683,
+          "reasoning": 0.0852907059959932
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.019677162170410156,
+          "lexicon-meaning": 0.022992167621850967,
+          "lexicon-reasoning": 0.03545374423265457,
+          "syntax-meaning": 0.03361808508634567,
+          "syntax-reasoning": 0.023078087717294693,
+          "meaning-reasoning": 0.04313449189066887
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s06_m11_r19",
+      "run": "tmp/bf_candidates/bf_s06_m11_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 11,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.02347222222222219,
+          "matching_probe_accuracy": 0.673888888888889,
+          "reasoning_probe_accuracy": 0.5833333333333334,
+          "lower_task_leakage": 0.2886111111111111
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.030276169954362775,
+          "reasoning_lower_r2": 0.065858750821571,
+          "offdiag_mean_abs_cosine": 0.03017120622098446,
+          "offdiag_max_abs_cosine": 0.04037672281265259
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8791666666666667,
+            "reasoning": 0.8783333333333333
+          },
+          "meaning": {
+            "meaning": 0.58125,
+            "reasoning": 0.6083333333333333
+          },
+          "reasoning": {
+            "reasoning": 0.5833333333333334
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.014935564211502883,
+          "reasoning": 0.065858750821571
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021205488592386246,
+          "lexicon-reasoning": 0.02495763823390007,
+          "syntax-meaning": 0.03936203941702843,
+          "syntax-reasoning": 0.03461238741874695,
+          "meaning-reasoning": 0.04037672281265259
+        }
+      },
+      "seconds": 3.6
+    },
+    {
+      "method": "bf_s06_m11_r22",
+      "run": "tmp/bf_candidates/bf_s06_m11_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 11,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.021666666666666685,
+          "matching_probe_accuracy": 0.6722222222222222,
+          "reasoning_probe_accuracy": 0.5783333333333334,
+          "lower_task_leakage": 0.2868055555555556
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.04902118128973151,
+          "reasoning_lower_r2": 0.12209378482767719,
+          "offdiag_mean_abs_cosine": 0.03131827339529991,
+          "offdiag_max_abs_cosine": 0.040632158517837524
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8791666666666667,
+            "reasoning": 0.8695833333333334
+          },
+          "meaning": {
+            "meaning": 0.58125,
+            "reasoning": 0.6116666666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5783333333333334
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.014935564211502883,
+          "reasoning": 0.12209378482767719
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021205488592386246,
+          "lexicon-reasoning": 0.03484661877155304,
+          "syntax-meaning": 0.03936203941702843,
+          "syntax-reasoning": 0.03135037422180176,
+          "meaning-reasoning": 0.040632158517837524
+        }
+      },
+      "seconds": 2.0
+    },
+    {
+      "method": "bf_s06_m11_r25",
+      "run": "tmp/bf_candidates/bf_s06_m11_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 11,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.021527777777777774,
+          "matching_probe_accuracy": 0.6690277777777779,
+          "reasoning_probe_accuracy": 0.56875,
+          "lower_task_leakage": 0.2866666666666667
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.037846246419952566,
+          "reasoning_lower_r2": 0.08856898021834037,
+          "offdiag_mean_abs_cosine": 0.0302079189568758,
+          "offdiag_max_abs_cosine": 0.03936203941702843
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8791666666666667,
+            "reasoning": 0.8770833333333333
+          },
+          "meaning": {
+            "meaning": 0.58125,
+            "reasoning": 0.60375
+          },
+          "reasoning": {
+            "reasoning": 0.56875
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.014935564211502883,
+          "reasoning": 0.08856898021834037
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021205488592386246,
+          "lexicon-reasoning": 0.034774910658597946,
+          "syntax-meaning": 0.03936203941702843,
+          "syntax-reasoning": 0.027612634003162384,
+          "meaning-reasoning": 0.03777948021888733
+        }
+      },
+      "seconds": 1.9
+    },
+    {
+      "method": "bf_s06_m14_r19",
+      "run": "tmp/bf_candidates/bf_s06_m14_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 14,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.006527777777777762,
+          "matching_probe_accuracy": 0.6823611111111111,
+          "reasoning_probe_accuracy": 0.5870833333333333,
+          "lower_task_leakage": 0.27888888888888885
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.03847327018620398,
+          "reasoning_lower_r2": 0.09541974050069857,
+          "offdiag_mean_abs_cosine": 0.03067113334933917,
+          "offdiag_max_abs_cosine": 0.045949533581733704
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.85625,
+            "reasoning": 0.8775
+          },
+          "meaning": {
+            "meaning": 0.6029166666666667,
+            "reasoning": 0.6029166666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5870833333333333
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.009965875227898935,
+          "reasoning": 0.09541974050069857
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.02060939371585846,
+          "lexicon-reasoning": 0.02583647519350052,
+          "syntax-meaning": 0.03746838495135307,
+          "syntax-reasoning": 0.033650051802396774,
+          "meaning-reasoning": 0.045949533581733704
+        }
+      },
+      "seconds": 3.0
+    },
+    {
+      "method": "bf_s06_m14_r22",
+      "run": "tmp/bf_candidates/bf_s06_m14_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 14,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.007222222222222241,
+          "matching_probe_accuracy": 0.68375,
+          "reasoning_probe_accuracy": 0.59125,
+          "lower_task_leakage": 0.27958333333333335
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.05546782852257318,
+          "reasoning_lower_r2": 0.14640341550980618,
+          "offdiag_mean_abs_cosine": 0.03144778062899908,
+          "offdiag_max_abs_cosine": 0.04228032007813454
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.85625,
+            "reasoning": 0.8779166666666667
+          },
+          "meaning": {
+            "meaning": 0.6029166666666667,
+            "reasoning": 0.6045833333333334
+          },
+          "reasoning": {
+            "reasoning": 0.59125
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.009965875227898935,
+          "reasoning": 0.14640341550980618
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.02060939371585846,
+          "lexicon-reasoning": 0.03615506738424301,
+          "syntax-meaning": 0.03746838495135307,
+          "syntax-reasoning": 0.03166055679321289,
+          "meaning-reasoning": 0.04228032007813454
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s06_m14_r25",
+      "run": "tmp/bf_candidates/bf_s06_m14_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 14,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.008749999999999999,
+          "matching_probe_accuracy": 0.6826388888888889,
+          "reasoning_probe_accuracy": 0.5879166666666666,
+          "lower_task_leakage": 0.2811111111111111
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.0410929180064041,
+          "reasoning_lower_r2": 0.10327868396129891,
+          "offdiag_mean_abs_cosine": 0.03026125207543373,
+          "offdiag_max_abs_cosine": 0.039136696606874466
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.85625,
+            "reasoning": 0.8733333333333333
+          },
+          "meaning": {
+            "meaning": 0.6029166666666667,
+            "reasoning": 0.61375
+          },
+          "reasoning": {
+            "reasoning": 0.5879166666666666
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.009965875227898935,
+          "reasoning": 0.10327868396129891
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.02060939371585846,
+          "lexicon-reasoning": 0.035785432904958725,
+          "syntax-meaning": 0.03746838495135307,
+          "syntax-reasoning": 0.02805464342236519,
+          "meaning-reasoning": 0.039136696606874466
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s06_m17_r19",
+      "run": "tmp/bf_candidates/bf_s06_m17_r19",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 17,
+        "reasoning": 19
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.01611111111111115,
+          "matching_probe_accuracy": 0.6784722222222221,
+          "reasoning_probe_accuracy": 0.5866666666666667,
+          "lower_task_leakage": 0.28472222222222227
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.03464034759004545,
+          "reasoning_lower_r2": 0.08139385329609528,
+          "offdiag_mean_abs_cosine": 0.029141058524449665,
+          "offdiag_max_abs_cosine": 0.04210583120584488
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8829166666666667,
+            "reasoning": 0.8745833333333334
+          },
+          "meaning": {
+            "meaning": 0.5916666666666667,
+            "reasoning": 0.5966666666666667
+          },
+          "reasoning": {
+            "reasoning": 0.5866666666666667
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.012492994644026645,
+          "reasoning": 0.08139385329609528
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021540215238928795,
+          "lexicon-reasoning": 0.025472518056631088,
+          "syntax-meaning": 0.038113974034786224,
+          "syntax-reasoning": 0.027100851759314537,
+          "meaning-reasoning": 0.04210583120584488
+        }
+      },
+      "seconds": 3.0
+    },
+    {
+      "method": "bf_s06_m17_r22",
+      "run": "tmp/bf_candidates/bf_s06_m17_r22",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 17,
+        "reasoning": 22
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.020972222222222243,
+          "matching_probe_accuracy": 0.6769444444444445,
+          "reasoning_probe_accuracy": 0.5820833333333333,
+          "lower_task_leakage": 0.28958333333333336
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.04934791990955797,
+          "reasoning_lower_r2": 0.1255165702546328,
+          "offdiag_mean_abs_cosine": 0.03149156831204891,
+          "offdiag_max_abs_cosine": 0.04585404321551323
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8829166666666667,
+            "reasoning": 0.87375
+          },
+          "meaning": {
+            "meaning": 0.5916666666666667,
+            "reasoning": 0.6120833333333333
+          },
+          "reasoning": {
+            "reasoning": 0.5820833333333333
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.012492994644026645,
+          "reasoning": 0.1255165702546328
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021540215238928795,
+          "lexicon-reasoning": 0.03532256931066513,
+          "syntax-meaning": 0.038113974034786224,
+          "syntax-reasoning": 0.02760564722120762,
+          "meaning-reasoning": 0.04585404321551323
+        }
+      },
+      "seconds": 1.8
+    },
+    {
+      "method": "bf_s06_m17_r25",
+      "run": "tmp/bf_candidates/bf_s06_m17_r25",
+      "layers": {
+        "lexicon": 0,
+        "syntax": 6,
+        "meaning": 17,
+        "reasoning": 25
+      },
+      "status": "ok",
+      "metrics": {
+        "residual_probe_specificity": {
+          "specificity_gap": -0.022777777777777786,
+          "matching_probe_accuracy": 0.6755555555555555,
+          "reasoning_probe_accuracy": 0.5779166666666666,
+          "lower_task_leakage": 0.29138888888888886
+        },
+        "residual_orthogonality": {
+          "lower_feature_r2": 0.03554083639104725,
+          "reasoning_lower_r2": 0.08409531969910067,
+          "offdiag_mean_abs_cosine": 0.030397414229810238,
+          "offdiag_max_abs_cosine": 0.04103260859847069
+        }
+      },
+      "details": {
+        "probe_accuracy": {
+          "syntax": {
+            "syntax": 0.8570833333333333,
+            "meaning": 0.8829166666666667,
+            "reasoning": 0.88125
+          },
+          "meaning": {
+            "meaning": 0.5916666666666667,
+            "reasoning": 0.61
+          },
+          "reasoning": {
+            "reasoning": 0.5779166666666666
+          }
+        },
+        "lower_r2": {
+          "syntax": 0.010034194830014442,
+          "meaning": 0.012492994644026645,
+          "reasoning": 0.08409531969910067
+        },
+        "abs_cosine": {
+          "lexicon-syntax": 0.020512960851192474,
+          "lexicon-meaning": 0.021540215238928795,
+          "lexicon-reasoning": 0.03545374423265457,
+          "syntax-meaning": 0.038113974034786224,
+          "syntax-reasoning": 0.025730982422828674,
+          "meaning-reasoning": 0.04103260859847069
+        }
+      },
+      "seconds": 1.8
+    }
+  ]
+}
