@@ -64,11 +64,17 @@
       "results": {
         "residual_disentanglement": {
           "type": "proposed",
-          "specificity_gap": 0.017333,
-          "matching_probe_accuracy": 0.694861,
-          "reasoning_probe_accuracy": 0.595833,
-          "lower_task_leakage": 0.277667
+          "specificity_gap": 0.018778,
+          "matching_probe_accuracy": 0.694694,
+          "reasoning_probe_accuracy": 0.593583,
+          "lower_task_leakage": 0.276806
         }
+      },
+      "_reference_seed_sd": {
+        "specificity_gap": 0.005666,
+        "matching_probe_accuracy": 0.003589,
+        "reasoning_probe_accuracy": 0.002458,
+        "lower_task_leakage": 0.002769
       }
     },
     "residual_orthogonality": {
@@ -105,11 +111,17 @@
       "results": {
         "residual_disentanglement": {
           "type": "proposed",
-          "lower_feature_r2": 0.012828,
-          "reasoning_lower_r2": 0.019814,
-          "offdiag_mean_abs_cosine": 0.030288,
-          "offdiag_max_abs_cosine": 0.049267
+          "lower_feature_r2": 0.012147,
+          "reasoning_lower_r2": 0.019224,
+          "offdiag_mean_abs_cosine": 0.030289,
+          "offdiag_max_abs_cosine": 0.049416
         }
+      },
+      "_reference_seed_sd": {
+        "lower_feature_r2": 0.003486,
+        "reasoning_lower_r2": 0.011617,
+        "offdiag_mean_abs_cosine": 0.000703,
+        "offdiag_max_abs_cosine": 0.005359
       }
     }
   }

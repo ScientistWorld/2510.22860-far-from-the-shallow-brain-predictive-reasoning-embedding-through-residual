@@ -1,5 +1,7 @@
 # Train/Test Evaluation Design Notes
 
+> Superseded by the hardening iteration (2026-12-09): the evaluators, artifact contract and experiments described here were replaced. See `HARDENING.md`, `briefing/evaluation.md` and `scoring/TARGETS.md`.
+
 ## Checks performed
 
 - Read `eval/train/evaluate.py` and `eval/test/evaluate.py` side by side.

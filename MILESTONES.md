@@ -4,6 +4,15 @@
 
 ## Progress Log
 
+### [2026-12-09] - core_claim_plus (hardening iteration)
+- Paper's procedure restored and checked on 5 seeds of Qwen3-1.7B: per-sentence minimal-pair probes, ordered saturation layers (8/13/16 on 3 seeds), and ridge maps fit on 160k tokens of *This American Life* with 4-fold CV.
+- Orthogonality claim reproduced on held-out natural speech:
+  - lower-layer R² 0.012 against 0.568 for raw hidden states;
+  - mean / max |cosine| 0.030 / 0.049 against 0.336 / 0.792 (paper: ≤ 0.045).
+- Probe-specificity claim reproduced in direction only. The gap is 0.019 against 0.009 for raw states, positive on every paired seed, but far smaller than the paper's 20–37% drops.
+- ECoG encoding is not reproduced, so the milestone stays at `core_claim_plus`.
+- Evaluation hardened; see `HARDENING.md`.
+
 ### [2026-06-23 22:07] - core_claim_plus
 - Final verification confirmed the workspace remains at `core_claim_plus`.
 - Rechecked method/problem separation, download URLs, evaluator artifact handling, train/test scoring slices, and `python validate.py --compare`.

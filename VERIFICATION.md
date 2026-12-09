@@ -1,5 +1,7 @@
 # Verification Report
 
+> Superseded by the hardening iteration (2026-12-09): the evaluators, artifact contract and experiments described here were replaced. See `HARDENING.md`, `briefing/evaluation.md` and `scoring/TARGETS.md`.
+
 ## Initial Assessment
 
 The workspace started at milestone `core_claim_plus`. The claim remains justified: the packaged reproduction has method artifacts, scored outputs, train/test evaluation slices, and `python validate.py --compare` passes. The reproduced results support the core claim on the scaled Qwen3-1.7B setting: ordered feature localization, reduced feature overlap relative to raw hidden states, and positive probe specificity.

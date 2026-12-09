@@ -1,5 +1,10 @@
 # Progress
 
+> **Current state (2026-12-09, hardening iteration):** the gym was rebuilt; see `HARDENING.md`.
+> - The method writes `feature_map.npz` files (`method/residual_disentanglement.py`).
+> - The evaluators `eval/train/evaluate.py` and `eval/test/evaluate.py` rebuild features from the frozen model and recompute every metric on held-out inputs.
+> - `eval/evaluate_residuals.py` and the JSON artifact contract described below no longer exist; the notes below are the earlier iterations' history.
+
 ## What Works
 
 - Paper analysis is complete enough to identify the computational reproduction target.

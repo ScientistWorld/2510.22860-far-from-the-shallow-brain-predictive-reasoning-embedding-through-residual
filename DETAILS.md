@@ -3,83 +3,171 @@
 - **Paper ID:** 2510.22860
 - **Title:** Far from the Shallow: Brain-Predictive Reasoning Embedding through Residual Disentanglement
 - **Domain:** Computational neuroscience / language-model interpretability
-- **TL;DR:** The paper separates lexical, syntactic, semantic, and reasoning information in LLM hidden states so deeper reasoning signals can be studied without shallow linguistic confounds.
+- **TL;DR:** Separate lexical, syntactic, semantic and reasoning information in LLM hidden states, so that deeper reasoning signals can be studied without shallow linguistic confounds.
 
 ## Short Summary
 
-The paper argues that full LLM hidden states are too entangled for clean brain-encoding analysis because shallow linguistic features dominate linear prediction. It identifies feature-specific layers using minimal-pair probes, then constructs residual embeddings by regressing lower-level layers out of higher-level layers. The resulting embeddings are validated by orthogonality and probing, then used to model ECoG responses during natural speech comprehension.
+The paper argues that full LLM hidden states are too entangled for clean brain-encoding analysis, because shallow linguistic features dominate linear prediction. It builds four feature-specific embeddings from a frozen LLM, validates that they are near-orthogonal and feature-specific, and uses them to model ECoG responses during natural speech comprehension.
 
-## Key Results
+## Key Results (paper)
 
-- Qwen2.5-14B shows ordered feature saturation at syntax layer 6, meaning layer 20, and reasoning layer 30.
-- Qwen3-1.7B, the scaled model used here, is reported with syntax layer 9, meaning layer 16, and reasoning layer 19.
-- Residual embeddings reduce off-diagonal cosine overlap to at most 0.045, while raw hidden states can show much larger overlap.
+- Qwen2.5-14B: features saturate at syntax layer 6, meaning layer 20 and reasoning layer 30. Qwen3-1.7B, the model used here, is reported at 9/16/19.
+- Off-diagonal |cosine| among the embeddings is at most 0.045, against about 0.75 among raw hidden states.
+- Lower-level probes drop on higher-level embeddings by 33.8%, 36.8% and 19.4%.
+- The isolated reasoning embedding predicts ECoG variance that other features do not, peaking around 350–400 ms.
 
----
+## This gym
+
+Two experiments, both scored on held-out inputs by evaluators that rebuild every feature from the frozen Qwen3-1.7B:
+
+- `residual_orthogonality`: redundancy with shallower layers and token-wise overlap on held-out natural speech.
+- `residual_probe_specificity`: per-sentence minimal-pair probes on held-out paradigms and properties.
+
+The ECoG analysis is not part of the gym.
 
 # Problem Definition
 
 ## Research Question
 
-Language-model hidden states mix several linguistic and cognitive signals. The problem is to separate representations associated with shallow linguistic processing from representations associated with deeper inference, then test whether those separated signals behave like distinct components rather than one entangled feature space.
+Language-model hidden states mix several kinds of information: lexical identity, syntax, conceptual meaning and multi-step inference. The question is whether a frozen language model's hidden states can be turned into four feature spaces (lexicon, syntax, meaning, reasoning) that each carry their own kind of information while sharing as little as possible with the shallower ones.
 
 ## Why It Matters
 
-Brain and behavior analyses that use full language-model hidden states can over-credit easy lexical or syntactic information. A useful benchmark should reward systems that expose deeper reasoning-related information while controlling for lower-level confounds.
+Brain-encoding and behavioural analyses that use whole hidden states tend to be dominated by shallow lexical and syntactic signal. Features that isolate deeper, reasoning-related information, without lower-level confounds, let such analyses ask what the deeper information explains on its own.
+
+## Setting
+
+- The model is fixed: Qwen3-1.7B (28 transformer layers plus the embedding layer, hidden size 2048), run in float32.
+- The lexicon feature is the embedding-layer state (layer 0).
+- Each of syntax, meaning and reasoning is anchored at one transformer layer, ordered syntax < meaning < reasoning. Its feature is that layer's state with a linear function of the shallower anchors' states removed (see `briefing/evaluation.md` for the exact contract).
+- Which layers to anchor at, and which linear maps to remove, are the open choices.
 
 ## Success Criteria
 
-A successful solution should identify an ordered progression from lexical and syntactic information to meaning and reasoning, produce feature representations that are minimally redundant with one another, and preserve enough task-relevant information that each feature remains most useful for its intended probing task.
+A good set of features does both of the following on inputs it never saw:
 
----
+1. **Specificity.** A linear probe on a feature recognises the matching kind of linguistic contrast:
+   - syntax: grammatical vs ungrammatical;
+   - meaning: plausible vs implausible concept–property;
+   - reasoning: a property inherited correctly through a novel word vs incorrectly.
+
+   Probes for lower-level contrasts should do worse on the higher-level features.
+2. **Separation.** On natural running speech, each feature is hard to predict linearly from the shallower layers, and the four features are nearly orthogonal token by token.
+
+Improving one side by giving up the other does not count. Features that keep no information fail outright. Features that keep shallow information score badly on separation.
 
 # Paper's Method
 
 ## Key Contribution
 
-The paper introduces residual disentanglement for language-model hidden states. It localizes layers where syntax, meaning, and reasoning emerge, then removes lower-level layer information from higher-level layers with ridge regression to isolate feature-specific embeddings.
+The paper introduces residual disentanglement for language-model hidden states. It first localises the layers where syntax, meaning and reasoning emerge. It then regresses lower-level layer information out of the higher-level layers with ridge regression, leaving feature-specific embeddings.
 
-## Approach
+## Approach (Algorithm 1)
 
-The method first runs minimal-pair probes on hidden states from every model layer. A logistic regression classifier scores whether each layer distinguishes correct from incorrect sentence pairs for syntax, meaning, and reasoning tasks. The earliest layer whose probe performance saturates is selected for each feature.
+1. **Minimal-pair probing (Sec. 2.3).**
+   - Every sentence of BLiMP (syntax), COMPS-BASE (meaning) and COMPS-WUGS-DIST (reasoning) is fed to the model in isolation, and the final-token hidden state of every layer is kept.
+   - A logistic-regression classifier is trained per layer to tell acceptable from unacceptable sentences.
+   - Each feature's saturation layer is the earliest layer after which no later layer improves accuracy by ε or more.
+   - The layers come out in order, L_s < L_m < L_r.
+2. **Residual embeddings (Sec. 2.4).**
+   - E_l = H_0.
+   - E_s = H_s − g_l(H_0), E_m = H_m − g_s(H_s), E_r = H_r − g_r(H_m).
+   - Each g is a linear ridge regression with α chosen by 4-fold cross-validation. It is fit on every token of about 160k tokens from 16 *This American Life* episodes, with 50 tokens of context.
+3. **Validation (Sec. 4).**
+   - Sample-axis orthogonality.
+   - Token-wise |cosine| among residuals of at most 0.045, against about 0.75 among hidden states.
+   - Re-probing the residuals: each keeps its own task, and lower-level tasks drop on higher residuals by 33.8%, 36.8% and 19.4%.
+4. **Brain encoding.** Ridge encoders from each embedding to Podcast-ECoG high-gamma responses.
 
-After layer selection, four embeddings are constructed. The lexical embedding is layer 0. The syntax embedding is the residual of the syntax layer after predicting it from the lexical layer. The meaning embedding is the residual of the meaning layer after predicting it from the syntax layer. The reasoning embedding is the residual of the reasoning layer after predicting it from the meaning layer. Each prediction map is a ridge regression fit on a larger text corpus.
+## Reproduction in this workspace
 
-The paper then validates that the residual embeddings are nearly orthogonal and feature-specific, and uses them as inputs to ridge encoding models for ECoG responses.
+`method/residual_disentanglement.py` implements steps 1–2 on Qwen3-1.7B in float32 and writes a `feature_map.npz` (layers and ridge maps).
 
-## Main Claims
+**Probing**
+- 1,000 pairs per task from the visible data.
+- Per-sentence probes with grouped 4-fold CV.
+- ε = 0.02. Each anchor is searched above the previous one.
 
-The primary claim is that residual disentanglement exposes a reasoning-specific representation that is not reducible to lexical, syntactic, or semantic information. The key validation claims are that linguistic features emerge in a depth-ordered hierarchy, residual embeddings are nearly orthogonal, and each residual retains information most relevant to its target feature. The neuroscience claim is that the isolated reasoning signal has distinct spatiotemporal brain-alignment behavior, including a later temporal peak.
+**Ridge**
+- Fit on a seed-dependent sample of 160k tokens of *This American Life* episodes. Episodes reserved for evaluation are excluded.
+- 4-fold CV with α ∈ 10^-1..10^7.
 
-## Reproduction Scope
+**Selected layers:** 8/13/16 on 3 of 5 seeds; one seed picks 8/16/17, another 8/9/16. The paper's table gives 9/16/19 for this model.
 
-This workspace implements the computational residual-disentanglement pipeline and validates the hierarchy and disentanglement claims with a scaled Qwen-family model. The full ECoG encoding analysis is documented as remaining work because the original setup used Qwen2.5-14B, a 160k-token transcript corpus, and multi-hour CPU encoding over public ECoG recordings.
-
----
+Step 3 is done by the gym's evaluators on held-out inputs. Step 4, the ECoG encoding analysis, is not reproduced.
 
 # Evaluation
 
+## What a method submits
+
+Each run of a method writes one file, `checkpoints/<method_name>/<run>/feature_map.npz` (any depth below `checkpoints/<method_name>/`). It holds:
+
+| key | shape / dtype | meaning |
+|---|---|---|
+| `layers` | int, shape (3,) | anchor layers (syntax, meaning, reasoning); strictly increasing, each in [1, 28] |
+| `W_<f>_from_<g>` | float, (2048, 2048) | optional; linear map from shallower group `g` to feature `f` |
+| `b_<f>` | float, (2048,) | optional bias of feature `f` |
+
+Here `f` is one of `syntax`, `meaning` or `reasoning`, and `g` is a shallower group: `lexicon` < `syntax` < `meaning` < `reasoning`.
+
+The evaluator rebuilds every feature itself from the frozen model:
+
+```
+E_lexicon = H_0
+E_f       = H_{L_f} - sum_g H_{L_g} @ W_<f>_from_<g> - b_<f>
+```
+
+`H_l` is the layer-`l` hidden state, with `L_lexicon = 0`. A missing `W` or `b` counts as zero. Any other key, a wrong shape, a non-finite value, or layers that are out of range or not strictly increasing fails the run.
+
+The evaluator never reads numbers, flags or files a method writes about itself; `run_info.json` and the like are ignored. Each subdirectory of `checkpoints/` is one method, and its score is the mean over its runs. A run that fails gets the worst value of every metric, and that worst value enters the mean.
+
 ## Metrics
 
-The benchmark scores candidate artifacts on three properties:
+The evaluator computes every metric on inputs held out from the visible data:
 
-- `hierarchy_correct`: whether selected feature layers follow the expected order, with lexical before syntax, syntax before meaning, and meaning before reasoning. Higher is better.
-- `offdiag_mean_abs_cosine` and `offdiag_max_abs_cosine`: average and worst-case absolute cosine overlap among the four submitted feature representations. Lower is better because overlap indicates entanglement.
-- `specificity_gap`: diagnostic probes should work best on the matching feature and worse on non-matching features. Higher is better.
+- different BLiMP paradigms;
+- different COMPS properties with unseen nonce words;
+- different natural-speech transcripts.
 
-Constraint metrics are scored alongside benefit metrics. A candidate that improves the layer-ordering or task-specificity scores by collapsing all features into the same representation should be penalized by the overlap metrics.
+### `residual_probe_specificity`
 
-## Artifact Contract
+For each task (syntax, meaning, reasoning) the evaluator extracts the final-token feature of every sentence of every minimal pair. It trains a per-sentence logistic regression (acceptable vs unacceptable; L2, C = 1, intercept; features standardised on the training fold). Accuracy comes from grouped 5-fold cross-validation: the two sentences of a pair, and every pair sharing a COMPS property, stay in one fold.
 
-A candidate method must write one or more JSON artifacts containing:
+| metric | direction | definition |
+|---|---|---|
+| `specificity_gap` (primary) | higher | Mean over (syntax task, meaning feature), (syntax task, reasoning feature) and (meaning task, reasoning feature) of: own-feature accuracy − (0.5 + \|higher-feature accuracy − 0.5\|). |
+| `matching_probe_accuracy` | higher | Mean of syntax/syntax, meaning/meaning and reasoning/reasoning accuracy. |
+| `reasoning_probe_accuracy` | higher | Reasoning task on the reasoning feature. |
+| `lower_task_leakage` | lower | Mean \|accuracy − 0.5\| over the three cells above. |
 
-- the selected layer index for each feature group;
-- pairwise feature-overlap summaries or the matrices needed to compute them;
-- probe scores for matching and non-matching feature/task pairs.
+**Gate:** if any task scores below 0.53 on its own feature, the run fails. That is chance plus three binomial standard errors.
 
-`scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`. It does not run candidate training or inference code. Any future method that writes the same artifact fields can be scored without changing the evaluator.
+### `residual_orthogonality`
 
----
+These metrics are computed on held-out natural speech: every token, with 50 tokens of left context.
+
+| metric | direction | definition |
+|---|---|---|
+| `lower_feature_r2` (primary) | lower | Mean over syntax, meaning and reasoning of a cross-validated ridge R² (2 folds by document halves, best of α ∈ 10^0..10^6). Each feature is predicted from the standardised raw states at the anchor layers of all shallower groups. |
+| `reasoning_lower_r2` | lower | The same R² for the reasoning feature alone. |
+| `offdiag_mean_abs_cosine` | lower | Mean over the 6 feature pairs of the token-wise \|cosine\| between mean-centred features. |
+| `offdiag_max_abs_cosine` | lower | The largest of those 6 values. |
+
+### Ranking
+
+Methods are compared with the reference method. Each metric's improvement over the reference, in its better direction, is divided by the reference's spread across seeds. The results are then weighted by the coefficients and experiment weights in `scoring/reference.json`.
+
+## How to run
+
+- `bash scripts/evaluate.sh` scores every method under `checkpoints/` on the visible slice. It writes `scoring/scores.json`.
+- `bash scripts/evaluate_train.sh` does the same and writes `scoring/scores_train.json`.
+
+Both slices use the same code path and the same metrics:
+
+- **Visible slice:** visible BLiMP paradigms, visible COMPS properties, and three reserved development episodes.
+- **Hidden slice:** run by the gym with `scripts/evaluate_test.sh` (no arguments); the method never sees its inputs.
+
+The evaluator needs the model from `scripts/download.sh`. It uses a GPU when available and caches the hidden states of its inputs.
 
 # Reproduction Log
 
@@ -386,3 +474,16 @@ A candidate method must write one or more JSON artifacts containing:
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
+
+### Iteration 11: claude-opus-5.5 (hardener)
+- Rebuilt the evaluation so the hidden test rewards science (full account in `HARDENING.md`):
+  - submissions are `feature_map.npz` files, and the evaluators rebuild features from the frozen model and recompute every number;
+  - the held-out BLiMP paradigms, COMPS properties and nonce words, and natural-speech transcripts live only under `eval/test/`;
+  - per-sentence probes as in the paper;
+  - a ridge-R² redundancy metric;
+  - strict submission checks, with worst values for any failure.
+- Method restored to the paper's settings: 160k-token *This American Life* ridge corpus with 4-fold CV, per-sentence probes, fp32, ordered anchors. Reference = mean of 5 seeds.
+- Hidden-test results:
+  - reference vs raw hidden states: lower-layer R² 0.012 vs 0.568, |cosine| 0.030 vs 0.336, specificity gap 0.019 vs 0.009;
+  - better variants +1.16 / +1.15 (seed sd 0.77);
+  - every shortcut and failure scores far below.
