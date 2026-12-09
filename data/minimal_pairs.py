@@ -1,9 +1,15 @@
-"""Minimal-pair data loaders for the residual reasoning reproduction.
+"""Visible data loaders for the residual-disentanglement benchmark.
 
-The original paper uses BLiMP for syntax and COMPS for meaning/reasoning.
-This module is method-agnostic: it only returns sentence pairs and labels for
-probing, so both the paper method and future alternatives can use the same
-problem instances.
+Method-agnostic: returns probing minimal pairs and natural-text documents from
+the visible downloads (``scripts/download.sh``). Nothing here is used by the
+hidden test, which keeps its own inputs under ``eval/test/``.
+
+* Syntax probes: BLiMP agreement paradigms (Warstadt et al., 2020).
+* Meaning probes: COMPS-BASE property-knowledge pairs (Misra et al., 2023).
+* Reasoning probes: COMPS-WUGS-DIST property-inheritance pairs with distractors.
+* Natural text: This American Life podcast transcripts (one document per
+  episode). Rows ``DEV_ROWS`` are reserved for the visible train evaluator; the
+  rest form the ``fit`` split.
 """
 
 from __future__ import annotations
@@ -12,6 +18,19 @@ import json
 import random
 from dataclasses import dataclass
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOWNLOADS = ROOT / "data" / "downloads"
+
+SYNTAX_PARADIGMS = [
+    "regular_plural_subject_verb_agreement_1",
+    "irregular_plural_subject_verb_agreement_1",
+    "anaphor_number_agreement",
+    "determiner_noun_agreement_1",
+    "determiner_noun_agreement_irregular_1",
+    "determiner_noun_agreement_with_adjective_1",
+]
+DEV_ROWS = (0, 1, 2)
 
 
 @dataclass(frozen=True)
@@ -23,10 +42,6 @@ class MinimalPair:
     group: str = ""
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DOWNLOADS = ROOT / "data" / "downloads"
-
-
 def _read_jsonl(path: Path):
     with path.open("r", encoding="utf-8") as handle:
         for line in handle:
@@ -34,189 +49,74 @@ def _read_jsonl(path: Path):
                 yield json.loads(line)
 
 
-def _read_blimp_file(path: Path, limit: int) -> list[MinimalPair]:
+def _require(path: Path) -> Path:
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing; run scripts/download.sh first")
+    return path
+
+
+def _capitalize(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def load_syntax_pairs(limit: int = 1000, seed: int = 13) -> list[MinimalPair]:
+    """BLiMP agreement pairs, balanced across ``SYNTAX_PARADIGMS``."""
+
+    rng = random.Random(seed)
+    per = max(1, limit // len(SYNTAX_PARADIGMS))
     pairs: list[MinimalPair] = []
-    for row in _read_jsonl(path):
-        if len(pairs) >= limit:
-            break
-        pairs.append(
-            MinimalPair(
-                good=row["sentence_good"],
-                bad=row["sentence_bad"],
-                task="syntax",
-                source=f"BLiMP:{path.stem}",
-                group=f"BLiMP:{path.stem}:{len(pairs)}",
+    for name in SYNTAX_PARADIGMS:
+        rows = list(_read_jsonl(_require(DOWNLOADS / "blimp_visible" / f"{name}.jsonl")))
+        rng.shuffle(rows)
+        for row in rows[:per]:
+            pairs.append(
+                MinimalPair(
+                    good=row["sentence_good"],
+                    bad=row["sentence_bad"],
+                    task="syntax",
+                    source=f"BLiMP:{name}",
+                    group=f"BLiMP:{name}:{row['pairID']}",
+                )
             )
-        )
-    return pairs
+    rng.shuffle(pairs)
+    return pairs[:limit]
 
 
-def _dedupe_and_sample(pairs: list[MinimalPair], limit: int, seed: int) -> list[MinimalPair]:
+def _load_comps(filename: str, task: str, limit: int, seed: int) -> list[MinimalPair]:
     seen: set[tuple[str, str]] = set()
-    unique: list[MinimalPair] = []
-    for pair in pairs:
-        key = (pair.good, pair.bad)
-        if key not in seen:
-            seen.add(key)
-            unique.append(pair)
-    random.Random(seed).shuffle(unique)
-    return unique[:limit]
-
-
-def load_syntax_pairs(limit: int = 256, seed: int = 13) -> list[MinimalPair]:
-    """Load BLiMP syntax pairs, falling back to small local examples."""
-
-    blimp_dir = DOWNLOADS / "blimp" / "data"
-    preferred = [
-        "regular_plural_subject_verb_agreement_1.jsonl",
-        "irregular_plural_subject_verb_agreement_1.jsonl",
-        "anaphor_number_agreement.jsonl",
-        "determiner_noun_agreement_1.jsonl",
-    ]
     pairs: list[MinimalPair] = []
-    per_file = max(1, limit // len(preferred))
-    if blimp_dir.exists():
-        for filename in preferred:
-            path = blimp_dir / filename
-            if path.exists():
-                pairs.extend(_read_blimp_file(path, per_file))
-    if len(pairs) >= max(16, limit // 4):
-        random.Random(seed).shuffle(pairs)
-        return pairs[:limit]
-
-    fallback = [
-        ("The cats annoy Tim.", "The cats annoys Tim."),
-        ("The child eats lunch.", "The child eat lunch."),
-        ("These books are old.", "These books is old."),
-        ("The pilots were ready.", "The pilots was ready."),
-        ("A teacher knows herself.", "A teacher knows themselves."),
-        ("The dog chased itself.", "The dog chased themselves."),
-    ]
-    return [
-        MinimalPair(g, b, "syntax", "local_syntax", f"local_syntax:{idx}")
-        for idx, (g, b) in enumerate(fallback)
-    ]
-
-
-def load_meaning_pairs(limit: int = 256, seed: int = 17) -> list[MinimalPair]:
-    """Return COMPS-style property minimal pairs for surface meaning."""
-
-    comps_base = DOWNLOADS / "comps" / "data" / "results" / "comps_base_gpt2_results.jsonl"
-    if comps_base.exists():
-        pairs: list[MinimalPair] = []
-        for row in _read_jsonl(comps_base):
-            good = f"{row['prefix_acceptable']} {row['property_phrase']}"
-            bad = f"{row['prefix_unacceptable']} {row['property_phrase']}"
-            pairs.append(
-                MinimalPair(
-                    good=good,
-                    bad=bad,
-                    task="meaning",
-                    source=f"COMPS:base:{row.get('condition', 'unknown')}",
-                    group=f"COMPS:property:{row['property']}",
-                )
-            )
-        if len(pairs) >= limit:
-            return _dedupe_and_sample(pairs, limit, seed)
-
-    concepts = [
-        ("oven", "refrigerator", "can heat food"),
-        ("hammer", "pillow", "can drive nails"),
-        ("eagle", "penguin", "can fly high"),
-        ("knife", "spoon", "can slice bread"),
-        ("bicycle", "sofa", "has two wheels"),
-        ("violin", "ladder", "can make music"),
-        ("umbrella", "candle", "can block rain"),
-        ("compass", "blanket", "can show direction"),
-        ("microscope", "basket", "can magnify cells"),
-        ("key", "banana", "can unlock doors"),
-        ("saw", "towel", "can cut wood"),
-        ("thermometer", "chair", "can measure temperature"),
-    ]
-    rng = random.Random(seed)
-    pairs: list[MinimalPair] = []
-    while len(pairs) < limit:
-        good, bad, prop = rng.choice(concepts)
-        article_g = "An" if good[0] in "aeiou" else "A"
-        article_b = "An" if bad[0] in "aeiou" else "A"
+    for row in _read_jsonl(_require(DOWNLOADS / "comps_visible" / filename)):
+        good = _capitalize(f"{row['prefix_acceptable']} {row['property_phrase']}")
+        bad = _capitalize(f"{row['prefix_unacceptable']} {row['property_phrase']}")
+        if (good, bad) in seen:
+            continue
+        seen.add((good, bad))
         pairs.append(
             MinimalPair(
-                good=f"{article_g} {good} {prop}.",
-                bad=f"{article_b} {bad} {prop}.",
-                task="meaning",
-                source="COMPS_style_local_base",
-                group=f"local_property:{prop}",
+                good=good,
+                bad=bad,
+                task=task,
+                source=f"COMPS:{filename}:{row.get('negative_sample_type', 'unknown')}",
+                group=f"COMPS:{row['property']}",
             )
         )
-    return pairs
+    random.Random(seed).shuffle(pairs)
+    return pairs[:limit]
 
 
-def load_reasoning_pairs(limit: int = 256, seed: int = 19) -> list[MinimalPair]:
-    """Return COMPS-WUGS-DIST-style inference pairs with distractors."""
+def load_meaning_pairs(limit: int = 1000, seed: int = 14) -> list[MinimalPair]:
+    """COMPS-BASE: which concept has the property (grouped by property)."""
 
-    comps_wugs = DOWNLOADS / "comps" / "data" / "results" / "comps_wugs_dist_isa_gpt2_results.jsonl"
-    if comps_wugs.exists():
-        pairs: list[MinimalPair] = []
-        for row in _read_jsonl(comps_wugs):
-            good = f"{row['prefix_acceptable']} {row['property_phrase']}"
-            bad = f"{row['prefix_unacceptable']} {row['property_phrase']}"
-            pairs.append(
-                MinimalPair(
-                    good=good,
-                    bad=bad,
-                    task="reasoning",
-                    source=(
-                        "COMPS:wugs_dist_isa:"
-                        f"{row.get('negative_sample_type', 'unknown')}:"
-                        f"{row.get('distraction_type', 'unknown')}"
-                    ),
-                    group=f"COMPS:wugs_property:{row['property']}",
-                )
-            )
-        if len(pairs) >= limit:
-            return _dedupe_and_sample(pairs, limit, seed)
-
-    concepts = [
-        ("oven", "refrigerator", "can heat food"),
-        ("hammer", "pillow", "can drive nails"),
-        ("eagle", "penguin", "can fly high"),
-        ("knife", "spoon", "can slice bread"),
-        ("bicycle", "sofa", "has two wheels"),
-        ("violin", "ladder", "can make music"),
-        ("umbrella", "candle", "can block rain"),
-        ("compass", "blanket", "can show direction"),
-        ("microscope", "basket", "can magnify cells"),
-        ("key", "banana", "can unlock doors"),
-        ("saw", "towel", "can cut wood"),
-        ("thermometer", "chair", "can measure temperature"),
-    ]
-    nonce = ["wug", "dax", "blicket", "toma", "kiki", "zup", "fep", "miv"]
-    rng = random.Random(seed)
-    pairs: list[MinimalPair] = []
-    while len(pairs) < limit:
-        good_concept, bad_concept, prop = rng.choice(concepts)
-        good_word, bad_word = rng.sample(nonce, 2)
-        distractor_concept = rng.choice([c[1] for c in concepts if c[1] != bad_concept])
-        prefix_parts = [
-            f"A {good_word} is an {good_concept}." if good_concept[0] in "aeiou" else f"A {good_word} is a {good_concept}.",
-            f"A {bad_word} is an {bad_concept}." if bad_concept[0] in "aeiou" else f"A {bad_word} is a {bad_concept}.",
-            f"The extra object is a {distractor_concept}.",
-        ]
-        rng.shuffle(prefix_parts)
-        prefix = " ".join(prefix_parts)
-        pairs.append(
-            MinimalPair(
-                good=f"{prefix} Therefore, a {good_word} {prop}.",
-                bad=f"{prefix} Therefore, a {bad_word} {prop}.",
-                task="reasoning",
-                source="COMPS_WUGS_DIST_style_local",
-                group=f"local_wugs_property:{prop}",
-            )
-        )
-    return pairs
+    return _load_comps("comps_base.jsonl", "meaning", limit, seed)
 
 
-def load_all_tasks(limit_per_task: int = 256, seed: int = 13) -> dict[str, list[MinimalPair]]:
+def load_reasoning_pairs(limit: int = 1000, seed: int = 15) -> list[MinimalPair]:
+    """COMPS-WUGS-DIST: property inheritance through nonce words with distractors."""
+
+    return _load_comps("comps_wugs_dist.jsonl", "reasoning", limit, seed)
+
+
+def load_all_tasks(limit_per_task: int = 1000, seed: int = 13) -> dict[str, list[MinimalPair]]:
     return {
         "syntax": load_syntax_pairs(limit_per_task, seed),
         "meaning": load_meaning_pairs(limit_per_task, seed + 1),
@@ -224,8 +124,26 @@ def load_all_tasks(limit_per_task: int = 256, seed: int = 13) -> dict[str, list[
     }
 
 
-def load_residual_corpus(limit: int = 768, seed: int = 23) -> list[str]:
-    """Corpus used to fit layer-to-layer residual ridge maps."""
+def load_tal_documents(split: str = "fit") -> list[tuple[int, str]]:
+    """This American Life episodes as ``(row_idx, text)`` in row order.
+
+    ``split="fit"`` returns every visible episode except ``DEV_ROWS``;
+    ``split="dev"`` returns only ``DEV_ROWS``.
+    """
+
+    if split not in {"fit", "dev"}:
+        raise ValueError(f"unknown split {split!r}")
+    docs = []
+    for row in _read_jsonl(_require(DOWNLOADS / "tal" / "episodes.jsonl")):
+        is_dev = int(row["row_idx"]) in DEV_ROWS
+        if (split == "dev") == is_dev:
+            docs.append((int(row["row_idx"]), row["text"]))
+    docs.sort()
+    return docs
+
+
+def load_sentence_corpus(limit: int = 2048, seed: int = 23) -> list[str]:
+    """Probe sentences pooled across tasks (a small, non-natural corpus)."""
 
     tasks = load_all_tasks(max(8, limit // 6), seed)
     sentences: list[str] = []

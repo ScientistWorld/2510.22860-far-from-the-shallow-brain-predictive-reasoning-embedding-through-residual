@@ -1,26 +1,16 @@
 #!/bin/bash
-# Evaluate the held-out test slice. By default this scores the same methods
-# recorded by scoring/scores_train.json and writes scoring/scores_test.json.
+# Hidden-test evaluation of every method under checkpoints/ (no arguments).
+# Rebuilds each submitted feature map's features from the frozen model on
+# held-out inputs kept in eval/test/, recomputes every metric, and writes
+# scoring/scores_test.json. Any stale scores file is removed first.
+# Needs the model and transcripts from scripts/download.sh; a GPU is used
+# when available (hidden states of the held-out inputs are cached in
+# eval/test/cache/).
 
 set -e
 
 cd "$(dirname "$0")/.."
 
-mkdir -p scoring
-
-ARGS=()
-if [ "$#" -eq 0 ]; then
-  if [ -f scoring/scores_train.json ]; then
-    ARGS+=(--from-train-scores scoring/scores_train.json)
-  else
-    while IFS= read -r ARTIFACT; do
-      ARGS+=(--artifact "$ARTIFACT")
-    done < <(find checkpoints -path '*/residual_results.json' -type f | sort)
-  fi
-else
-  for ARTIFACT in "$@"; do
-    ARGS+=(--artifact "$ARTIFACT")
-  done
-fi
-
-python eval/test/evaluate.py "${ARGS[@]}" --output scoring/scores_test.json
+mkdir -p scoring logs
+rm -f scoring/scores_test.json
+python eval/test/evaluate.py --output scoring/scores_test.json

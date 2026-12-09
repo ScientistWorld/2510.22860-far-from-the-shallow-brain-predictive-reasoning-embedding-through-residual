@@ -1,23 +1,22 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (residual disentanglement, Algorithm 1) for one seed.
 #
-# This script trains/runs the paper's method using code in method/.
+# Writes checkpoints/residual_disentanglement/seed${SEED}/feature_map.npz, the
+# submission the evaluators read, plus run_info.json (diagnostics only).
 #
 # Usage:
-#   bash scripts/method.sh
+#   SEED=13 bash scripts/method.sh [extra args for method/residual_disentanglement.py]
 
 set -e
 
 cd "$(dirname "$0")/.."
 
+SEED="${SEED:-13}"
 python method/residual_disentanglement.py \
   --model-path data/downloads/Qwen3-1.7B \
-  --output-dir "${OUTPUT_DIR:-checkpoints/residual_disentanglement}" \
-  --limit-per-task "${LIMIT_PER_TASK:-96}" \
-  --residual-corpus-size "${RESIDUAL_CORPUS_SIZE:-384}" \
-  --batch-size "${BATCH_SIZE:-2}" \
-  --max-length "${MAX_LENGTH:-96}" \
+  --output-dir "${OUTPUT_DIR:-checkpoints/residual_disentanglement/seed${SEED}}" \
+  --probe-pairs-per-task "${PROBE_PAIRS:-1000}" \
+  --corpus-tokens "${CORPUS_TOKENS:-160000}" \
   --epsilon "${SATURATION_EPSILON:-0.02}" \
-  --seed "${SEED:-13}"
-
-bash scripts/evaluate.sh "${OUTPUT_DIR:-checkpoints/residual_disentanglement}/residual_results.json"
+  --seed "$SEED" \
+  "$@"

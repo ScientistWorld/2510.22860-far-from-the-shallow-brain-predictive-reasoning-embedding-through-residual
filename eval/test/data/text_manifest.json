@@ -1,0 +1,21 @@
+{
+  "documents": [
+    "podcast_transcript.txt"
+  ],
+  "tal_secret_episodes": [
+    {
+      "sha256": "c507a8b98c74d46042a418e577eb9d3c6d44dadcc9187bf25444adf82f54acf4",
+      "n_chars": 49155
+    },
+    {
+      "sha256": "6ffc5a7a9ba35bfdfbf9dfcd3098f199fdea5692e76eed502fcca9962ae15873",
+      "n_chars": 66673
+    },
+    {
+      "sha256": "123dd1e608c5cc30981f1e44af00ebd6092595b021cb778fa6ba0ed347a92180",
+      "n_chars": 48240
+    }
+  ],
+  "context_tokens": 50,
+  "stride_tokens": 25
+}

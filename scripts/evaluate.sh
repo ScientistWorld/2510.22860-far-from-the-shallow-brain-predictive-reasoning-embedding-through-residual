@@ -1,39 +1,14 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Public evaluation: scores every method under checkpoints/ on the visible
+# inputs (same evaluator as scripts/evaluate_train.sh) and writes
+# scoring/scores.json. Uses only code in eval/; never imports method/.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh                                                   # evaluate packaged default artifact
-#   ./evaluate.sh checkpoints/run_a/residual_results.json           # evaluate one artifact
-#   ./evaluate.sh checkpoints/run_a/residual_results.json checkpoints/run_b/residual_results.json
-#
-# Called from run.sh after training, or independently.
+# A method is any directory checkpoints/<method>/ holding one or more
+# feature_map.npz files (one per run/seed); see briefing/evaluation.md.
 
 set -e
 
 cd "$(dirname "$0")/.."
 
-mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  set -- checkpoints/residual_disentanglement/residual_results.json
-fi
-
-ARGS=()
-for ARTIFACT in "$@"; do
-  ARGS+=(--artifact "$ARTIFACT")
-done
-
-python eval/evaluate_residuals.py "${ARGS[@]}" --output scoring/scores.json
+mkdir -p scoring logs
+python eval/train/evaluate.py --output scoring/scores.json --details logs/eval_details_public.json

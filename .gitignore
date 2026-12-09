@@ -230,3 +230,10 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardening iteration: evaluator hidden-state caches and parked audit runs
+eval/train/cache/
+eval/test/cache/
+checkpoints_audit/
+tmp/bf_candidates/
+redteam/hardening/results*/.done_*

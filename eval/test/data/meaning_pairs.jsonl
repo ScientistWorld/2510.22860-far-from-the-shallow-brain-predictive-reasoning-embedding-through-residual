@@ -1,0 +1,1200 @@
+{"good": "A mussel has an exoskeleton.", "bad": "A scallop has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "A cake can be gifted.", "bad": "Pumpkin can be gifted.", "group": "can be gifted"}
+{"good": "A tortoise can live long.", "bad": "Lime can live long.", "group": "can live long"}
+{"good": "A squirrel is a rodent.", "bad": "A monkey is a rodent.", "group": "is a rodent"}
+{"good": "A dolphin has a mouth.", "bad": "A geranium has a mouth.", "group": "has a mouth"}
+{"good": "Jam can be unhealthy.", "bad": "A soup can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A truck has more than four wheels.", "bad": "A car has more than four wheels.", "group": "has more than four wheels"}
+{"good": "Gloves is protective.", "bad": "A shirt is protective.", "group": "is protective"}
+{"good": "A cello has a hollow body.", "bad": "A harpsichord has a hollow body.", "group": "has a hollow body"}
+{"good": "A bicycle can have a bell.", "bad": "A motorcycle can have a bell.", "group": "can have a bell"}
+{"good": "A fork can be used to eat food.", "bad": "A spatula can be used to eat food.", "group": "can be used to eat food"}
+{"good": "Broccoli contains iron.", "bad": "Cauliflower contains iron.", "group": "contains iron"}
+{"good": "A blender is an appliance.", "bad": "A whisk is an appliance.", "group": "is an appliance"}
+{"good": "A wheelbarrow requires pulling.", "bad": "A bicycle requires pulling.", "group": "requires pulling"}
+{"good": "An ear is found in animal body.", "bad": "A scallop is found in animal body.", "group": "is found in animal body"}
+{"good": "A caterpillar is a pest.", "bad": "A worm is a pest.", "group": "is a pest"}
+{"good": "A cup has a flat bottom.", "bad": "Milk has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A platypus is a monotreme.", "bad": "A kangaroo is a monotreme.", "group": "is a monotreme"}
+{"good": "Chocolate can be gifted.", "bad": "Butter can be gifted.", "group": "can be gifted"}
+{"good": "A broom can be used for cleaning.", "bad": "A bolt can be used for cleaning.", "group": "can be used for cleaning"}
+{"good": "A banjo has strings.", "bad": "Castanets has strings.", "group": "has strings"}
+{"good": "A buffalo lives in herds.", "bad": "A bicycle lives in herds.", "group": "lives in herds"}
+{"good": "A drum is struck.", "bad": "A piano is struck.", "group": "is struck"}
+{"good": "An otter can be found in rivers.", "bad": "A seal can be found in rivers.", "group": "can be found in rivers"}
+{"good": "A rollerskate can be found in the playground.", "bad": "A peeler can be found in the playground.", "group": "can be found in the playground"}
+{"good": "A basin can be used for cleaning.", "bad": "A basket can be used for cleaning.", "group": "can be used for cleaning"}
+{"good": "A scorpion has legs.", "bad": "A worm has legs.", "group": "has legs"}
+{"good": "Cider can be unhealthy.", "bad": "Coffee can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A train is manned by a crew.", "bad": "A dice is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A date is dried.", "bad": "An apple is dried.", "group": "is dried"}
+{"good": "A hedgehog eats meat.", "bad": "A porcupine eats meat.", "group": "eats meat"}
+{"good": "A skateboard is pushed with feet.", "bad": "A rollerskate is pushed with feet.", "group": "is pushed with feet"}
+{"good": "A hammer can be found at the hardware store.", "bad": "A peeler can be found at the hardware store.", "group": "can be found at the hardware store"}
+{"good": "A cheetah can drag its prey.", "bad": "A cat can drag its prey.", "group": "can drag its prey"}
+{"good": "Butter can be salty in taste.", "bad": "A peanut can be salty in taste.", "group": "can be salty in taste"}
+{"good": "A bear has an insatiable appetite.", "bad": "A pine tree has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A glider can contain passengers.", "bad": "A kite can contain passengers.", "group": "can contain passengers"}
+{"good": "A bra is used to push up breasts.", "bad": "A knicker is used to push up breasts.", "group": "is used to push up breasts"}
+{"good": "An orange has an uneven surface.", "bad": "Peach has an uneven surface.", "group": "has an uneven surface"}
+{"good": "A coach contains fabric parts.", "bad": "A throne contains fabric parts.", "group": "contains fabric parts"}
+{"good": "A termite can cause damage.", "bad": "An ant can cause damage.", "group": "can cause damage"}
+{"good": "A willow tree has thin leaves.", "bad": "An elm tree has thin leaves.", "group": "has thin leaves"}
+{"good": "A broom can be used to tidy.", "bad": "A hammer can be used to tidy.", "group": "can be used to tidy"}
+{"good": "A budgie can be found on land.", "bad": "A turtle can be found on land.", "group": "can be found on land"}
+{"good": "A rabbit has big hind legs.", "bad": "A guinea pig has big hind legs.", "group": "has big hind legs"}
+{"good": "A taxi has brakes.", "bad": "A trolley has brakes.", "group": "has brakes"}
+{"good": "A rattle is for games.", "bad": "An ox is for games.", "group": "is for games"}
+{"good": "A budgie can speak.", "bad": "An eagle can speak.", "group": "can speak"}
+{"good": "A bin can be made of wood.", "bad": "A bag can be made of wood.", "group": "can be made of wood"}
+{"good": "A screw requires twisting.", "bad": "A nail requires twisting.", "group": "requires twisting"}
+{"good": "A buttercup has a green stalk.", "bad": "A birch tree has a green stalk.", "group": "has a green stalk"}
+{"good": "A rake is a tool.", "bad": "A club is a tool.", "group": "is a tool"}
+{"good": "A caterpillar has a cocoon.", "bad": "A worm has a cocoon.", "group": "has a cocoon"}
+{"good": "A bear has an insatiable appetite.", "bad": "A leopard has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "An oyster is an aphrodisiac.", "bad": "A clam is an aphrodisiac.", "group": "is an aphrodisiac"}
+{"good": "A stick insect has a long body.", "bad": "A mosquito has a long body.", "group": "has a long body"}
+{"good": "An orange can attract insects.", "bad": "An avocado can attract insects.", "group": "can attract insects"}
+{"good": "A scythe can be made of wood.", "bad": "A chainsaw can be made of wood.", "group": "can be made of wood"}
+{"good": "A ship has a mast.", "bad": "A hatchet has a mast.", "group": "has a mast"}
+{"good": "A toe has a fingerprint.", "bad": "A leg has a fingerprint.", "group": "has a fingerprint"}
+{"good": "A cloak has a furry texture.", "bad": "A robe has a furry texture.", "group": "has a furry texture"}
+{"good": "A scarf can be wrapped around the body.", "bad": "A leotard can be wrapped around the body.", "group": "can be wrapped around the body"}
+{"good": "A minnow is hunted.", "bad": "A goldfish is hunted.", "group": "is hunted"}
+{"good": "A drum has a tight surface.", "bad": "Castanets has a tight surface.", "group": "has a tight surface"}
+{"good": "A lion has sharp teeth.", "bad": "An otter has sharp teeth.", "group": "has sharp teeth"}
+{"good": "An ox can pull things.", "bad": "A buffalo can pull things.", "group": "can pull things"}
+{"good": "A bat has claws.", "bad": "A ball has claws.", "group": "has claws"}
+{"good": "A veil can be made of netting.", "bad": "A sandwich can be made of netting.", "group": "can be made of netting"}
+{"good": "Grape has sweet flesh.", "bad": "A bottle has sweet flesh.", "group": "has sweet flesh"}
+{"good": "A sparrow has a small beak.", "bad": "A woodpecker has a small beak.", "group": "has a small beak"}
+{"good": "A zebra resembles a horse.", "bad": "A rhino resembles a horse.", "group": "resembles a horse"}
+{"good": "A walrus eats meat.", "bad": "An elephant eats meat.", "group": "eats meat"}
+{"good": "Rhubarb can be sold fresh.", "bad": "Chocolate can be sold fresh.", "group": "can be sold fresh"}
+{"good": "A blender has wires and cables.", "bad": "A whisk has wires and cables.", "group": "has wires and cables"}
+{"good": "A typewriter can have a bell.", "bad": "A camera can have a bell.", "group": "can have a bell"}
+{"good": "Sweet potato is popular in winter.", "bad": "Tomato is popular in winter.", "group": "is popular in winter"}
+{"good": "A minnow has a fishy smell.", "bad": "A dragonfly has a fishy smell.", "group": "has a fishy smell"}
+{"good": "A can opener is operated by humans.", "bad": "A pony is operated by humans.", "group": "is operated by humans"}
+{"good": "A bus has wipers.", "bad": "A bench has wipers.", "group": "has wipers"}
+{"good": "Broccoli grows from stalks.", "bad": "Cabbage grows from stalks.", "group": "grows from stalks"}
+{"good": "A toad requires moisture.", "bad": "A bat requires moisture.", "group": "requires moisture"}
+{"good": "A hornet has a fatal sting.", "bad": "An ant has a fatal sting.", "group": "has a fatal sting"}
+{"good": "A pie can contain vegetables.", "bad": "A scythe can contain vegetables.", "group": "can contain vegetables"}
+{"good": "A mouse is chased by cats.", "bad": "A beaver is chased by cats.", "group": "is chased by cats"}
+{"good": "Pineapple has yellow flesh.", "bad": "Kiwi has yellow flesh.", "group": "has yellow flesh"}
+{"good": "A spade is a tool.", "bad": "A hyacinth is a tool.", "group": "is a tool"}
+{"good": "Peach has yellow flesh.", "bad": "A cherry has yellow flesh.", "group": "has yellow flesh"}
+{"good": "A lip facilitates speech.", "bad": "An ear facilitates speech.", "group": "facilitates speech"}
+{"good": "A rattle can be found in the playground.", "bad": "A rattlesnake can be found in the playground.", "group": "can be found in the playground"}
+{"good": "An oak tree is used for firewood.", "bad": "A pine tree is used for firewood.", "group": "is used for firewood"}
+{"good": "Wine is made of alcohol.", "bad": "A crowbar is made of alcohol.", "group": "is made of alcohol"}
+{"good": "A canary has claws.", "bad": "A marigold has claws.", "group": "has claws"}
+{"good": "Tangerine has sweet flesh.", "bad": "A crane has sweet flesh.", "group": "has sweet flesh"}
+{"good": "Bacon contains fat.", "bad": "A dove contains fat.", "group": "contains fat"}
+{"good": "A coffee maker uses electricity.", "bad": "A typewriter uses electricity.", "group": "uses electricity"}
+{"good": "A trouser is a type of trousers.", "bad": "A partridge is a type of trousers.", "group": "is a type of trousers"}
+{"good": "A monkey is used in lab experiments.", "bad": "A cod is used in lab experiments.", "group": "is used in lab experiments"}
+{"good": "A whale eats krill.", "bad": "A shark eats krill.", "group": "eats krill"}
+{"good": "A whale is hunted.", "bad": "A prune is hunted.", "group": "is hunted"}
+{"good": "A parakeet can speak.", "bad": "A pelican can speak.", "group": "can speak"}
+{"good": "A boat has a hull.", "bad": "A dinghy has a hull.", "group": "has a hull"}
+{"good": "A taxi has wipers.", "bad": "A motorcycle has wipers.", "group": "has wipers"}
+{"good": "A tricycle can make sounds.", "bad": "Potato can make sounds.", "group": "can make sounds"}
+{"good": "A pea has a green stalk.", "bad": "A nut has a green stalk.", "group": "has a green stalk"}
+{"good": "Corn is popular at barbecues.", "bad": "A soup is popular at barbecues.", "group": "is popular at barbecues"}
+{"good": "A goat is a farm animal.", "bad": "A moose is a farm animal.", "group": "is a farm animal"}
+{"good": "A submarine can run on nuclear power.", "bad": "A ship can run on nuclear power.", "group": "can run on nuclear power"}
+{"good": "A bookcase can be used to organize.", "bad": "A hutch can be used to organize.", "group": "can be used to organize"}
+{"good": "A slug is sticky.", "bad": "A bullet is sticky.", "group": "is sticky"}
+{"good": "A cat is considered friendly.", "bad": "A rabbit is considered friendly.", "group": "is considered friendly"}
+{"good": "A chest of drawers has knobs.", "bad": "A trumpet has knobs.", "group": "has knobs"}
+{"good": "A screwdriver can have a star shape at the end.", "bad": "A crab can have a star shape at the end.", "group": "can have a star shape at the end"}
+{"good": "A bone is hidden behind skin.", "bad": "A leg is hidden behind skin.", "group": "is hidden behind skin"}
+{"good": "A soup can contain tomato.", "bad": "A bed can contain tomato.", "group": "can contain tomato"}
+{"good": "A houseboat is a vessel.", "bad": "A beaver is a vessel.", "group": "is a vessel"}
+{"good": "A bag can be durable.", "bad": "A satchel can be durable.", "group": "can be durable"}
+{"good": "An asparagus is an aphrodisiac.", "bad": "Broccoli is an aphrodisiac.", "group": "is an aphrodisiac"}
+{"good": "An ox has large horns.", "bad": "A donkey has large horns.", "group": "has large horns"}
+{"good": "A kite can be made of paper.", "bad": "A balloon can be made of paper.", "group": "can be made of paper"}
+{"good": "A bucket is cylindrical in shape.", "bad": "A shovel is cylindrical in shape.", "group": "is cylindrical in shape"}
+{"good": "A cupboard can be used to organize.", "bad": "A cymbal can be used to organize.", "group": "can be used to organize"}
+{"good": "Pumpkin can be cut.", "bad": "A marigold can be cut.", "group": "can be cut"}
+{"good": "A fork has a sharp blade.", "bad": "Kiwi has a sharp blade.", "group": "has a sharp blade"}
+{"good": "A flamingo eats meat.", "bad": "A goose eats meat.", "group": "eats meat"}
+{"good": "A duck has webbed feet.", "bad": "A crane has webbed feet.", "group": "has webbed feet"}
+{"good": "A caravan has a towbar.", "bad": "A hedgehog has a towbar.", "group": "has a towbar"}
+{"good": "Cheese is eaten with wine.", "bad": "A ball is eaten with wine.", "group": "is eaten with wine"}
+{"good": "Whiskey is made of malt.", "bad": "Gin is made of malt.", "group": "is made of malt"}
+{"good": "A refrigerator contains circuit boards.", "bad": "An apron contains circuit boards.", "group": "contains circuit boards"}
+{"good": "Ketchup can be eaten cold.", "bad": "A parakeet can be eaten cold.", "group": "can be eaten cold"}
+{"good": "A dresser has knobs.", "bad": "A desk has knobs.", "group": "has knobs"}
+{"good": "A whale uses echolocation.", "bad": "A seal uses echolocation.", "group": "uses echolocation"}
+{"good": "A grater can grate vegetables.", "bad": "Turnip can grate vegetables.", "group": "can grate vegetables"}
+{"good": "Butter can be used with toast.", "bad": "Flour can be used with toast.", "group": "can be used with toast"}
+{"good": "A termite has six legs.", "bad": "A centipede has six legs.", "group": "has six legs"}
+{"good": "An orange is soft when ripe.", "bad": "An apple is soft when ripe.", "group": "is soft when ripe"}
+{"good": "A deer lives in herds.", "bad": "Leek lives in herds.", "group": "lives in herds"}
+{"good": "A penknife has multiple accessories.", "bad": "A knife has multiple accessories.", "group": "has multiple accessories"}
+{"good": "An apricot has a furry texture.", "bad": "A saw has a furry texture.", "group": "has a furry texture"}
+{"good": "A mosquito is blocked by nets.", "bad": "A stick insect is blocked by nets.", "group": "is blocked by nets"}
+{"good": "A bus requires fuel to use.", "bad": "A sledge requires fuel to use.", "group": "requires fuel to use"}
+{"good": "A caravan can contain passengers.", "bad": "A camel can contain passengers.", "group": "can contain passengers"}
+{"good": "A bicycle can be made of metal and rubber.", "bad": "A rifle can be made of metal and rubber.", "group": "can be made of metal and rubber"}
+{"good": "A tank has tracks.", "bad": "A tractor has tracks.", "group": "has tracks"}
+{"good": "A currant is wrinkly.", "bad": "Blueberry is wrinkly.", "group": "is wrinkly"}
+{"good": "A stove can be bought and sold at supermarkets.", "bad": "A cymbal can be bought and sold at supermarkets.", "group": "can be bought and sold at supermarkets"}
+{"good": "A tiger is muscular.", "bad": "A bear is muscular.", "group": "is muscular"}
+{"good": "A leg has blood vessels.", "bad": "Hair has blood vessels.", "group": "has blood vessels"}
+{"good": "A rat has small ears.", "bad": "A beaver has small ears.", "group": "has small ears"}
+{"good": "A pistol has grips.", "bad": "A rifle has grips.", "group": "has grips"}
+{"good": "A thumb can be used to eat food.", "bad": "A moped can be used to eat food.", "group": "can be used to eat food"}
+{"good": "A coffee maker has a container.", "bad": "A microwave has a container.", "group": "has a container"}
+{"good": "A wasp has four wings.", "bad": "An ant has four wings.", "group": "has four wings"}
+{"good": "A crab has big claws.", "bad": "A prawn has big claws.", "group": "has big claws"}
+{"good": "A kingfisher eats meat.", "bad": "A swan eats meat.", "group": "eats meat"}
+{"good": "A tricycle has handlebars.", "bad": "A skateboard has handlebars.", "group": "has handlebars"}
+{"good": "A boomerang can be used as a weapon.", "bad": "A harpoon can be used as a weapon.", "group": "can be used as a weapon"}
+{"good": "A rabbit is a pest.", "bad": "A bat is a pest.", "group": "is a pest"}
+{"good": "An ostrich cannot fly.", "bad": "A nightingale cannot fly.", "group": "cannot fly"}
+{"good": "Milk is often eaten for breakfast.", "bad": "Cheese is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "Zucchini is cylindrical in shape.", "bad": "An eggplant is cylindrical in shape.", "group": "is cylindrical in shape"}
+{"good": "A nectarine has edible skin.", "bad": "An apple has edible skin.", "group": "has edible skin"}
+{"good": "A blender contains circuit boards.", "bad": "A grater contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A plate is brittle.", "bad": "A tiger is brittle.", "group": "is brittle"}
+{"good": "A swan has webbed feet.", "bad": "A heron has webbed feet.", "group": "has webbed feet"}
+{"good": "A ferry can be found on rivers.", "bad": "A ship can be found on rivers.", "group": "can be found on rivers"}
+{"good": "A blender contains circuit boards.", "bad": "A strainer contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A frisbee is used in ultimate frisbee.", "bad": "A scalpel is used in ultimate frisbee.", "group": "is used in ultimate frisbee"}
+{"good": "A plate is brittle.", "bad": "A fork is brittle.", "group": "is brittle"}
+{"good": "A spade can be made of wood.", "bad": "A seahorse can be made of wood.", "group": "can be made of wood"}
+{"good": "Scissors has fingerholes.", "bad": "A bicycle has fingerholes.", "group": "has fingerholes"}
+{"good": "An alligator is hunted for its skin.", "bad": "A nose is hunted for its skin.", "group": "is hunted for its skin"}
+{"good": "A cookie is indulgent.", "bad": "Jelly is indulgent.", "group": "is indulgent"}
+{"good": "A radio contains circuit boards.", "bad": "A ball contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A caravan can be found on driveways.", "bad": "A truck can be found on driveways.", "group": "can be found on driveways"}
+{"good": "A ball can be used to play rugby.", "bad": "A unicycle can be used to play rugby.", "group": "can be used to play rugby"}
+{"good": "A heron can be found on land.", "bad": "A flea can be found on land.", "group": "can be found on land"}
+{"good": "A pea is mushy.", "bad": "A bean is mushy.", "group": "is mushy"}
+{"good": "A giraffe can be found on a safari.", "bad": "A deer can be found on a safari.", "group": "can be found on a safari"}
+{"good": "A lorry has windows.", "bad": "A motorcycle has windows.", "group": "has windows"}
+{"good": "An owl can be found in barns.", "bad": "A squirrel can be found in barns.", "group": "can be found in barns"}
+{"good": "Cheese can be soft.", "bad": "Mayonnaise can be soft.", "group": "can be soft"}
+{"good": "A hoe is used for sweeping.", "bad": "A drill is used for sweeping.", "group": "is used for sweeping"}
+{"good": "A corkscrew is operated by humans.", "bad": "A hammer is operated by humans.", "group": "is operated by humans"}
+{"good": "A train makes stops.", "bad": "A rocket makes stops.", "group": "makes stops"}
+{"good": "A sink can have a tap for warm and cold water.", "bad": "A hummingbird can have a tap for warm and cold water.", "group": "can have a tap for warm and cold water"}
+{"good": "A truck has more than four wheels.", "bad": "A van has more than four wheels.", "group": "has more than four wheels"}
+{"good": "Bread comes in loaves.", "bad": "Cheese comes in loaves.", "group": "comes in loaves"}
+{"good": "A cup can be used to make soup.", "bad": "Milk can be used to make soup.", "group": "can be used to make soup"}
+{"good": "An olive can be stuffed.", "bad": "Spinach can be stuffed.", "group": "can be stuffed"}
+{"good": "A lamp can shine.", "bad": "A cricket can shine.", "group": "can shine"}
+{"good": "A bean can be cut.", "bad": "A soup can be cut.", "group": "can be cut"}
+{"good": "A refrigerator is cold.", "bad": "A cart is cold.", "group": "is cold"}
+{"good": "A jug has a rim.", "bad": "A kettle has a rim.", "group": "has a rim"}
+{"good": "A radio contains circuit boards.", "bad": "A sweater contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A dresser can be made of glass.", "bad": "A bookcase can be made of glass.", "group": "can be made of glass"}
+{"good": "An ox can pull things.", "bad": "A ball can pull things.", "group": "can pull things"}
+{"good": "A sunflower has roots.", "bad": "A caterpillar has roots.", "group": "has roots"}
+{"good": "Ice cream is creamy.", "bad": "A cake is creamy.", "group": "is creamy"}
+{"good": "Lemonade is liquid.", "bad": "Ice cream is liquid.", "group": "is liquid"}
+{"good": "A limousine has a boot.", "bad": "A moped has a boot.", "group": "has a boot"}
+{"good": "A soup can be eaten with bread.", "bad": "Ice cream can be eaten with bread.", "group": "can be eaten with bread"}
+{"good": "A rake is used on soil.", "bad": "A balloon is used on soil.", "group": "is used on soil"}
+{"good": "A balloon is buoyant.", "bad": "A catapult is buoyant.", "group": "is buoyant"}
+{"good": "A prune is wrinkly.", "bad": "Rhubarb is wrinkly.", "group": "is wrinkly"}
+{"good": "An ambulance has a metal frame.", "bad": "A basin has a metal frame.", "group": "has a metal frame"}
+{"good": "A peacock can be found on land.", "bad": "A hammer can be found on land.", "group": "can be found on land"}
+{"good": "A turtle can lay eggs.", "bad": "A walrus can lay eggs.", "group": "can lay eggs"}
+{"good": "A seahorse resembles a horse.", "bad": "A dolphin resembles a horse.", "group": "resembles a horse"}
+{"good": "A motorcycle can have a sidecar.", "bad": "Tangerine can have a sidecar.", "group": "can have a sidecar"}
+{"good": "An oven is an appliance.", "bad": "A tray is an appliance.", "group": "is an appliance"}
+{"good": "A machete is used by hand.", "bad": "Cabbage is used by hand.", "group": "is used by hand"}
+{"good": "A stocking can be found in shops.", "bad": "A buggy can be found in shops.", "group": "can be found in shops"}
+{"good": "Chocolate is made of cocoa.", "bad": "A carnation is made of cocoa.", "group": "is made of cocoa"}
+{"good": "A hawk can eat other birds.", "bad": "A shovel can eat other birds.", "group": "can eat other birds"}
+{"good": "A sandwich is a snack.", "bad": "A harpsichord is a snack.", "group": "is a snack"}
+{"good": "A spirit level can be made of glass.", "bad": "A peeler can be made of glass.", "group": "can be made of glass"}
+{"good": "A cheetah hunts gazelles and antelopes.", "bad": "A hyena hunts gazelles and antelopes.", "group": "hunts gazelles and antelopes"}
+{"good": "A spider has legs.", "bad": "A slug has legs.", "group": "has legs"}
+{"good": "A caterpillar can turn into a pupa.", "bad": "A table can turn into a pupa.", "group": "can turn into a pupa"}
+{"good": "A rose is a flower.", "bad": "Peach is a flower.", "group": "is a flower"}
+{"good": "Sweet potato has a green stalk.", "bad": "A peanut has a green stalk.", "group": "has a green stalk"}
+{"good": "A screwdriver can have a star shape at the end.", "bad": "A spanner can have a star shape at the end.", "group": "can have a star shape at the end"}
+{"good": "A clam has ridges.", "bad": "A lobster has ridges.", "group": "has ridges"}
+{"good": "A hornet has a fatal sting.", "bad": "A bee has a fatal sting.", "group": "has a fatal sting"}
+{"good": "A tongue is a body part.", "bad": "A gong is a body part.", "group": "is a body part"}
+{"good": "A woodpecker has a big beak.", "bad": "A sparrow has a big beak.", "group": "has a big beak"}
+{"good": "A gorilla drags its knuckles while walking.", "bad": "An elephant drags its knuckles while walking.", "group": "drags its knuckles while walking"}
+{"good": "A soup is popular in winter.", "bad": "Yoghurt is popular in winter.", "group": "is popular in winter"}
+{"good": "Corn grows on cobs.", "bad": "A pea grows on cobs.", "group": "grows on cobs"}
+{"good": "Lemon can be added to alcoholic drinks.", "bad": "A hatchet can be added to alcoholic drinks.", "group": "can be added to alcoholic drinks"}
+{"good": "A toad has webbed feet.", "bad": "A whale has webbed feet.", "group": "has webbed feet"}
+{"good": "A crossbow is pulled back.", "bad": "Gin is pulled back.", "group": "is pulled back"}
+{"good": "A dolphin has babies that are called calves.", "bad": "A shark has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "A clamp can open.", "bad": "A screw can open.", "group": "can open"}
+{"good": "A cherry is grown by planting.", "bad": "A currant is grown by planting.", "group": "is grown by planting"}
+{"good": "An otter has a black nose.", "bad": "A skunk has a black nose.", "group": "has a black nose"}
+{"good": "Bread can be soft.", "bad": "Corn can be soft.", "group": "can be soft"}
+{"good": "A snail has an exoskeleton.", "bad": "A turtle has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "A pansy has roots.", "bad": "A caterpillar has roots.", "group": "has roots"}
+{"good": "Hair is found in all vertebrates.", "bad": "A cymbal is found in all vertebrates.", "group": "is found in all vertebrates"}
+{"good": "A frog can be found in rivers.", "bad": "A turtle can be found in rivers.", "group": "can be found in rivers"}
+{"good": "A beaver can be found in a dam.", "bad": "A gerbil can be found in a dam.", "group": "can be found in a dam"}
+{"good": "A mussel is a clam.", "bad": "A clam is a clam.", "group": "is a clam"}
+{"good": "Jam is made at hot temperatures.", "bad": "A pie is made at hot temperatures.", "group": "is made at hot temperatures"}
+{"good": "A pie can contain vegetables.", "bad": "A donut can contain vegetables.", "group": "can contain vegetables"}
+{"good": "Ice cream is served in a bowl.", "bad": "Jelly is served in a bowl.", "group": "is served in a bowl"}
+{"good": "A fox is a pest.", "bad": "Beer is a pest.", "group": "is a pest"}
+{"good": "A hippo has a mouth.", "bad": "An arm has a mouth.", "group": "has a mouth"}
+{"good": "A refrigerator uses electricity.", "bad": "An apron uses electricity.", "group": "uses electricity"}
+{"good": "A bed can be made of wood.", "bad": "A chandelier can be made of wood.", "group": "can be made of wood"}
+{"good": "A tweezer can be found in the toolshed.", "bad": "A corkscrew can be found in the toolshed.", "group": "can be found in the toolshed"}
+{"good": "A seal is slow on land.", "bad": "A plate is slow on land.", "group": "is slow on land"}
+{"good": "A hose can be durable.", "bad": "A balloon can be durable.", "group": "can be durable"}
+{"good": "A lion has an insatiable appetite.", "bad": "A leopard has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A foot is found in all vertebrates.", "bad": "A ball is found in all vertebrates.", "group": "is found in all vertebrates"}
+{"good": "A toe is a body part.", "bad": "A crocodile is a body part.", "group": "is a body part"}
+{"good": "A gong is hit with a stick.", "bad": "A cymbal is hit with a stick.", "group": "is hit with a stick"}
+{"good": "A goldfish can be found in pet shops.", "bad": "A hamster can be found in pet shops.", "group": "can be found in pet shops"}
+{"good": "A shawl can billow.", "bad": "A jacket can billow.", "group": "can billow"}
+{"good": "A camera has a memory card.", "bad": "A typewriter has a memory card.", "group": "has a memory card"}
+{"good": "Beer can be strong in taste.", "bad": "Milk can be strong in taste.", "group": "can be strong in taste"}
+{"good": "A goose contains fat.", "bad": "A heron contains fat.", "group": "contains fat"}
+{"good": "A canoe has a hull.", "bad": "A dinghy has a hull.", "group": "has a hull"}
+{"good": "Mayonnaise is a sauce.", "bad": "A prune is a sauce.", "group": "is a sauce"}
+{"good": "A shawl can be knitted.", "bad": "A blouse can be knitted.", "group": "can be knitted"}
+{"good": "A magpie can sleep.", "bad": "A daffodil can sleep.", "group": "can sleep"}
+{"good": "A spirit level is used by hand.", "bad": "A box is used by hand.", "group": "is used by hand"}
+{"good": "A harpsichord is played by pressing keys.", "bad": "A cello is played by pressing keys.", "group": "is played by pressing keys"}
+{"good": "A clock has numbers from one to 12.", "bad": "A table has numbers from one to 12.", "group": "has numbers from one to 12"}
+{"good": "A mosquito can cause an itch.", "bad": "A housefly can cause an itch.", "group": "can cause an itch"}
+{"good": "A cloak can be worn on the shoulder.", "bad": "A blender can be worn on the shoulder.", "group": "can be worn on the shoulder"}
+{"good": "A barge can be made of wood.", "bad": "An oil tanker can be made of wood.", "group": "can be made of wood"}
+{"good": "A glider can contain passengers.", "bad": "A tricycle can contain passengers.", "group": "can contain passengers"}
+{"good": "A seagull is a scavenger.", "bad": "A heron is a scavenger.", "group": "is a scavenger"}
+{"good": "A hippo is muscular.", "bad": "A deer is muscular.", "group": "is muscular"}
+{"good": "An accordion is used in folk music.", "bad": "A saxophone is used in folk music.", "group": "is used in folk music"}
+{"good": "A tugboat is buoyant.", "bad": "An ashtray is buoyant.", "group": "is buoyant"}
+{"good": "A date requires water.", "bad": "A prune requires water.", "group": "requires water"}
+{"good": "A grasshopper can make sounds.", "bad": "A cockroach can make sounds.", "group": "can make sounds"}
+{"good": "A satchel is common in schools.", "bad": "An ostrich is common in schools.", "group": "is common in schools"}
+{"good": "A yacht is a vessel.", "bad": "A shrimp is a vessel.", "group": "is a vessel"}
+{"good": "A grasshopper makes a croaking sound.", "bad": "A lion makes a croaking sound.", "group": "makes a croaking sound"}
+{"good": "Yoghurt is served in a bowl.", "bad": "Mayonnaise is served in a bowl.", "group": "is served in a bowl"}
+{"good": "Plum requires water.", "bad": "A prune requires water.", "group": "requires water"}
+{"good": "An alligator has sharp teeth.", "bad": "A hippo has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A buzzard has a mouth.", "bad": "A buttercup has a mouth.", "group": "has a mouth"}
+{"good": "A glider can be used in sports.", "bad": "A scarf can be used in sports.", "group": "can be used in sports"}
+{"good": "A sword can have sharp blades.", "bad": "A spear can have sharp blades.", "group": "can have sharp blades"}
+{"good": "A raccoon has a striped tail.", "bad": "A bear has a striped tail.", "group": "has a striped tail"}
+{"good": "A duck can swim.", "bad": "A chicken can swim.", "group": "can swim"}
+{"good": "Yoghurt is frozen.", "bad": "Mayonnaise is frozen.", "group": "is frozen"}
+{"good": "A toad develops from a tadpole.", "bad": "Lime develops from a tadpole.", "group": "develops from a tadpole"}
+{"good": "A boat requires fuel to use.", "bad": "A ferry requires fuel to use.", "group": "requires fuel to use"}
+{"good": "A screw requires twisting.", "bad": "A clamp requires twisting.", "group": "requires twisting"}
+{"good": "A raft is used in an emergency.", "bad": "A kayak is used in an emergency.", "group": "is used in an emergency"}
+{"good": "A walrus makes grunting sounds.", "bad": "Butter makes grunting sounds.", "group": "makes grunting sounds"}
+{"good": "A bucket has a hollow body.", "bad": "A jug has a hollow body.", "group": "has a hollow body"}
+{"good": "A cake is indulgent.", "bad": "A satchel is indulgent.", "group": "is indulgent"}
+{"good": "A rat has big front teeth.", "bad": "A guinea pig has big front teeth.", "group": "has big front teeth"}
+{"good": "A toe contains ligament.", "bad": "A sock contains ligament.", "group": "contains ligament"}
+{"good": "Lemonade can be added to alcoholic drinks.", "bad": "Coffee can be added to alcoholic drinks.", "group": "can be added to alcoholic drinks"}
+{"good": "A mouse is a pest.", "bad": "A gerbil is a pest.", "group": "is a pest"}
+{"good": "A kayak has paddles.", "bad": "A hornet has paddles.", "group": "has paddles"}
+{"good": "A tuna has slimy skin.", "bad": "Spinach has slimy skin.", "group": "has slimy skin"}
+{"good": "A ferry has a hull.", "bad": "A dinghy has a hull.", "group": "has a hull"}
+{"good": "A camera is an appliance.", "bad": "A tray is an appliance.", "group": "is an appliance"}
+{"good": "A revolver has a trigger.", "bad": "A bow has a trigger.", "group": "has a trigger"}
+{"good": "Rice is a staple food.", "bad": "Sweet potato is a staple food.", "group": "is a staple food"}
+{"good": "A penknife has multiple accessories.", "bad": "A machete has multiple accessories.", "group": "has multiple accessories"}
+{"good": "A kite can be found in the playground.", "bad": "A glider can be found in the playground.", "group": "can be found in the playground"}
+{"good": "A zebra resembles a horse.", "bad": "A deer resembles a horse.", "group": "resembles a horse"}
+{"good": "A clarinet has a tube.", "bad": "A goat has a tube.", "group": "has a tube"}
+{"good": "A tractor can contain passengers.", "bad": "A cape can contain passengers.", "group": "can contain passengers"}
+{"good": "A knife can be found at the hardware store.", "bad": "A sword can be found at the hardware store.", "group": "can be found at the hardware store"}
+{"good": "A plate can be used to eat food.", "bad": "A tray can be used to eat food.", "group": "can be used to eat food"}
+{"good": "Butter is creamy.", "bad": "A peanut is creamy.", "group": "is creamy"}
+{"good": "Ice cream is indulgent.", "bad": "A pie is indulgent.", "group": "is indulgent"}
+{"good": "Butter is creamy.", "bad": "Jam is creamy.", "group": "is creamy"}
+{"good": "A currant is wrinkly.", "bad": "Plum is wrinkly.", "group": "is wrinkly"}
+{"good": "A giraffe can be found in hot climate.", "bad": "A deer can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A barge can be found on rivers.", "bad": "A cake can be found on rivers.", "group": "can be found on rivers"}
+{"good": "Potato can be used to make soup.", "bad": "A slug can be used to make soup.", "group": "can be used to make soup"}
+{"good": "Brandy is made of alcohol.", "bad": "Lemon is made of alcohol.", "group": "is made of alcohol"}
+{"good": "A blender has a container.", "bad": "An oven has a container.", "group": "has a container"}
+{"good": "An apple can have green skin.", "bad": "A cherry can have green skin.", "group": "can have green skin"}
+{"good": "A grater has a sharp blade.", "bad": "A colander has a sharp blade.", "group": "has a sharp blade"}
+{"good": "A cockerel wakes up early.", "bad": "Cheese wakes up early.", "group": "wakes up early"}
+{"good": "A termite can cause damage.", "bad": "A beetle can cause damage.", "group": "can cause damage"}
+{"good": "A washing machine is an appliance.", "bad": "An apron is an appliance.", "group": "is an appliance"}
+{"good": "A catapult is a weapon.", "bad": "A balloon is a weapon.", "group": "is a weapon"}
+{"good": "A raisin is wrinkly.", "bad": "An apple is wrinkly.", "group": "is wrinkly"}
+{"good": "A box can be stacked.", "bad": "A belt can be stacked.", "group": "can be stacked"}
+{"good": "A catapult was used to siege castles.", "bad": "A rocket was used to siege castles.", "group": "was used to siege castles"}
+{"good": "Chocolate is added to easter eggs.", "bad": "A cake is added to easter eggs.", "group": "is added to easter eggs"}
+{"good": "A bicycle can have a bell.", "bad": "A skateboard can have a bell.", "group": "can have a bell"}
+{"good": "A leg is brittle.", "bad": "An arm is brittle.", "group": "is brittle"}
+{"good": "A butterfly has a proboscis.", "bad": "A dragonfly has a proboscis.", "group": "has a proboscis"}
+{"good": "A finger is made of connective tissue.", "bad": "An eye is made of connective tissue.", "group": "is made of connective tissue"}
+{"good": "A llama has big eyelashes.", "bad": "A hippo has big eyelashes.", "group": "has big eyelashes"}
+{"good": "A bomb can make sounds.", "bad": "A peeler can make sounds.", "group": "can make sounds"}
+{"good": "A bench is common in schools.", "bad": "A chair is common in schools.", "group": "is common in schools"}
+{"good": "A tank has a large gun.", "bad": "A tractor has a large gun.", "group": "has a large gun"}
+{"good": "An ear is made of connective tissue.", "bad": "A dinghy is made of connective tissue.", "group": "is made of connective tissue"}
+{"good": "An airplane has a metal frame.", "bad": "A bomb has a metal frame.", "group": "has a metal frame"}
+{"good": "A carnation has petals.", "bad": "A birch tree has petals.", "group": "has petals"}
+{"good": "A chainsaw can be used as a weapon.", "bad": "A peeler can be used as a weapon.", "group": "can be used as a weapon"}
+{"good": "A chainsaw can have sharp blades.", "bad": "A typewriter can have sharp blades.", "group": "can have sharp blades"}
+{"good": "A lion can be found on land.", "bad": "A shark can be found on land.", "group": "can be found on land"}
+{"good": "A turkey can reproduce.", "bad": "A nose can reproduce.", "group": "can reproduce"}
+{"good": "A millipede can be found in damp places.", "bad": "A hummingbird can be found in damp places.", "group": "can be found in damp places"}
+{"good": "A buffalo has babies that are called calves.", "bad": "A deer has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "A tweezer can be found at the hardware store.", "bad": "A peeler can be found at the hardware store.", "group": "can be found at the hardware store"}
+{"good": "Banana has a phallic shape.", "bad": "Pineapple has a phallic shape.", "group": "has a phallic shape"}
+{"good": "A bottle has a hollow body.", "bad": "A jar has a hollow body.", "group": "has a hollow body"}
+{"good": "A violin has strings.", "bad": "A cow has strings.", "group": "has strings"}
+{"good": "A caravan can be claustrophobic.", "bad": "A truck can be claustrophobic.", "group": "can be claustrophobic"}
+{"good": "Tea is a hot drink.", "bad": "Cider is a hot drink.", "group": "is a hot drink"}
+{"good": "Cider has low alcohol content.", "bad": "Brandy has low alcohol content.", "group": "has low alcohol content"}
+{"good": "A gun is used to shoot birds.", "bad": "A revolver is used to shoot birds.", "group": "is used to shoot birds"}
+{"good": "A dinghy is buoyant.", "bad": "A sledge is buoyant.", "group": "is buoyant"}
+{"good": "An ashtray has a flat bottom.", "bad": "A chipmunk has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A rattlesnake has a long body.", "bad": "A lizard has a long body.", "group": "has a long body"}
+{"good": "A jug has a rim.", "bad": "A basket has a rim.", "group": "has a rim"}
+{"good": "A kite can be used to entertain.", "bad": "A kayak can be used to entertain.", "group": "can be used to entertain"}
+{"good": "Jam can last a long time.", "bad": "A rake can last a long time.", "group": "can last a long time"}
+{"good": "An apple can be sold fresh.", "bad": "A cookie can be sold fresh.", "group": "can be sold fresh"}
+{"good": "A sycamore tree has big leaves.", "bad": "A willow tree has big leaves.", "group": "has big leaves"}
+{"good": "An asparagus is grown in summer.", "bad": "Broccoli is grown in summer.", "group": "is grown in summer"}
+{"good": "Ham contains fat.", "bad": "Cheese contains fat.", "group": "contains fat"}
+{"good": "A rat has an insatiable appetite.", "bad": "A gerbil has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A porcupine is a rodent.", "bad": "A hedgehog is a rodent.", "group": "is a rodent"}
+{"good": "A hedgehog can be found on land.", "bad": "A whale can be found on land.", "group": "can be found on land"}
+{"good": "A tray has a flat bottom.", "bad": "A microwave has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A bee has an exoskeleton.", "bad": "A turkey has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "A mouse is a pest.", "bad": "A beaver is a pest.", "group": "is a pest"}
+{"good": "An arm is attached to the shoulder.", "bad": "A leg is attached to the shoulder.", "group": "is attached to the shoulder"}
+{"good": "Yoghurt is often eaten for breakfast.", "bad": "An octopus is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "A marble is for games.", "bad": "A bathtub is for games.", "group": "is for games"}
+{"good": "A donkey can pull things.", "bad": "A zebra can pull things.", "group": "can pull things"}
+{"good": "A robe can billow.", "bad": "A herring can billow.", "group": "can billow"}
+{"good": "Chocolate is added to easter eggs.", "bad": "A coffee maker is added to easter eggs.", "group": "is added to easter eggs"}
+{"good": "A hummingbird can dart around in the air.", "bad": "A butterfly can dart around in the air.", "group": "can dart around in the air"}
+{"good": "A beaver has sharp teeth.", "bad": "A gerbil has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A bee can lay eggs.", "bad": "A raccoon can lay eggs.", "group": "can lay eggs"}
+{"good": "A cake can have candles.", "bad": "A cookie can have candles.", "group": "can have candles"}
+{"good": "An ambulance has a hood.", "bad": "A motorcycle has a hood.", "group": "has a hood"}
+{"good": "A turtle is slow on land.", "bad": "A shark is slow on land.", "group": "is slow on land"}
+{"good": "Strawberry contains fiber.", "bad": "Chocolate contains fiber.", "group": "contains fiber"}
+{"good": "A radio can be analog.", "bad": "A microwave can be analog.", "group": "can be analog"}
+{"good": "Zucchini has edible skin.", "bad": "Cucumber has edible skin.", "group": "has edible skin"}
+{"good": "A bicycle has handlebars.", "bad": "A trolley has handlebars.", "group": "has handlebars"}
+{"good": "A dice can be weighted or biased.", "bad": "A balloon can be weighted or biased.", "group": "can be weighted or biased"}
+{"good": "A bathtub is a tub.", "bad": "A basin is a tub.", "group": "is a tub"}
+{"good": "A bathtub is a tub.", "bad": "A dog is a tub.", "group": "is a tub"}
+{"good": "A grater is operated by humans.", "bad": "Scissors is operated by humans.", "group": "is operated by humans"}
+{"good": "An oven can be warm.", "bad": "Bread can be warm.", "group": "can be warm"}
+{"good": "A bicycle can be made of metal and rubber.", "bad": "A tricycle can be made of metal and rubber.", "group": "can be made of metal and rubber"}
+{"good": "Ketchup is liquid.", "bad": "Jam is liquid.", "group": "is liquid"}
+{"good": "Scissors has fingerholes.", "bad": "A knife has fingerholes.", "group": "has fingerholes"}
+{"good": "A kingfisher eats meat.", "bad": "A hummingbird eats meat.", "group": "eats meat"}
+{"good": "Beer can be unhealthy.", "bad": "Coffee can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A cymbal has a stick.", "bad": "A hamster has a stick.", "group": "has a stick"}
+{"good": "Jeans is worn by humans.", "bad": "A coffee maker is worn by humans.", "group": "is worn by humans"}
+{"good": "A club can cause damage.", "bad": "A dagger can cause damage.", "group": "can cause damage"}
+{"good": "Cucumber is cylindrical in shape.", "bad": "An avocado is cylindrical in shape.", "group": "is cylindrical in shape"}
+{"good": "Potato has high amounts of calories.", "bad": "Turnip has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "A bean can be baked.", "bad": "Leek can be baked.", "group": "can be baked"}
+{"good": "A butterfly has a cocoon.", "bad": "A dragonfly has a cocoon.", "group": "has a cocoon"}
+{"good": "Plum has edible skin.", "bad": "A lizard has edible skin.", "group": "has edible skin"}
+{"good": "A rocket shoots up in the sky.", "bad": "A stool shoots up in the sky.", "group": "shoots up in the sky"}
+{"good": "A carriage requires pulling.", "bad": "A yoyo requires pulling.", "group": "requires pulling"}
+{"good": "A leg is a body part.", "bad": "A donkey is a body part.", "group": "is a body part"}
+{"good": "Bread contains salt.", "bad": "Butter contains salt.", "group": "contains salt"}
+{"good": "Grapefruit has an uneven surface.", "bad": "An apple has an uneven surface.", "group": "has an uneven surface"}
+{"good": "A bomb can cause damage.", "bad": "A cannon can cause damage.", "group": "can cause damage"}
+{"good": "A cod is hunted.", "bad": "A crab is hunted.", "group": "is hunted"}
+{"good": "A seahorse has slimy skin.", "bad": "A bat has slimy skin.", "group": "has slimy skin"}
+{"good": "Banana has sweet flesh.", "bad": "A falcon has sweet flesh.", "group": "has sweet flesh"}
+{"good": "A caravan has a towbar.", "bad": "A tractor has a towbar.", "group": "has a towbar"}
+{"good": "A cello has a fretboard.", "bad": "A hornet has a fretboard.", "group": "has a fretboard"}
+{"good": "A club can cause injuries.", "bad": "A machete can cause injuries.", "group": "can cause injuries"}
+{"good": "Pineapple is sticky.", "bad": "An avocado is sticky.", "group": "is sticky"}
+{"good": "A harmonica has a high pitch.", "bad": "A lizard has a high pitch.", "group": "has a high pitch"}
+{"good": "A clam is used in chowder.", "bad": "A lobster is used in chowder.", "group": "is used in chowder"}
+{"good": "Coffee is a hot drink.", "bad": "Whiskey is a hot drink.", "group": "is a hot drink"}
+{"good": "A bat has claws.", "bad": "A sword has claws.", "group": "has claws"}
+{"good": "Ketchup can be used as a dip.", "bad": "Jam can be used as a dip.", "group": "can be used as a dip"}
+{"good": "A fox is a scavenger.", "bad": "A barge is a scavenger.", "group": "is a scavenger"}
+{"good": "A kayak can be long.", "bad": "A kite can be long.", "group": "can be long"}
+{"good": "An arrow has an arrow head.", "bad": "A boomerang has an arrow head.", "group": "has an arrow head"}
+{"good": "A bow can be used in sports.", "bad": "A crossbow can be used in sports.", "group": "can be used in sports"}
+{"good": "A spanner requires twisting.", "bad": "Celery requires twisting.", "group": "requires twisting"}
+{"good": "A tiger has large paws.", "bad": "An elephant has large paws.", "group": "has large paws"}
+{"good": "A coach has wipers.", "bad": "An apricot has wipers.", "group": "has wipers"}
+{"good": "A horse resembles a horse.", "bad": "A dog resembles a horse.", "group": "resembles a horse"}
+{"good": "A boat can be long.", "bad": "A tugboat can be long.", "group": "can be long"}
+{"good": "A harpsichord has strings.", "bad": "A drum has strings.", "group": "has strings"}
+{"good": "A dolphin uses echolocation.", "bad": "A seal uses echolocation.", "group": "uses echolocation"}
+{"good": "A pansy has petals.", "bad": "A canary has petals.", "group": "has petals"}
+{"good": "A cherry is soft when ripe.", "bad": "Rhubarb is soft when ripe.", "group": "is soft when ripe"}
+{"good": "Zucchini is grown by planting.", "bad": "A nail is grown by planting.", "group": "is grown by planting"}
+{"good": "A toe has knuckles.", "bad": "An arm has knuckles.", "group": "has knuckles"}
+{"good": "Cider can be unhealthy.", "bad": "A seal can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A ladybird is red with black spots.", "bad": "A skunk is red with black spots.", "group": "is red with black spots"}
+{"good": "A cow has babies that are called calves.", "bad": "A sheep has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "Tangerine contains juice.", "bad": "A bottle contains juice.", "group": "contains juice"}
+{"good": "A trolley has a metal frame.", "bad": "A spear has a metal frame.", "group": "has a metal frame"}
+{"good": "A walrus has a moustache.", "bad": "A tarantula has a moustache.", "group": "has a moustache"}
+{"good": "A foot has blood vessels.", "bad": "A ball has blood vessels.", "group": "has blood vessels"}
+{"good": "Mango is tropical.", "bad": "An apple is tropical.", "group": "is tropical"}
+{"good": "A scallop is made of calcium carbonate.", "bad": "An oyster is made of calcium carbonate.", "group": "is made of calcium carbonate"}
+{"good": "A scorpion can be found in hot climate.", "bad": "A spider can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A lobster has big claws.", "bad": "A horse has big claws.", "group": "has big claws"}
+{"good": "A shark has slimy skin.", "bad": "A jellyfish has slimy skin.", "group": "has slimy skin"}
+{"good": "A chainsaw is an electronic saw.", "bad": "A machete is an electronic saw.", "group": "is an electronic saw"}
+{"good": "Strawberry contains fiber.", "bad": "A currant contains fiber.", "group": "contains fiber"}
+{"good": "Cider is made of alcohol.", "bad": "Lemonade is made of alcohol.", "group": "is made of alcohol"}
+{"good": "An armchair can contain springs.", "bad": "A rocking chair can contain springs.", "group": "can contain springs"}
+{"good": "A pistol has grips.", "bad": "A revolver has grips.", "group": "has grips"}
+{"good": "Pineapple is tropical.", "bad": "A eucalyptus tree is tropical.", "group": "is tropical"}
+{"good": "A herring can be sold fresh.", "bad": "A carp can be sold fresh.", "group": "can be sold fresh"}
+{"good": "A lion can reproduce.", "bad": "A crossbow can reproduce.", "group": "can reproduce"}
+{"good": "A kettle can be used as a container.", "bad": "A grater can be used as a container.", "group": "can be used as a container"}
+{"good": "Cider can be strong in taste.", "bad": "Milk can be strong in taste.", "group": "can be strong in taste"}
+{"good": "A drum has a tight surface.", "bad": "A rose has a tight surface.", "group": "has a tight surface"}
+{"good": "An arm has an elbow.", "bad": "A toe has an elbow.", "group": "has an elbow"}
+{"good": "A dolphin has a high pitch.", "bad": "A walrus has a high pitch.", "group": "has a high pitch"}
+{"good": "A bin can be used as a container.", "bad": "A ladle can be used as a container.", "group": "can be used as a container"}
+{"good": "A saw can have sharp blades.", "bad": "A screwdriver can have sharp blades.", "group": "can have sharp blades"}
+{"good": "An armchair can be used while watching television.", "bad": "A chair can be used while watching television.", "group": "can be used while watching television"}
+{"good": "Champagne is made of alcohol.", "bad": "A cockroach is made of alcohol.", "group": "is made of alcohol"}
+{"good": "A tulip is grown in summer.", "bad": "A lily is grown in summer.", "group": "is grown in summer"}
+{"good": "A violin has a high pitch.", "bad": "A guitar has a high pitch.", "group": "has a high pitch"}
+{"good": "A cloak has a hood.", "bad": "A veil has a hood.", "group": "has a hood"}
+{"good": "A cape can billow.", "bad": "A jacket can billow.", "group": "can billow"}
+{"good": "A skateboard has grips.", "bad": "A french horn has grips.", "group": "has grips"}
+{"good": "Pumpkin is a squash.", "bad": "Carrot is a squash.", "group": "is a squash"}
+{"good": "A shawl has tassels.", "bad": "A cloak has tassels.", "group": "has tassels"}
+{"good": "A thumb is found in all vertebrates.", "bad": "A rolling pin is found in all vertebrates.", "group": "is found in all vertebrates"}
+{"good": "Gloves is used for hygiene.", "bad": "Earmuffs is used for hygiene.", "group": "is used for hygiene"}
+{"good": "Hair is found in all vertebrates.", "bad": "A nail is found in all vertebrates.", "group": "is found in all vertebrates"}
+{"good": "Wine is made from grapes.", "bad": "Grape is made from grapes.", "group": "is made from grapes"}
+{"good": "A harpsichord is played with hands.", "bad": "A peeler is played with hands.", "group": "is played with hands"}
+{"good": "A bone is connected to tendons.", "bad": "A leg is connected to tendons.", "group": "is connected to tendons"}
+{"good": "A wallet has bank notes.", "bad": "A jacket has bank notes.", "group": "has bank notes"}
+{"good": "A parakeet is a parrot.", "bad": "A gerbil is a parrot.", "group": "is a parrot"}
+{"good": "A banjo is played with hands.", "bad": "A rose is played with hands.", "group": "is played with hands"}
+{"good": "A poppy has a black centre.", "bad": "A geranium has a black centre.", "group": "has a black centre"}
+{"good": "A ferry is manned by a crew.", "bad": "A yacht is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A guitar has a hollow body.", "bad": "A harp has a hollow body.", "group": "has a hollow body"}
+{"good": "An arm is attached to the shoulder.", "bad": "A toe is attached to the shoulder.", "group": "is attached to the shoulder"}
+{"good": "A gherkin is served in a bowl.", "bad": "A cookie is served in a bowl.", "group": "is served in a bowl"}
+{"good": "A radio has a tuner.", "bad": "A clock has a tuner.", "group": "has a tuner"}
+{"good": "A nose has blood vessels.", "bad": "An orange has blood vessels.", "group": "has blood vessels"}
+{"good": "Tea can be eaten cold.", "bad": "A coffee maker can be eaten cold.", "group": "can be eaten cold"}
+{"good": "Tights is worn by humans.", "bad": "A coffee maker is worn by humans.", "group": "is worn by humans"}
+{"good": "Tea can be strong in taste.", "bad": "A nightingale can be strong in taste.", "group": "can be strong in taste"}
+{"good": "A seagull is a pest.", "bad": "A pelican is a pest.", "group": "is a pest"}
+{"good": "A screw can hold things together.", "bad": "A peeler can hold things together.", "group": "can hold things together"}
+{"good": "A rake can be found at the hardware store.", "bad": "A bucket can be found at the hardware store.", "group": "can be found at the hardware store"}
+{"good": "A termite can crawl.", "bad": "A moth can crawl.", "group": "can crawl"}
+{"good": "Spinach can be sold fresh.", "bad": "Mayonnaise can be sold fresh.", "group": "can be sold fresh"}
+{"good": "A mackerel is hunted.", "bad": "A crayfish is hunted.", "group": "is hunted"}
+{"good": "A guitar can be a source of entertainment.", "bad": "Jam can be a source of entertainment.", "group": "can be a source of entertainment"}
+{"good": "A colander is operated by humans.", "bad": "A bowl is operated by humans.", "group": "is operated by humans"}
+{"good": "A monkey is used in lab experiments.", "bad": "A gorilla is used in lab experiments.", "group": "is used in lab experiments"}
+{"good": "A tongue can be used to eat food.", "bad": "A starling can be used to eat food.", "group": "can be used to eat food"}
+{"good": "A tractor can be fast.", "bad": "A revolver can be fast.", "group": "can be fast"}
+{"good": "A tractor has small front wheels.", "bad": "A truck has small front wheels.", "group": "has small front wheels"}
+{"good": "An apricot can be soft.", "bad": "An olive can be soft.", "group": "can be soft"}
+{"good": "Cabbage shrinks when cooked.", "bad": "A bayonet shrinks when cooked.", "group": "shrinks when cooked"}
+{"good": "A soup is served in a bowl.", "bad": "A pie is served in a bowl.", "group": "is served in a bowl"}
+{"good": "An armchair can be found by the fire.", "bad": "An onion can be found by the fire.", "group": "can be found by the fire"}
+{"good": "A whale has babies that are called calves.", "bad": "A shark has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "Chocolate can be added to a hot drink.", "bad": "Butter can be added to a hot drink.", "group": "can be added to a hot drink"}
+{"good": "A wolf eats rabbits.", "bad": "A lion eats rabbits.", "group": "eats rabbits"}
+{"good": "Cheese can melt.", "bad": "A mosquito can melt.", "group": "can melt"}
+{"good": "A tuba has a deep sound.", "bad": "A clarinet has a deep sound.", "group": "has a deep sound"}
+{"good": "A washing machine has a detergent compartment.", "bad": "An oven has a detergent compartment.", "group": "has a detergent compartment"}
+{"good": "A cookie is consumed with tea.", "bad": "A pie is consumed with tea.", "group": "is consumed with tea"}
+{"good": "A washing machine has wires and cables.", "bad": "An apron has wires and cables.", "group": "has wires and cables"}
+{"good": "A rifle is used by soldiers.", "bad": "A gun is used by soldiers.", "group": "is used by soldiers"}
+{"good": "A ferry is buoyant.", "bad": "An ashtray is buoyant.", "group": "is buoyant"}
+{"good": "A scorpion is an arachnid.", "bad": "A centipede is an arachnid.", "group": "is an arachnid"}
+{"good": "A bikini comes in two pieces.", "bad": "A television comes in two pieces.", "group": "comes in two pieces"}
+{"good": "A toaster uses electricity.", "bad": "A peacock uses electricity.", "group": "uses electricity"}
+{"good": "A gown is worn at bedtime.", "bad": "Grapefruit is worn at bedtime.", "group": "is worn at bedtime"}
+{"good": "A wetsuit is protective.", "bad": "A swimsuit is protective.", "group": "is protective"}
+{"good": "Sultana is a snack.", "bad": "A currant is a snack.", "group": "is a snack"}
+{"good": "Garlic is a herb.", "bad": "A chainsaw is a herb.", "group": "is a herb"}
+{"good": "A sardine has two eyes.", "bad": "An arrow has two eyes.", "group": "has two eyes"}
+{"good": "A knife can be used to eat food.", "bad": "Scissors can be used to eat food.", "group": "can be used to eat food"}
+{"good": "Beer is found in pubs and bars.", "bad": "Whiskey is found in pubs and bars.", "group": "is found in pubs and bars"}
+{"good": "A dice is for games.", "bad": "A pine tree is for games.", "group": "is for games"}
+{"good": "A foot is used in playing football.", "bad": "A leg is used in playing football.", "group": "is used in playing football"}
+{"good": "A kettle can be used as a container.", "bad": "A coffee maker can be used as a container.", "group": "can be used as a container"}
+{"good": "Carrot is eaten by rabbits.", "bad": "Potato is eaten by rabbits.", "group": "is eaten by rabbits"}
+{"good": "A parka has a furry texture.", "bad": "A goose has a furry texture.", "group": "has a furry texture"}
+{"good": "Tea is used at tea-time.", "bad": "A dragonfly is used at tea-time.", "group": "is used at tea-time"}
+{"good": "A pigeon is a scavenger.", "bad": "A dove is a scavenger.", "group": "is a scavenger"}
+{"good": "An eggplant is used in moussaka.", "bad": "Garlic is used in moussaka.", "group": "is used in moussaka"}
+{"good": "A bicycle is faster than walking.", "bad": "A motorcycle is faster than walking.", "group": "is faster than walking"}
+{"good": "A plate is purchased in sets.", "bad": "A tray is purchased in sets.", "group": "is purchased in sets"}
+{"good": "A guinea pig is a rodent.", "bad": "A deer is a rodent.", "group": "is a rodent"}
+{"good": "A flea can suck blood.", "bad": "A locust can suck blood.", "group": "can suck blood"}
+{"good": "A shawl can be worn on the shoulder.", "bad": "A leotard can be worn on the shoulder.", "group": "can be worn on the shoulder"}
+{"good": "A poppy has petals.", "bad": "A sycamore tree has petals.", "group": "has petals"}
+{"good": "An orchid is tropical.", "bad": "A pansy is tropical.", "group": "is tropical"}
+{"good": "An arm is muscular.", "bad": "A finger is muscular.", "group": "is muscular"}
+{"good": "Wine can be found in shops.", "bad": "A willow tree can be found in shops.", "group": "can be found in shops"}
+{"good": "An arrow is a weapon.", "bad": "A clock is a weapon.", "group": "is a weapon"}
+{"good": "A radio can be bought and sold at supermarkets.", "bad": "A turtle can be bought and sold at supermarkets.", "group": "can be bought and sold at supermarkets"}
+{"good": "A cape can crease.", "bad": "A coffee maker can crease.", "group": "can crease"}
+{"good": "A spoon can scrape.", "bad": "A cup can scrape.", "group": "can scrape"}
+{"good": "Peach contains juice.", "bad": "Strawberry contains juice.", "group": "contains juice"}
+{"good": "A robin has bones.", "bad": "A ladybird has bones.", "group": "has bones"}
+{"good": "A tortoise is slow on land.", "bad": "A lizard is slow on land.", "group": "is slow on land"}
+{"good": "A washing machine has a round door.", "bad": "A dishwasher has a round door.", "group": "has a round door"}
+{"good": "A thumb has a fingerprint.", "bad": "A cookie has a fingerprint.", "group": "has a fingerprint"}
+{"good": "Ice cream has high amounts of calories.", "bad": "Milk has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "A basket has a flat bottom.", "bad": "A satchel has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A cat can meow.", "bad": "A dog can meow.", "group": "can meow"}
+{"good": "A bus has wipers.", "bad": "A ferry has wipers.", "group": "has wipers"}
+{"good": "A cloak is protective.", "bad": "A shawl is protective.", "group": "is protective"}
+{"good": "A catapult is a tool.", "bad": "A balloon is a tool.", "group": "is a tool"}
+{"good": "A nose is found in animal body.", "bad": "Chocolate is found in animal body.", "group": "is found in animal body"}
+{"good": "Coffee is commonly consumed in the morning.", "bad": "A coffee maker is commonly consumed in the morning.", "group": "is commonly consumed in the morning"}
+{"good": "An eagle can be bald.", "bad": "A hawk can be bald.", "group": "can be bald"}
+{"good": "A frog can be found in damp weather.", "bad": "A turtle can be found in damp weather.", "group": "can be found in damp weather"}
+{"good": "A chandelier can have candles.", "bad": "A lamp can have candles.", "group": "can have candles"}
+{"good": "A ship has a mast.", "bad": "An oil tanker has a mast.", "group": "has a mast"}
+{"good": "A finger is found in animal body.", "bad": "Chocolate is found in animal body.", "group": "is found in animal body"}
+{"good": "A wolf has thick fur.", "bad": "A lion has thick fur.", "group": "has thick fur"}
+{"good": "A buffalo has babies that are called calves.", "bad": "A goat has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "An alligator has a long body.", "bad": "Jelly has a long body.", "group": "has a long body"}
+{"good": "A bra can be used in sports.", "bad": "An apron can be used in sports.", "group": "can be used in sports"}
+{"good": "A microwave can defrost food.", "bad": "Bread can defrost food.", "group": "can defrost food"}
+{"good": "A bee can be found living in large groups.", "bad": "An ant can be found living in large groups.", "group": "can be found living in large groups"}
+{"good": "A date can be grown.", "bad": "A box can be grown.", "group": "can be grown"}
+{"good": "A ladle is used for serving punch drinks.", "bad": "A barrel is used for serving punch drinks.", "group": "is used for serving punch drinks"}
+{"good": "A hutch has a floor.", "bad": "A bookcase has a floor.", "group": "has a floor"}
+{"good": "A housefly can reproduce.", "bad": "A penknife can reproduce.", "group": "can reproduce"}
+{"good": "A bayonet can have sharp blades.", "bad": "A helmet can have sharp blades.", "group": "can have sharp blades"}
+{"good": "A toaster can be warm.", "bad": "A refrigerator can be warm.", "group": "can be warm"}
+{"good": "A tuba has a tube.", "bad": "A cello has a tube.", "group": "has a tube"}
+{"good": "A barge can be made of wood.", "bad": "A leopard can be made of wood.", "group": "can be made of wood"}
+{"good": "Potato can sprout.", "bad": "Carrot can sprout.", "group": "can sprout"}
+{"good": "A fox can drag its prey.", "bad": "A rabbit can drag its prey.", "group": "can drag its prey"}
+{"good": "A french horn has a tube.", "bad": "A crowbar has a tube.", "group": "has a tube"}
+{"good": "A pansy can attract insects.", "bad": "A eucalyptus tree can attract insects.", "group": "can attract insects"}
+{"good": "A lorry has air conditioning.", "bad": "A tractor has air conditioning.", "group": "has air conditioning"}
+{"good": "A rocket can be used as a weapon.", "bad": "A helicopter can be used as a weapon.", "group": "can be used as a weapon"}
+{"good": "A locust is a pest.", "bad": "Kiwi is a pest.", "group": "is a pest"}
+{"good": "Cauliflower can be sold frozen.", "bad": "Leek can be sold frozen.", "group": "can be sold frozen"}
+{"good": "Butter can be eaten with bread.", "bad": "Cheese can be eaten with bread.", "group": "can be eaten with bread"}
+{"good": "A hyena can be found living in large groups.", "bad": "A dog can be found living in large groups.", "group": "can be found living in large groups"}
+{"good": "An ashtray can hold cigarettes.", "bad": "A heron can hold cigarettes.", "group": "can hold cigarettes"}
+{"good": "A panther has large paws.", "bad": "A hyena has large paws.", "group": "has large paws"}
+{"good": "A penguin keeps its eggs warm by its foot.", "bad": "A duck keeps its eggs warm by its foot.", "group": "keeps its eggs warm by its foot"}
+{"good": "A clamp comes in two pieces.", "bad": "Pliers comes in two pieces.", "group": "comes in two pieces"}
+{"good": "A herring can swim.", "bad": "A mussel can swim.", "group": "can swim"}
+{"good": "A geranium is a flower.", "bad": "A brussels sprout is a flower.", "group": "is a flower"}
+{"good": "A toe is used in playing football.", "bad": "A housefly is used in playing football.", "group": "is used in playing football"}
+{"good": "A saxophone has a tube.", "bad": "A kayak has a tube.", "group": "has a tube"}
+{"good": "A washing machine uses electricity.", "bad": "A typewriter uses electricity.", "group": "uses electricity"}
+{"good": "A bicycle has handlebars.", "bad": "A unicycle has handlebars.", "group": "has handlebars"}
+{"good": "Castanets has two halves.", "bad": "A tambourine has two halves.", "group": "has two halves"}
+{"good": "A boomerang can be used as a weapon.", "bad": "An arrow can be used as a weapon.", "group": "can be used as a weapon"}
+{"good": "A daisy can be found in lawns.", "bad": "A butterfly can be found in lawns.", "group": "can be found in lawns"}
+{"good": "A tortoise has bones.", "bad": "A tuba has bones.", "group": "has bones"}
+{"good": "A sunflower has a large center.", "bad": "A daffodil has a large center.", "group": "has a large center"}
+{"good": "Cabbage is compact in shape.", "bad": "Spinach is compact in shape.", "group": "is compact in shape"}
+{"good": "A limousine has air conditioning.", "bad": "Tights has air conditioning.", "group": "has air conditioning"}
+{"good": "A screwdriver requires twisting.", "bad": "A carp requires twisting.", "group": "requires twisting"}
+{"good": "A dragonfly has four wings.", "bad": "A housefly has four wings.", "group": "has four wings"}
+{"good": "A cup has a flat bottom.", "bad": "A bag has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A crowbar can open.", "bad": "A doll can open.", "group": "can open"}
+{"good": "An apple is often eaten for breakfast.", "bad": "A rat is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "A dinghy can contain passengers.", "bad": "An oil tanker can contain passengers.", "group": "can contain passengers"}
+{"good": "A hose can be found at the hardware store.", "bad": "A balloon can be found at the hardware store.", "group": "can be found at the hardware store"}
+{"good": "A coat has a furry texture.", "bad": "A shirt has a furry texture.", "group": "has a furry texture"}
+{"good": "Bread is often eaten for breakfast.", "bad": "Cheese is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "A violin has a fretboard.", "bad": "A tugboat has a fretboard.", "group": "has a fretboard"}
+{"good": "A shotgun can cause injuries.", "bad": "An accordion can cause injuries.", "group": "can cause injuries"}
+{"good": "Lemon contains fiber.", "bad": "A spear contains fiber.", "group": "contains fiber"}
+{"good": "An emu has a furry texture.", "bad": "A nightingale has a furry texture.", "group": "has a furry texture"}
+{"good": "A hippo can be found in rivers.", "bad": "A giraffe can be found in rivers.", "group": "can be found in rivers"}
+{"good": "A plow is used on soil.", "bad": "A tractor is used on soil.", "group": "is used on soil"}
+{"good": "A cape has a hood.", "bad": "A shawl has a hood.", "group": "has a hood"}
+{"good": "A donut is a snack.", "bad": "Chocolate is a snack.", "group": "is a snack"}
+{"good": "A buffalo lives in herds.", "bad": "A cow lives in herds.", "group": "lives in herds"}
+{"good": "A speedboat requires fuel to use.", "bad": "A barge requires fuel to use.", "group": "requires fuel to use"}
+{"good": "Wine can be unhealthy.", "bad": "Grape can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A trouser can be bootcut.", "bad": "A leotard can be bootcut.", "group": "can be bootcut"}
+{"good": "A tortoise has claws.", "bad": "A porcupine has claws.", "group": "has claws"}
+{"good": "An orange has an uneven surface.", "bad": "An apricot has an uneven surface.", "group": "has an uneven surface"}
+{"good": "Gin is made of alcohol.", "bad": "A scarf is made of alcohol.", "group": "is made of alcohol"}
+{"good": "Pumpkin can be cut.", "bad": "Chocolate can be cut.", "group": "can be cut"}
+{"good": "Potato has roots.", "bad": "Rice has roots.", "group": "has roots"}
+{"good": "Celery grows in bunches.", "bad": "An onion grows in bunches.", "group": "grows in bunches"}
+{"good": "A strainer can be used while making pasta.", "bad": "A ladle can be used while making pasta.", "group": "can be used while making pasta"}
+{"good": "A shark can have a hammer shaped head.", "bad": "Kiwi can have a hammer shaped head.", "group": "can have a hammer shaped head"}
+{"good": "A birch tree can be grown.", "bad": "A millipede can be grown.", "group": "can be grown"}
+{"good": "A dog is considered friendly.", "bad": "A gerbil is considered friendly.", "group": "is considered friendly"}
+{"good": "A microwave can malfunction.", "bad": "A tray can malfunction.", "group": "can malfunction"}
+{"good": "A ferry can be long.", "bad": "A barge can be long.", "group": "can be long"}
+{"good": "A coconut has a furry texture.", "bad": "Pear has a furry texture.", "group": "has a furry texture"}
+{"good": "A poppy is used to make opium.", "bad": "A daisy is used to make opium.", "group": "is used to make opium"}
+{"good": "A hatchet can be used as a weapon.", "bad": "A tambourine can be used as a weapon.", "group": "can be used as a weapon"}
+{"good": "An otter has a black nose.", "bad": "A platypus has a black nose.", "group": "has a black nose"}
+{"good": "A scalpel can fit in the pocket.", "bad": "Scissors can fit in the pocket.", "group": "can fit in the pocket"}
+{"good": "A pea can be used to make soup.", "bad": "A sunflower can be used to make soup.", "group": "can be used to make soup"}
+{"good": "A pine tree has bark.", "bad": "A cherry has bark.", "group": "has bark"}
+{"good": "A dolphin has a high pitch.", "bad": "Yoghurt has a high pitch.", "group": "has a high pitch"}
+{"good": "A radio has transistors.", "bad": "A toaster has transistors.", "group": "has transistors"}
+{"good": "A lorry requires fuel to use.", "bad": "A trolley requires fuel to use.", "group": "requires fuel to use"}
+{"good": "A jug is brittle.", "bad": "A barrel is brittle.", "group": "is brittle"}
+{"good": "A bowl has a hollow body.", "bad": "A jug has a hollow body.", "group": "has a hollow body"}
+{"good": "A pony is muscular.", "bad": "A walrus is muscular.", "group": "is muscular"}
+{"good": "A dresser can be made of glass.", "bad": "A rollerskate can be made of glass.", "group": "can be made of glass"}
+{"good": "A grater can grate vegetables.", "bad": "A colander can grate vegetables.", "group": "can grate vegetables"}
+{"good": "A duck gives birth to ducklings.", "bad": "A goose gives birth to ducklings.", "group": "gives birth to ducklings"}
+{"good": "A buffalo lives in herds.", "bad": "A calf lives in herds.", "group": "lives in herds"}
+{"good": "A speedboat can malfunction.", "bad": "A kayak can malfunction.", "group": "can malfunction"}
+{"good": "A lizard can be found in hot climate.", "bad": "An alligator can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A cat likes milk.", "bad": "A cheetah likes milk.", "group": "likes milk"}
+{"good": "A cherry is grown by planting.", "bad": "A walrus is grown by planting.", "group": "is grown by planting"}
+{"good": "A sparrow has a small beak.", "bad": "A trumpet has a small beak.", "group": "has a small beak"}
+{"good": "A sardine has two eyes.", "bad": "A slug has two eyes.", "group": "has two eyes"}
+{"good": "A glider can contain passengers.", "bad": "An ashtray can contain passengers.", "group": "can contain passengers"}
+{"good": "A satchel is common in schools.", "bad": "A wallet is common in schools.", "group": "is common in schools"}
+{"good": "A walrus has sharp teeth.", "bad": "A llama has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A gong is struck.", "bad": "A trumpet is struck.", "group": "is struck"}
+{"good": "A screw can be found in the tool box.", "bad": "A clamp can be found in the tool box.", "group": "can be found in the tool box"}
+{"good": "A jar has a rim.", "bad": "A box has a rim.", "group": "has a rim"}
+{"good": "A nectarine has yellow flesh.", "bad": "An apple has yellow flesh.", "group": "has yellow flesh"}
+{"good": "Bacon can be eaten with bread.", "bad": "Chocolate can be eaten with bread.", "group": "can be eaten with bread"}
+{"good": "A cake can contain fruit flavor.", "bad": "A cookie can contain fruit flavor.", "group": "can contain fruit flavor"}
+{"good": "A scarf can be wrapped around the body.", "bad": "Earmuffs can be wrapped around the body.", "group": "can be wrapped around the body"}
+{"good": "Strawberry has yellow seeds.", "bad": "Blueberry has yellow seeds.", "group": "has yellow seeds"}
+{"good": "A car can contain passengers.", "bad": "A camera can contain passengers.", "group": "can contain passengers"}
+{"good": "A limousine has wipers.", "bad": "A moped has wipers.", "group": "has wipers"}
+{"good": "A barge is a large vehicle.", "bad": "A boat is a large vehicle.", "group": "is a large vehicle"}
+{"good": "Jam can be eaten with bread.", "bad": "A pie can be eaten with bread.", "group": "can be eaten with bread"}
+{"good": "A grenade can cause damage.", "bad": "A rifle can cause damage.", "group": "can cause damage"}
+{"good": "A cage can be used to keep pets.", "bad": "A cupboard can be used to keep pets.", "group": "can be used to keep pets"}
+{"good": "A caravan has windows.", "bad": "A tractor has windows.", "group": "has windows"}
+{"good": "A shawl can be wrapped around the body.", "bad": "A cape can be wrapped around the body.", "group": "can be wrapped around the body"}
+{"good": "Bread can rise.", "bad": "A donut can rise.", "group": "can rise"}
+{"good": "Celery grows in bunches.", "bad": "Leek grows in bunches.", "group": "grows in bunches"}
+{"good": "Sugar is contained in chocolates.", "bad": "A rocking chair is contained in chocolates.", "group": "is contained in chocolates"}
+{"good": "An orange can be added to alcoholic drinks.", "bad": "Peach can be added to alcoholic drinks.", "group": "can be added to alcoholic drinks"}
+{"good": "A carp can be found in rivers.", "bad": "A flounder can be found in rivers.", "group": "can be found in rivers"}
+{"good": "A duck has two eyes.", "bad": "A saw has two eyes.", "group": "has two eyes"}
+{"good": "A jacket has a hood.", "bad": "A shawl has a hood.", "group": "has a hood"}
+{"good": "A bear has an insatiable appetite.", "bad": "A cat has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A bow can be used in sports.", "bad": "A catapult can be used in sports.", "group": "can be used in sports"}
+{"good": "A helmet has a shell shape.", "bad": "An armor has a shell shape.", "group": "has a shell shape"}
+{"good": "A bomb is illegal.", "bad": "A peeler is illegal.", "group": "is illegal"}
+{"good": "A french horn has a curly shape.", "bad": "A tuba has a curly shape.", "group": "has a curly shape"}
+{"good": "Earmuffs is worn by humans.", "bad": "A bag is worn by humans.", "group": "is worn by humans"}
+{"good": "An oil tanker is a vessel.", "bad": "A wheelbarrow is a vessel.", "group": "is a vessel"}
+{"good": "A football is used in playing football.", "bad": "A marble is used in playing football.", "group": "is used in playing football"}
+{"good": "Coffee can be decaffeinated.", "bad": "Cider can be decaffeinated.", "group": "can be decaffeinated"}
+{"good": "Potato can sprout.", "bad": "A marigold can sprout.", "group": "can sprout"}
+{"good": "A carp has slimy skin.", "bad": "A bat has slimy skin.", "group": "has slimy skin"}
+{"good": "A coffee maker requires coffee beans.", "bad": "A microwave requires coffee beans.", "group": "requires coffee beans"}
+{"good": "A tugboat is found in a harbor.", "bad": "A boat is found in a harbor.", "group": "is found in a harbor"}
+{"good": "A puppet can resemble a person.", "bad": "A rattle can resemble a person.", "group": "can resemble a person"}
+{"good": "A barge is a vessel.", "bad": "A dinghy is a vessel.", "group": "is a vessel"}
+{"good": "A trout has a fishy smell.", "bad": "A rose has a fishy smell.", "group": "has a fishy smell"}
+{"good": "A tugboat can be found on rivers.", "bad": "A dinghy can be found on rivers.", "group": "can be found on rivers"}
+{"good": "A hose can be used for cleaning.", "bad": "A balloon can be used for cleaning.", "group": "can be used for cleaning"}
+{"good": "A tractor has a boot.", "bad": "A moped has a boot.", "group": "has a boot"}
+{"good": "A coat can have padding.", "bad": "A shirt can have padding.", "group": "can have padding"}
+{"good": "Mushroom has a rubber like texture.", "bad": "An artichoke has a rubber like texture.", "group": "has a rubber like texture"}
+{"good": "A tarantula can be found in hot climate.", "bad": "A millipede can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A cymbal has a stick.", "bad": "A tambourine has a stick.", "group": "has a stick"}
+{"good": "A doll is handheld.", "bad": "A train is handheld.", "group": "is handheld"}
+{"good": "A tweezer can fit in the pocket.", "bad": "Scissors can fit in the pocket.", "group": "can fit in the pocket"}
+{"good": "A gorilla drags its knuckles while walking.", "bad": "A coach drags its knuckles while walking.", "group": "drags its knuckles while walking"}
+{"good": "A jar can be made of glass.", "bad": "A spoon can be made of glass.", "group": "can be made of glass"}
+{"good": "Ice cream is served in a bowl.", "bad": "Chocolate is served in a bowl.", "group": "is served in a bowl"}
+{"good": "A houseboat is steered.", "bad": "A boat is steered.", "group": "is steered"}
+{"good": "Sugar adds flavor to food.", "bad": "Butter adds flavor to food.", "group": "adds flavor to food"}
+{"good": "A bed can be used for resting.", "bad": "A cradle can be used for resting.", "group": "can be used for resting"}
+{"good": "An oil tanker is a ship.", "bad": "A barge is a ship.", "group": "is a ship"}
+{"good": "A sledge is used on ice.", "bad": "A trolley is used on ice.", "group": "is used on ice"}
+{"good": "A yacht has a metal frame.", "bad": "A basin has a metal frame.", "group": "has a metal frame"}
+{"good": "A limousine has a boot.", "bad": "A motorcycle has a boot.", "group": "has a boot"}
+{"good": "A housefly can reproduce.", "bad": "A brussels sprout can reproduce.", "group": "can reproduce"}
+{"good": "A peanut is a pulse.", "bad": "Butter is a pulse.", "group": "is a pulse"}
+{"good": "A bowl has a hollow body.", "bad": "A spoon has a hollow body.", "group": "has a hollow body"}
+{"good": "A bone is connected to tendons.", "bad": "A toe is connected to tendons.", "group": "is connected to tendons"}
+{"good": "A tambourine is made of hide.", "bad": "A kettle is made of hide.", "group": "is made of hide"}
+{"good": "Mango can have green skin.", "bad": "An apricot can have green skin.", "group": "can have green skin"}
+{"good": "A rake is a tool.", "bad": "A rattle is a tool.", "group": "is a tool"}
+{"good": "A snail can crawl.", "bad": "A hippo can crawl.", "group": "can crawl"}
+{"good": "A heart can beat.", "bad": "A lip can beat.", "group": "can beat"}
+{"good": "A refrigerator has shelves.", "bad": "An owl has shelves.", "group": "has shelves"}
+{"good": "A tarantula has eight eyes.", "bad": "A scorpion has eight eyes.", "group": "has eight eyes"}
+{"good": "Peach contains juice.", "bad": "Tights contains juice.", "group": "contains juice"}
+{"good": "A pelican has a big beak.", "bad": "A seagull has a big beak.", "group": "has a big beak"}
+{"good": "A cockerel wakes up early.", "bad": "A canary wakes up early.", "group": "wakes up early"}
+{"good": "A penknife can be found in the tool box.", "bad": "A scalpel can be found in the tool box.", "group": "can be found in the tool box"}
+{"good": "Banana has sweet flesh.", "bad": "Lime has sweet flesh.", "group": "has sweet flesh"}
+{"good": "A giraffe has a long body.", "bad": "A zebra has a long body.", "group": "has a long body"}
+{"good": "A clam has a big shell.", "bad": "An oyster has a big shell.", "group": "has a big shell"}
+{"good": "A lamb produces wool.", "bad": "A cow produces wool.", "group": "produces wool"}
+{"good": "An elephant has tusks.", "bad": "A bat has tusks.", "group": "has tusks"}
+{"good": "A bus has a boot.", "bad": "A ferry has a boot.", "group": "has a boot"}
+{"good": "A motorcycle can have a sidecar.", "bad": "A car can have a sidecar.", "group": "can have a sidecar"}
+{"good": "Mango has sweet flesh.", "bad": "Lime has sweet flesh.", "group": "has sweet flesh"}
+{"good": "Bacon can be eaten in strips.", "bad": "Satsuma can be eaten in strips.", "group": "can be eaten in strips"}
+{"good": "A wetsuit is used in water.", "bad": "Gloves is used in water.", "group": "is used in water"}
+{"good": "A tambourine has a tight surface.", "bad": "Castanets has a tight surface.", "group": "has a tight surface"}
+{"good": "A seagull has webbed feet.", "bad": "A heron has webbed feet.", "group": "has webbed feet"}
+{"good": "Plum has edible skin.", "bad": "An olive has edible skin.", "group": "has edible skin"}
+{"good": "A tricycle can make sounds.", "bad": "A dinghy can make sounds.", "group": "can make sounds"}
+{"good": "A crab can pinch.", "bad": "A cradle can pinch.", "group": "can pinch"}
+{"good": "A blender has a container.", "bad": "A giraffe has a container.", "group": "has a container"}
+{"good": "A washing machine has wires and cables.", "bad": "A bomb has wires and cables.", "group": "has wires and cables"}
+{"good": "A ferry has a hull.", "bad": "A barge has a hull.", "group": "has a hull"}
+{"good": "A banjo has a fretboard.", "bad": "A harmonica has a fretboard.", "group": "has a fretboard"}
+{"good": "A ferry is manned by a crew.", "bad": "A taxi is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A frog requires moisture.", "bad": "A bat requires moisture.", "group": "requires moisture"}
+{"good": "A hose is cylindrical in shape.", "bad": "A balloon is cylindrical in shape.", "group": "is cylindrical in shape"}
+{"good": "Pear can have green skin.", "bad": "An apricot can have green skin.", "group": "can have green skin"}
+{"good": "A housefly has a short life span.", "bad": "A mosquito has a short life span.", "group": "has a short life span"}
+{"good": "Turnip is shaped like a bulb.", "bad": "Broccoli is shaped like a bulb.", "group": "is shaped like a bulb"}
+{"good": "A tank can make sounds.", "bad": "A hose can make sounds.", "group": "can make sounds"}
+{"good": "A ship has windows.", "bad": "A yacht has windows.", "group": "has windows"}
+{"good": "A bicycle is faster than walking.", "bad": "A tricycle is faster than walking.", "group": "is faster than walking"}
+{"good": "A rocket is conical in shape.", "bad": "A bomb is conical in shape.", "group": "is conical in shape"}
+{"good": "Blueberry is dark blue.", "bad": "Strawberry is dark blue.", "group": "is dark blue"}
+{"good": "A coffee maker can be warm.", "bad": "Coffee can be warm.", "group": "can be warm"}
+{"good": "A machete can have sharp blades.", "bad": "A guitar can have sharp blades.", "group": "can have sharp blades"}
+{"good": "A barge has a deck.", "bad": "A football has a deck.", "group": "has a deck"}
+{"good": "A caravan can contain a kitchen.", "bad": "A cart can contain a kitchen.", "group": "can contain a kitchen"}
+{"good": "An owl can be found in barns.", "bad": "A revolver can be found in barns.", "group": "can be found in barns"}
+{"good": "A chair can contain cloth material.", "bad": "An otter can contain cloth material.", "group": "can contain cloth material"}
+{"good": "A tray can be found in shops.", "bad": "A bomb can be found in shops.", "group": "can be found in shops"}
+{"good": "A coffee maker uses electricity.", "bad": "Coffee uses electricity.", "group": "uses electricity"}
+{"good": "A dog has a black nose.", "bad": "A tugboat has a black nose.", "group": "has a black nose"}
+{"good": "A dishwasher has a detergent compartment.", "bad": "A refrigerator has a detergent compartment.", "group": "has a detergent compartment"}
+{"good": "An ox can pull things.", "bad": "A goat can pull things.", "group": "can pull things"}
+{"good": "A shovel is a spade.", "bad": "A hammer is a spade.", "group": "is a spade"}
+{"good": "A willow tree has bark.", "bad": "A rose has bark.", "group": "has bark"}
+{"good": "Whiskey is made of alcohol.", "bad": "Castanets is made of alcohol.", "group": "is made of alcohol"}
+{"good": "A bathtub is used for taking a bath.", "bad": "A heart is used for taking a bath.", "group": "is used for taking a bath"}
+{"good": "A cupboard has a storage area.", "bad": "A chest of drawers has a storage area.", "group": "has a storage area"}
+{"good": "A raccoon has legs.", "bad": "Gin has legs.", "group": "has legs"}
+{"good": "A balloon is attached to a string.", "bad": "A catapult is attached to a string.", "group": "is attached to a string"}
+{"good": "A dog lives in kennels.", "bad": "A cat lives in kennels.", "group": "lives in kennels"}
+{"good": "A banjo is used in folk music.", "bad": "A guitar is used in folk music.", "group": "is used in folk music"}
+{"good": "A lorry can contain passengers.", "bad": "A bicycle can contain passengers.", "group": "can contain passengers"}
+{"good": "A mitten is connected by strings.", "bad": "Gloves is connected by strings.", "group": "is connected by strings"}
+{"good": "A parka can have padding.", "bad": "A cloak can have padding.", "group": "can have padding"}
+{"good": "Zucchini has a phallic shape.", "bad": "An eggplant has a phallic shape.", "group": "has a phallic shape"}
+{"good": "Tea has beneficial properties.", "bad": "A boomerang has beneficial properties.", "group": "has beneficial properties"}
+{"good": "A screw can be found in the tool box.", "bad": "A nut can be found in the tool box.", "group": "can be found in the tool box"}
+{"good": "An eye is liquid.", "bad": "A lip is liquid.", "group": "is liquid"}
+{"good": "A coat can protect from rain.", "bad": "A bear can protect from rain.", "group": "can protect from rain"}
+{"good": "A frog has big hind legs.", "bad": "A skunk has big hind legs.", "group": "has big hind legs"}
+{"good": "Pineapple is a big fruit.", "bad": "An apple is a big fruit.", "group": "is a big fruit"}
+{"good": "A gherkin has an uneven surface.", "bad": "Ketchup has an uneven surface.", "group": "has an uneven surface"}
+{"good": "A parka has a lining.", "bad": "A goose has a lining.", "group": "has a lining"}
+{"good": "A pony has a long face.", "bad": "A crowbar has a long face.", "group": "has a long face"}
+{"good": "A raisin is wrinkly.", "bad": "Blueberry is wrinkly.", "group": "is wrinkly"}
+{"good": "A toe has knuckles.", "bad": "A foot has knuckles.", "group": "has knuckles"}
+{"good": "Castanets can have decorations.", "bad": "A tambourine can have decorations.", "group": "can have decorations"}
+{"good": "A lorry can contain passengers.", "bad": "A crane can contain passengers.", "group": "can contain passengers"}
+{"good": "An owl can be found on land.", "bad": "A sock can be found on land.", "group": "can be found on land"}
+{"good": "Cheese can be made from goat's milk.", "bad": "Mayonnaise can be made from goat's milk.", "group": "can be made from goat's milk"}
+{"good": "An elephant has babies that are called calves.", "bad": "A sink has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "Parsley adds flavor to food.", "bad": "Flour adds flavor to food.", "group": "adds flavor to food"}
+{"good": "Jeans is a type of trousers.", "bad": "A leotard is a type of trousers.", "group": "is a type of trousers"}
+{"good": "An airplane is manned by a crew.", "bad": "A willow tree is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A bean can be bought and sold at supermarkets.", "bad": "A duck can be bought and sold at supermarkets.", "group": "can be bought and sold at supermarkets"}
+{"good": "Champagne is made from grapes.", "bad": "Beer is made from grapes.", "group": "is made from grapes"}
+{"good": "A knicker can have padding.", "bad": "Tights can have padding.", "group": "can have padding"}
+{"good": "Gin is liquid.", "bad": "A camera is liquid.", "group": "is liquid"}
+{"good": "An eagle has a sharp beak.", "bad": "A wren has a sharp beak.", "group": "has a sharp beak"}
+{"good": "An artichoke has high amounts of calories.", "bad": "An asparagus has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "A zebra is muscular.", "bad": "A llama is muscular.", "group": "is muscular"}
+{"good": "A gorilla is muscular.", "bad": "A squirrel is muscular.", "group": "is muscular"}
+{"good": "A hawk is a raptor.", "bad": "A scallop is a raptor.", "group": "is a raptor"}
+{"good": "Brandy is made of alcohol.", "bad": "A moose is made of alcohol.", "group": "is made of alcohol"}
+{"good": "A camel can have two humps.", "bad": "A llama can have two humps.", "group": "can have two humps"}
+{"good": "A wheelchair has wheels.", "bad": "A rocking chair has wheels.", "group": "has wheels"}
+{"good": "A cheetah can drag its prey.", "bad": "A giraffe can drag its prey.", "group": "can drag its prey"}
+{"good": "A submarine can be claustrophobic.", "bad": "Satsuma can be claustrophobic.", "group": "can be claustrophobic"}
+{"good": "A rollerskate can be found in the playground.", "bad": "A camera can be found in the playground.", "group": "can be found in the playground"}
+{"good": "A walrus is slow on land.", "bad": "A whale is slow on land.", "group": "is slow on land"}
+{"good": "A dresser has knobs.", "bad": "A sofa has knobs.", "group": "has knobs"}
+{"good": "A hose can be durable.", "bad": "A broom can be durable.", "group": "can be durable"}
+{"good": "A hedgehog likes milk.", "bad": "A porcupine likes milk.", "group": "likes milk"}
+{"good": "An owl has a small beak.", "bad": "An eagle has a small beak.", "group": "has a small beak"}
+{"good": "A boomerang travels in an arc.", "bad": "A harpoon travels in an arc.", "group": "travels in an arc"}
+{"good": "A donut can be filled with cream.", "bad": "A cookie can be filled with cream.", "group": "can be filled with cream"}
+{"good": "A hutch keeps pets safe.", "bad": "A bin keeps pets safe.", "group": "keeps pets safe"}
+{"good": "A rat is used in lab experiments.", "bad": "A rabbit is used in lab experiments.", "group": "is used in lab experiments"}
+{"good": "A dog is loyal.", "bad": "A cat is loyal.", "group": "is loyal"}
+{"good": "A shirt can be worn with a tie.", "bad": "A guitar can be worn with a tie.", "group": "can be worn with a tie"}
+{"good": "A football is used in playing football.", "bad": "An eye is used in playing football.", "group": "is used in playing football"}
+{"good": "A bee can be frightening.", "bad": "A wasp can be frightening.", "group": "can be frightening"}
+{"good": "A rabbit is a pest.", "bad": "A guinea pig is a pest.", "group": "is a pest"}
+{"good": "A peacock is considered to be proud.", "bad": "A woodpecker is considered to be proud.", "group": "is considered to be proud"}
+{"good": "A peacock has a mouth.", "bad": "A carriage has a mouth.", "group": "has a mouth"}
+{"good": "A tortoise is slow on land.", "bad": "An iguana is slow on land.", "group": "is slow on land"}
+{"good": "A balloon is for games.", "bad": "A dinghy is for games.", "group": "is for games"}
+{"good": "Jam is often eaten for breakfast.", "bad": "Jelly is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "A pigeon can be found living in large groups.", "bad": "A dove can be found living in large groups.", "group": "can be found living in large groups"}
+{"good": "A chandelier can be found in large estates.", "bad": "A lamp can be found in large estates.", "group": "can be found in large estates"}
+{"good": "A yoyo can be used to entertain.", "bad": "A leotard can be used to entertain.", "group": "can be used to entertain"}
+{"good": "A cat has pointy ears.", "bad": "A panther has pointy ears.", "group": "has pointy ears"}
+{"good": "A leotard is worn by humans.", "bad": "A coffee maker is worn by humans.", "group": "is worn by humans"}
+{"good": "A daffodil is a flower.", "bad": "A birch tree is a flower.", "group": "is a flower"}
+{"good": "Jeans is worn by humans.", "bad": "A deckchair is worn by humans.", "group": "is worn by humans"}
+{"good": "A houseboat has windows.", "bad": "A speedboat has windows.", "group": "has windows"}
+{"good": "Watermelon is often eaten for breakfast.", "bad": "Pineapple is often eaten for breakfast.", "group": "is often eaten for breakfast"}
+{"good": "A hoe is used before planting.", "bad": "A drill is used before planting.", "group": "is used before planting"}
+{"good": "A wolf has an insatiable appetite.", "bad": "A fox has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A wasp has legs.", "bad": "Ketchup has legs.", "group": "has legs"}
+{"good": "Mango is tropical.", "bad": "A nectarine is tropical.", "group": "is tropical"}
+{"good": "A bone is hidden behind skin.", "bad": "A gerbil is hidden behind skin.", "group": "is hidden behind skin"}
+{"good": "A sycamore tree is deciduous.", "bad": "A locust is deciduous.", "group": "is deciduous"}
+{"good": "A marigold is a flower.", "bad": "A birch tree is a flower.", "group": "is a flower"}
+{"good": "A thumb is made of connective tissue.", "bad": "An eye is made of connective tissue.", "group": "is made of connective tissue"}
+{"good": "A rocket is operated by humans.", "bad": "An ashtray is operated by humans.", "group": "is operated by humans"}
+{"good": "A mussel has an exoskeleton.", "bad": "A sardine has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "Radish has a green stalk.", "bad": "A peanut has a green stalk.", "group": "has a green stalk"}
+{"good": "A melon is tropical.", "bad": "Grapefruit is tropical.", "group": "is tropical"}
+{"good": "A hose is a long tube.", "bad": "A housefly is a long tube.", "group": "is a long tube"}
+{"good": "A boat can be found on rivers.", "bad": "A dinghy can be found on rivers.", "group": "can be found on rivers"}
+{"good": "A hoe is a tool.", "bad": "A bayonet is a tool.", "group": "is a tool"}
+{"good": "A buggy can be fast.", "bad": "A bean can be fast.", "group": "can be fast"}
+{"good": "A bikini is fastened at the back.", "bad": "A trolley is fastened at the back.", "group": "is fastened at the back"}
+{"good": "A hedgehog has an insatiable appetite.", "bad": "A corkscrew has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A rabbit is a rodent.", "bad": "A bear is a rodent.", "group": "is a rodent"}
+{"good": "A lip comes in two pieces.", "bad": "An ear comes in two pieces.", "group": "comes in two pieces"}
+{"good": "An arm can be used to eat food.", "bad": "Blueberry can be used to eat food.", "group": "can be used to eat food"}
+{"good": "A pansy can be grown.", "bad": "A peacock can be grown.", "group": "can be grown"}
+{"good": "Grape is dried.", "bad": "An apple is dried.", "group": "is dried"}
+{"good": "A knicker is protective.", "bad": "A sledge is protective.", "group": "is protective"}
+{"good": "A crane has legs.", "bad": "A rattlesnake has legs.", "group": "has legs"}
+{"good": "A nail is used to hang frames.", "bad": "Hair is used to hang frames.", "group": "is used to hang frames"}
+{"good": "A tractor is used in agriculture.", "bad": "A plow is used in agriculture.", "group": "is used in agriculture"}
+{"good": "A sweater can have long sleeves.", "bad": "A robe can have long sleeves.", "group": "can have long sleeves"}
+{"good": "An airplane is a large vehicle.", "bad": "A rocket is a large vehicle.", "group": "is a large vehicle"}
+{"good": "A heart has atria.", "bad": "A lip has atria.", "group": "has atria"}
+{"good": "An armchair is usually sat on by old people.", "bad": "A limousine is usually sat on by old people.", "group": "is usually sat on by old people"}
+{"good": "A cup is used at tea-time.", "bad": "A fork is used at tea-time.", "group": "is used at tea-time"}
+{"good": "A pea is a seed.", "bad": "Sweet potato is a seed.", "group": "is a seed"}
+{"good": "Hair is about 100 microns thick.", "bad": "A bus is about 100 microns thick.", "group": "is about 100 microns thick"}
+{"good": "Mayonnaise is creamy.", "bad": "An onion is creamy.", "group": "is creamy"}
+{"good": "Radish requires water.", "bad": "A catapult requires water.", "group": "requires water"}
+{"good": "A snail has an exoskeleton.", "bad": "A frog has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "A crayfish can pinch.", "bad": "A prawn can pinch.", "group": "can pinch"}
+{"good": "A woodpecker has a big beak.", "bad": "A wren has a big beak.", "group": "has a big beak"}
+{"good": "A eucalyptus tree has bark.", "bad": "A duck has bark.", "group": "has bark"}
+{"good": "Ketchup can contain tomato.", "bad": "Gloves can contain tomato.", "group": "can contain tomato"}
+{"good": "A raccoon is a rodent.", "bad": "Grapefruit is a rodent.", "group": "is a rodent"}
+{"good": "A bikini is used in water.", "bad": "A skirt is used in water.", "group": "is used in water"}
+{"good": "A hoe has a spade like end.", "bad": "A plow has a spade like end.", "group": "has a spade like end"}
+{"good": "A leg is connected to the hip.", "bad": "An arm is connected to the hip.", "group": "is connected to the hip"}
+{"good": "An artichoke has high amounts of calories.", "bad": "Spinach has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "A mouse eats grains.", "bad": "A rabbit eats grains.", "group": "eats grains"}
+{"good": "Lettuce is eaten by rabbits.", "bad": "Cabbage is eaten by rabbits.", "group": "is eaten by rabbits"}
+{"good": "A donut can be covered in sprinkles.", "bad": "A cake can be covered in sprinkles.", "group": "can be covered in sprinkles"}
+{"good": "Cheese is eaten with crackers.", "bad": "A marble is eaten with crackers.", "group": "is eaten with crackers"}
+{"good": "Champagne is made of grapes.", "bad": "A football is made of grapes.", "group": "is made of grapes"}
+{"good": "A gun is used by hand.", "bad": "A bomb is used by hand.", "group": "is used by hand"}
+{"good": "A camel has babies that are called calves.", "bad": "A donkey has babies that are called calves.", "group": "has babies that are called calves"}
+{"good": "A finger is found in animal body.", "bad": "A worm is found in animal body.", "group": "is found in animal body"}
+{"good": "A crocodile is hunted for its skin.", "bad": "A lizard is hunted for its skin.", "group": "is hunted for its skin"}
+{"good": "A ferry can be long.", "bad": "A geranium can be long.", "group": "can be long"}
+{"good": "Flour can rise.", "bad": "A refrigerator can rise.", "group": "can rise"}
+{"good": "A dog lives in kennels.", "bad": "A horse lives in kennels.", "group": "lives in kennels"}
+{"good": "A dog is a companion for humans.", "bad": "A cat is a companion for humans.", "group": "is a companion for humans"}
+{"good": "A herring can lay eggs.", "bad": "A whale can lay eggs.", "group": "can lay eggs"}
+{"good": "A box is useful in moving houses.", "bad": "A tray is useful in moving houses.", "group": "is useful in moving houses"}
+{"good": "A hose can be used for cleaning.", "bad": "A clamp can be used for cleaning.", "group": "can be used for cleaning"}
+{"good": "A duck contains fat.", "bad": "Jeans contains fat.", "group": "contains fat"}
+{"good": "A coach has wipers.", "bad": "A football has wipers.", "group": "has wipers"}
+{"good": "A bus requires fuel to use.", "bad": "A donkey requires fuel to use.", "group": "requires fuel to use"}
+{"good": "A canoe has a hull.", "bad": "A barge has a hull.", "group": "has a hull"}
+{"good": "A chestnut tree has a green case.", "bad": "An oak tree has a green case.", "group": "has a green case"}
+{"good": "Kiwi has a furry texture.", "bad": "A centipede has a furry texture.", "group": "has a furry texture"}
+{"good": "An eggplant is green when unripe.", "bad": "An artichoke is green when unripe.", "group": "is green when unripe"}
+{"good": "A goat has an insatiable appetite.", "bad": "A cow has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "A termite can cause damage.", "bad": "Rhubarb can cause damage.", "group": "can cause damage"}
+{"good": "A coach can be environmentally friendly.", "bad": "A van can be environmentally friendly.", "group": "can be environmentally friendly"}
+{"good": "A donkey can kick.", "bad": "An ox can kick.", "group": "can kick"}
+{"good": "Champagne is sparkling wine.", "bad": "Brandy is sparkling wine.", "group": "is sparkling wine"}
+{"good": "A mosquito is blocked by nets.", "bad": "A cockerel is blocked by nets.", "group": "is blocked by nets"}
+{"good": "A washing machine washes clothes.", "bad": "A refrigerator washes clothes.", "group": "washes clothes"}
+{"good": "A frog has webbed feet.", "bad": "A lizard has webbed feet.", "group": "has webbed feet"}
+{"good": "A television is digital.", "bad": "A ball is digital.", "group": "is digital"}
+{"good": "A chisel can be found in the toolshed.", "bad": "A peeler can be found in the toolshed.", "group": "can be found in the toolshed"}
+{"good": "A rattle can be found in the playground.", "bad": "A submarine can be found in the playground.", "group": "can be found in the playground"}
+{"good": "An eagle can fly high.", "bad": "An oak tree can fly high.", "group": "can fly high"}
+{"good": "A raccoon can reproduce.", "bad": "A brussels sprout can reproduce.", "group": "can reproduce"}
+{"good": "A fox is a scavenger.", "bad": "A dog is a scavenger.", "group": "is a scavenger"}
+{"good": "A gown is worn at bedtime.", "bad": "A dress is worn at bedtime.", "group": "is worn at bedtime"}
+{"good": "A train has wheels.", "bad": "A rocket has wheels.", "group": "has wheels"}
+{"good": "A harpoon has barbs.", "bad": "A spear has barbs.", "group": "has barbs"}
+{"good": "Banana contains fiber.", "bad": "A peanut contains fiber.", "group": "contains fiber"}
+{"good": "Hair can be found in the pubic region.", "bad": "A bikini can be found in the pubic region.", "group": "can be found in the pubic region"}
+{"good": "A bra is worn on breasts.", "bad": "A swimsuit is worn on breasts.", "group": "is worn on breasts"}
+{"good": "A pelican can lay eggs.", "bad": "A dolphin can lay eggs.", "group": "can lay eggs"}
+{"good": "A pigeon can be found on land.", "bad": "A turtle can be found on land.", "group": "can be found on land"}
+{"good": "A refrigerator has wires and cables.", "bad": "A cherry has wires and cables.", "group": "has wires and cables"}
+{"good": "A nose contains ligament.", "bad": "A bee contains ligament.", "group": "contains ligament"}
+{"good": "An arm contains fat.", "bad": "A chest of drawers contains fat.", "group": "contains fat"}
+{"good": "A helicopter is used in an emergency.", "bad": "An airplane is used in an emergency.", "group": "is used in an emergency"}
+{"good": "A turkey can reproduce.", "bad": "Ham can reproduce.", "group": "can reproduce"}
+{"good": "A screw requires twisting.", "bad": "A caravan requires twisting.", "group": "requires twisting"}
+{"good": "A saw can be found in the toolshed.", "bad": "A spatula can be found in the toolshed.", "group": "can be found in the toolshed"}
+{"good": "A tongue is found in all vertebrates.", "bad": "A scallop is found in all vertebrates.", "group": "is found in all vertebrates"}
+{"good": "An eel is hunted.", "bad": "A goldfish is hunted.", "group": "is hunted"}
+{"good": "Cider is liquid.", "bad": "Chocolate is liquid.", "group": "is liquid"}
+{"good": "A veil can be made of netting.", "bad": "A cloak can be made of netting.", "group": "can be made of netting"}
+{"good": "A cookie can be unhealthy.", "bad": "A squid can be unhealthy.", "group": "can be unhealthy"}
+{"good": "A ship has a starboard side.", "bad": "A boat has a starboard side.", "group": "has a starboard side"}
+{"good": "A cymbal is concave in shape.", "bad": "A tambourine is concave in shape.", "group": "is concave in shape"}
+{"good": "A parka has a hood.", "bad": "A shawl has a hood.", "group": "has a hood"}
+{"good": "A machete is a weapon.", "bad": "A spatula is a weapon.", "group": "is a weapon"}
+{"good": "A harp can be made of wood.", "bad": "A saxophone can be made of wood.", "group": "can be made of wood"}
+{"good": "A television contains circuit boards.", "bad": "A peanut contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A tambourine is used in folk music.", "bad": "Castanets is used in folk music.", "group": "is used in folk music"}
+{"good": "An ambulance can skip traffic lights.", "bad": "A car can skip traffic lights.", "group": "can skip traffic lights"}
+{"good": "A cake is indulgent.", "bad": "A pie is indulgent.", "group": "is indulgent"}
+{"good": "A mouse is a rodent.", "bad": "An arrow is a rodent.", "group": "is a rodent"}
+{"good": "A stick insect has a long body.", "bad": "A glider has a long body.", "group": "has a long body"}
+{"good": "A tank has a large gun.", "bad": "A train has a large gun.", "group": "has a large gun"}
+{"good": "A french horn can have a bell.", "bad": "A saxophone can have a bell.", "group": "can have a bell"}
+{"good": "An oil tanker is targeted by pirates.", "bad": "Champagne is targeted by pirates.", "group": "is targeted by pirates"}
+{"good": "A wetsuit is diving equipment.", "bad": "A swimsuit is diving equipment.", "group": "is diving equipment"}
+{"good": "An octopus has a rubber like texture.", "bad": "A swing has a rubber like texture.", "group": "has a rubber like texture"}
+{"good": "A cheetah can be found on a safari.", "bad": "A hyena can be found on a safari.", "group": "can be found on a safari"}
+{"good": "A goat lives in herds.", "bad": "Scissors lives in herds.", "group": "lives in herds"}
+{"good": "A canoe has paddles.", "bad": "A raft has paddles.", "group": "has paddles"}
+{"good": "Tangerine contains fiber.", "bad": "A geranium contains fiber.", "group": "contains fiber"}
+{"good": "A cheetah has sharp teeth.", "bad": "A deer has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A lorry has air conditioning.", "bad": "Kiwi has air conditioning.", "group": "has air conditioning"}
+{"good": "An arm has blood vessels.", "bad": "Hair has blood vessels.", "group": "has blood vessels"}
+{"good": "A thumb can be used to eat food.", "bad": "A toe can be used to eat food.", "group": "can be used to eat food"}
+{"good": "A bus makes stops.", "bad": "A van makes stops.", "group": "makes stops"}
+{"good": "A turtle can lay eggs.", "bad": "A submarine can lay eggs.", "group": "can lay eggs"}
+{"good": "A cloak has a furry texture.", "bad": "A cape has a furry texture.", "group": "has a furry texture"}
+{"good": "A wheelchair is usually sat on by old people.", "bad": "A buggy is usually sat on by old people.", "group": "is usually sat on by old people"}
+{"good": "A wallet has bank notes.", "bad": "A satchel has bank notes.", "group": "has bank notes"}
+{"good": "A harpsichord is an old version of a piano.", "bad": "A piano is an old version of a piano.", "group": "is an old version of a piano"}
+{"good": "A revolver has a trigger.", "bad": "A barrel has a trigger.", "group": "has a trigger"}
+{"good": "A ship is manned by a crew.", "bad": "A dinghy is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A typewriter is used for typing.", "bad": "A chainsaw is used for typing.", "group": "is used for typing"}
+{"good": "An ox is a farm animal.", "bad": "A deer is a farm animal.", "group": "is a farm animal"}
+{"good": "A van can malfunction.", "bad": "A skateboard can malfunction.", "group": "can malfunction"}
+{"good": "A plate is reusable.", "bad": "A bowl is reusable.", "group": "is reusable"}
+{"good": "A seal has a black nose.", "bad": "A nut has a black nose.", "group": "has a black nose"}
+{"good": "A termite can cause damage.", "bad": "A cockroach can cause damage.", "group": "can cause damage"}
+{"good": "A barge is manned by a crew.", "bad": "A houseboat is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A trombone has a deep sound.", "bad": "A saxophone has a deep sound.", "group": "has a deep sound"}
+{"good": "A clock measures time.", "bad": "A bow measures time.", "group": "measures time"}
+{"good": "A flute has a tube.", "bad": "A trumpet has a tube.", "group": "has a tube"}
+{"good": "A cockerel can make a clucking noise.", "bad": "A pigeon can make a clucking noise.", "group": "can make a clucking noise"}
+{"good": "An otter has thick fur.", "bad": "A skunk has thick fur.", "group": "has thick fur"}
+{"good": "An oak tree has bark.", "bad": "A rose has bark.", "group": "has bark"}
+{"good": "A buttercup is a flower.", "bad": "Peach is a flower.", "group": "is a flower"}
+{"good": "A turtle is slow on land.", "bad": "An alligator is slow on land.", "group": "is slow on land"}
+{"good": "A helmet can crease.", "bad": "A rolling pin can crease.", "group": "can crease"}
+{"good": "An ashtray is found in pubs and bars.", "bad": "A bin is found in pubs and bars.", "group": "is found in pubs and bars"}
+{"good": "Banana can have green skin.", "bad": "A date can have green skin.", "group": "can have green skin"}
+{"good": "Lime is grown by planting.", "bad": "A balloon is grown by planting.", "group": "is grown by planting"}
+{"good": "A spanner requires twisting.", "bad": "A broom requires twisting.", "group": "requires twisting"}
+{"good": "A microwave uses radiation.", "bad": "A canoe uses radiation.", "group": "uses radiation"}
+{"good": "A basket can be used as a container.", "bad": "A chest of drawers can be used as a container.", "group": "can be used as a container"}
+{"good": "Blueberry can be cut.", "bad": "A currant can be cut.", "group": "can be cut"}
+{"good": "A millipede has two legs for each segment.", "bad": "A tarantula has two legs for each segment.", "group": "has two legs for each segment"}
+{"good": "A tongue is found in animal body.", "bad": "A scallop is found in animal body.", "group": "is found in animal body"}
+{"good": "A frisbee is for games.", "bad": "A plate is for games.", "group": "is for games"}
+{"good": "A donut can be filled with custard.", "bad": "A cake can be filled with custard.", "group": "can be filled with custard"}
+{"good": "Rice absorbs water.", "bad": "Cauliflower absorbs water.", "group": "absorbs water"}
+{"good": "A swimsuit comes in two pieces.", "bad": "A wetsuit comes in two pieces.", "group": "comes in two pieces"}
+{"good": "A motorcycle can be used to entertain.", "bad": "A car can be used to entertain.", "group": "can be used to entertain"}
+{"good": "A squirrel has two eyes.", "bad": "A grasshopper has two eyes.", "group": "has two eyes"}
+{"good": "A violin makes a screeching sound.", "bad": "A cello makes a screeching sound.", "group": "makes a screeching sound"}
+{"good": "An eel can be found in rivers.", "bad": "A cod can be found in rivers.", "group": "can be found in rivers"}
+{"good": "A chair can swivel.", "bad": "A rocking chair can swivel.", "group": "can swivel"}
+{"good": "A rocket shoots up in the sky.", "bad": "A sledge shoots up in the sky.", "group": "shoots up in the sky"}
+{"good": "An apricot has edible skin.", "bad": "An apple has edible skin.", "group": "has edible skin"}
+{"good": "A camera is an appliance.", "bad": "A buzzard is an appliance.", "group": "is an appliance"}
+{"good": "A tricycle has handlebars.", "bad": "A unicycle has handlebars.", "group": "has handlebars"}
+{"good": "A mouse is used in lab experiments.", "bad": "A beaver is used in lab experiments.", "group": "is used in lab experiments"}
+{"good": "An otter has thick fur.", "bad": "A mouse has thick fur.", "group": "has thick fur"}
+{"good": "A monkey can be found in hot climate.", "bad": "A frog can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A dresser has cupboards.", "bad": "A bookcase has cupboards.", "group": "has cupboards"}
+{"good": "A hummingbird can fly backwards.", "bad": "A budgie can fly backwards.", "group": "can fly backwards"}
+{"good": "A submarine can be long.", "bad": "A barge can be long.", "group": "can be long"}
+{"good": "A leg is made of connective tissue.", "bad": "A calf is made of connective tissue.", "group": "is made of connective tissue"}
+{"good": "An ear has blood vessels.", "bad": "Hair has blood vessels.", "group": "has blood vessels"}
+{"good": "A kite can be used in sports.", "bad": "A dinghy can be used in sports.", "group": "can be used in sports"}
+{"good": "An arrow can cause injuries.", "bad": "A fork can cause injuries.", "group": "can cause injuries"}
+{"good": "A panther has an insatiable appetite.", "bad": "A hyena has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "Milk contains fat.", "bad": "Butter contains fat.", "group": "contains fat"}
+{"good": "A giraffe has big eyelashes.", "bad": "A hippo has big eyelashes.", "group": "has big eyelashes"}
+{"good": "A harpsichord is played by pressing keys.", "bad": "An organ is played by pressing keys.", "group": "is played by pressing keys"}
+{"good": "A nut is a seed.", "bad": "A screw is a seed.", "group": "is a seed"}
+{"good": "A tractor is operated by humans.", "bad": "A plow is operated by humans.", "group": "is operated by humans"}
+{"good": "A dice can be found in the playground.", "bad": "A box can be found in the playground.", "group": "can be found in the playground"}
+{"good": "A sofa can be used while watching television.", "bad": "A penguin can be used while watching television.", "group": "can be used while watching television"}
+{"good": "A shirt can have short sleeves.", "bad": "A leopard can have short sleeves.", "group": "can have short sleeves"}
+{"good": "A coach can contain passengers.", "bad": "A motorcycle can contain passengers.", "group": "can contain passengers"}
+{"good": "Cabbage is compact in shape.", "bad": "A trumpet is compact in shape.", "group": "is compact in shape"}
+{"good": "A puppet can be a source of entertainment.", "bad": "A doll can be a source of entertainment.", "group": "can be a source of entertainment"}
+{"good": "Blueberry can be cut.", "bad": "Sultana can be cut.", "group": "can be cut"}
+{"good": "An ambulance can skip traffic lights.", "bad": "A helicopter can skip traffic lights.", "group": "can skip traffic lights"}
+{"good": "A daisy has roots.", "bad": "Rhubarb has roots.", "group": "has roots"}
+{"good": "A bowl is brittle.", "bad": "A spoon is brittle.", "group": "is brittle"}
+{"good": "A tugboat is buoyant.", "bad": "A prune is buoyant.", "group": "is buoyant"}
+{"good": "A ferry is a large vehicle.", "bad": "A skunk is a large vehicle.", "group": "is a large vehicle"}
+{"good": "An asparagus is an aphrodisiac.", "bad": "A mussel is an aphrodisiac.", "group": "is an aphrodisiac"}
+{"good": "A falcon is a raptor.", "bad": "A wren is a raptor.", "group": "is a raptor"}
+{"good": "A lorry can carry heavy objects.", "bad": "A van can carry heavy objects.", "group": "can carry heavy objects"}
+{"good": "A ship is buoyant.", "bad": "A caravan is buoyant.", "group": "is buoyant"}
+{"good": "An oil tanker has a hull.", "bad": "An ashtray has a hull.", "group": "has a hull"}
+{"good": "A chicken has dangly bits around its beak.", "bad": "A turkey has dangly bits around its beak.", "group": "has dangly bits around its beak"}
+{"good": "A violin has a high pitch.", "bad": "A piano has a high pitch.", "group": "has a high pitch"}
+{"good": "Coffee can be strong in taste.", "bad": "A tugboat can be strong in taste.", "group": "can be strong in taste"}
+{"good": "A trombone can have a bell.", "bad": "A zebra can have a bell.", "group": "can have a bell"}
+{"good": "Carrot can be sold frozen.", "bad": "Radish can be sold frozen.", "group": "can be sold frozen"}
+{"good": "A wheelbarrow has a barrow.", "bad": "A wetsuit has a barrow.", "group": "has a barrow"}
+{"good": "A shark is found in warm waters.", "bad": "A crossbow is found in warm waters.", "group": "is found in warm waters"}
+{"good": "A tray has a flat bottom.", "bad": "A bag has a flat bottom.", "group": "has a flat bottom"}
+{"good": "A trowel can scrape.", "bad": "A hoe can scrape.", "group": "can scrape"}
+{"good": "A barge can be made of wood.", "bad": "An ashtray can be made of wood.", "group": "can be made of wood"}
+{"good": "A rat has sharp teeth.", "bad": "A rabbit has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A budgie is a parrot.", "bad": "A gerbil is a parrot.", "group": "is a parrot"}
+{"good": "Broccoli grows from stalks.", "bad": "An asparagus grows from stalks.", "group": "grows from stalks"}
+{"good": "Wine can be found in shops.", "bad": "A catapult can be found in shops.", "group": "can be found in shops"}
+{"good": "A sunflower has petals.", "bad": "A peanut has petals.", "group": "has petals"}
+{"good": "An onion is shaped like a bulb.", "bad": "Celery is shaped like a bulb.", "group": "is shaped like a bulb"}
+{"good": "Rice is served in a bowl.", "bad": "Potato is served in a bowl.", "group": "is served in a bowl"}
+{"good": "A swing is found outdoors.", "bad": "A peeler is found outdoors.", "group": "is found outdoors"}
+{"good": "A sandwich is a snack.", "bad": "A pie is a snack.", "group": "is a snack"}
+{"good": "A taxi has brakes.", "bad": "A train has brakes.", "group": "has brakes"}
+{"good": "Mayonnaise can be used as a dip.", "bad": "A machete can be used as a dip.", "group": "can be used as a dip"}
+{"good": "A lion can be found living in large groups.", "bad": "A tiger can be found living in large groups.", "group": "can be found living in large groups"}
+{"good": "A thumb contains ligament.", "bad": "A lip contains ligament.", "group": "contains ligament"}
+{"good": "Satsuma can attract insects.", "bad": "Tomato can attract insects.", "group": "can attract insects"}
+{"good": "A van has wipers.", "bad": "A caravan has wipers.", "group": "has wipers"}
+{"good": "A rattle is for games.", "bad": "A rattlesnake is for games.", "group": "is for games"}
+{"good": "An armchair can have padding.", "bad": "A deckchair can have padding.", "group": "can have padding"}
+{"good": "A goose contains fat.", "bad": "A parka contains fat.", "group": "contains fat"}
+{"good": "Banana contains fiber.", "bad": "A birch tree contains fiber.", "group": "contains fiber"}
+{"good": "An ear has folded skin.", "bad": "A nose has folded skin.", "group": "has folded skin"}
+{"good": "A boomerang can be used in sports.", "bad": "A harpoon can be used in sports.", "group": "can be used in sports"}
+{"good": "A shawl can crease.", "bad": "A carriage can crease.", "group": "can crease"}
+{"good": "A catapult can be a source of entertainment.", "bad": "A doll can be a source of entertainment.", "group": "can be a source of entertainment"}
+{"good": "An eel can drink.", "bad": "A dresser can drink.", "group": "can drink"}
+{"good": "A leg contains fat.", "bad": "A foot contains fat.", "group": "contains fat"}
+{"good": "An ox has thick fur.", "bad": "A moose has thick fur.", "group": "has thick fur"}
+{"good": "Rice absorbs water.", "bad": "Corn absorbs water.", "group": "absorbs water"}
+{"good": "A limousine has air conditioning.", "bad": "A motorcycle has air conditioning.", "group": "has air conditioning"}
+{"good": "A violin makes a screeching sound.", "bad": "A clarinet makes a screeching sound.", "group": "makes a screeching sound"}
+{"good": "A rat has a hairless tail.", "bad": "A mouse has a hairless tail.", "group": "has a hairless tail"}
+{"good": "A plate is reusable.", "bad": "A cup is reusable.", "group": "is reusable"}
+{"good": "Watermelon contains juice.", "bad": "Cucumber contains juice.", "group": "contains juice"}
+{"good": "A hyena can drag its prey.", "bad": "A hippo can drag its prey.", "group": "can drag its prey"}
+{"good": "Cabbage is eaten by slugs.", "bad": "Celery is eaten by slugs.", "group": "is eaten by slugs"}
+{"good": "A corkscrew can open.", "bad": "Scissors can open.", "group": "can open"}
+{"good": "An artichoke has high amounts of calories.", "bad": "A brussels sprout has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "Champagne is liquid.", "bad": "A bikini is liquid.", "group": "is liquid"}
+{"good": "Cheese contains salt.", "bad": "Bacon contains salt.", "group": "contains salt"}
+{"good": "An ear is made of connective tissue.", "bad": "A nose is made of connective tissue.", "group": "is made of connective tissue"}
+{"good": "A bicycle is faster than walking.", "bad": "A skateboard is faster than walking.", "group": "is faster than walking"}
+{"good": "A hyena can drag its prey.", "bad": "A horse can drag its prey.", "group": "can drag its prey"}
+{"good": "A giraffe has big eyelashes.", "bad": "A moose has big eyelashes.", "group": "has big eyelashes"}
+{"good": "A washing machine contains circuit boards.", "bad": "An apron contains circuit boards.", "group": "contains circuit boards"}
+{"good": "A mosquito can suck blood.", "bad": "A cricket can suck blood.", "group": "can suck blood"}
+{"good": "A moose is a deer.", "bad": "A wolf is a deer.", "group": "is a deer"}
+{"good": "Corn has high amounts of calories.", "bad": "Spinach has high amounts of calories.", "group": "has high amounts of calories"}
+{"good": "An accordion can be a source of entertainment.", "bad": "Earmuffs can be a source of entertainment.", "group": "can be a source of entertainment"}
+{"good": "A clam has ridges.", "bad": "A rat has ridges.", "group": "has ridges"}
+{"good": "A desk can be made of glass.", "bad": "A bench can be made of glass.", "group": "can be made of glass"}
+{"good": "A bolt can hold things together.", "bad": "A crowbar can hold things together.", "group": "can hold things together"}
+{"good": "A houseboat is a vessel.", "bad": "A canoe is a vessel.", "group": "is a vessel"}
+{"good": "Hair is found in animal body.", "bad": "A deer is found in animal body.", "group": "is found in animal body"}
+{"good": "A minnow has slimy skin.", "bad": "A crayfish has slimy skin.", "group": "has slimy skin"}
+{"good": "A gorilla eats vegetables.", "bad": "A monkey eats vegetables.", "group": "eats vegetables"}
+{"good": "A ball can be used to play rugby.", "bad": "A swing can be used to play rugby.", "group": "can be used to play rugby"}
+{"good": "A cockroach can be found in hot climate.", "bad": "A wasp can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A raccoon has legs.", "bad": "A rattlesnake has legs.", "group": "has legs"}
+{"good": "A ship is manned by a crew.", "bad": "An ashtray is manned by a crew.", "group": "is manned by a crew"}
+{"good": "A donut can be covered in sprinkles.", "bad": "A cookie can be covered in sprinkles.", "group": "can be covered in sprinkles"}
+{"good": "A dinghy has paddles.", "bad": "A boat has paddles.", "group": "has paddles"}
+{"good": "Radish grows from stalks.", "bad": "Cucumber grows from stalks.", "group": "grows from stalks"}
+{"good": "A shirt can have a label.", "bad": "A leotard can have a label.", "group": "can have a label"}
+{"good": "Garlic has flaky skin.", "bad": "Parsley has flaky skin.", "group": "has flaky skin"}
+{"good": "A cricket has big hind legs.", "bad": "A locust has big hind legs.", "group": "has big hind legs"}
+{"good": "A clam has an exoskeleton.", "bad": "A scallop has an exoskeleton.", "group": "has an exoskeleton"}
+{"good": "An ambulance has a boot.", "bad": "A motorcycle has a boot.", "group": "has a boot"}
+{"good": "A peacock eats meat.", "bad": "A millipede eats meat.", "group": "eats meat"}
+{"good": "A beaver has sharp teeth.", "bad": "An otter has sharp teeth.", "group": "has sharp teeth"}
+{"good": "A ferry is a vessel.", "bad": "A taxi is a vessel.", "group": "is a vessel"}
+{"good": "A harpoon has barbs.", "bad": "A whale has barbs.", "group": "has barbs"}
+{"good": "A ferry is a large vehicle.", "bad": "A boat is a large vehicle.", "group": "is a large vehicle"}
+{"good": "Zucchini has ridges.", "bad": "An artichoke has ridges.", "group": "has ridges"}
+{"good": "A puppet is for games.", "bad": "A broom is for games.", "group": "is for games"}
+{"good": "A football is a ball.", "bad": "A sink is a ball.", "group": "is a ball"}
+{"good": "A drum has a stick.", "bad": "A guitar has a stick.", "group": "has a stick"}
+{"good": "A leg is used to jump.", "bad": "A calf is used to jump.", "group": "is used to jump"}
+{"good": "Raspberry can attract insects.", "bad": "Tomato can attract insects.", "group": "can attract insects"}
+{"good": "Grape is soft when ripe.", "bad": "Wine is soft when ripe.", "group": "is soft when ripe"}
+{"good": "A peeler is a kitchen utensil.", "bad": "Jelly is a kitchen utensil.", "group": "is a kitchen utensil"}
+{"good": "Sultana is dried.", "bad": "A nectarine is dried.", "group": "is dried"}
+{"good": "Wine is made from grapes.", "bad": "Beer is made from grapes.", "group": "is made from grapes"}
+{"good": "Lettuce has a green stalk.", "bad": "A scythe has a green stalk.", "group": "has a green stalk"}
+{"good": "A leg is a body part.", "bad": "Chocolate is a body part.", "group": "is a body part"}
+{"good": "Cheese is eaten with wine.", "bad": "Mayonnaise is eaten with wine.", "group": "is eaten with wine"}
+{"good": "A spirit level is handheld.", "bad": "A french horn is handheld.", "group": "is handheld"}
+{"good": "A whisk can whip cream.", "bad": "A spoon can whip cream.", "group": "can whip cream"}
+{"good": "Hair can be found on legs.", "bad": "An apple can be found on legs.", "group": "can be found on legs"}
+{"good": "A washing machine has a round door.", "bad": "A rollerskate has a round door.", "group": "has a round door"}
+{"good": "Pliers requires twisting.", "bad": "A crowbar requires twisting.", "group": "requires twisting"}
+{"good": "A ship can be fast.", "bad": "An ashtray can be fast.", "group": "can be fast"}
+{"good": "A glider is operated by humans.", "bad": "A spanner is operated by humans.", "group": "is operated by humans"}
+{"good": "A daisy has petals.", "bad": "A birch tree has petals.", "group": "has petals"}
+{"good": "Garlic has flaky skin.", "bad": "Ketchup has flaky skin.", "group": "has flaky skin"}
+{"good": "A penguin keeps its eggs warm by its foot.", "bad": "A turtle keeps its eggs warm by its foot.", "group": "keeps its eggs warm by its foot"}
+{"good": "Milk can strengthen the teeth.", "bad": "Butter can strengthen the teeth.", "group": "can strengthen the teeth"}
+{"good": "A skateboard can be made of wood.", "bad": "A unicycle can be made of wood.", "group": "can be made of wood"}
+{"good": "A rabbit is a rodent.", "bad": "A pig is a rodent.", "group": "is a rodent"}
+{"good": "A dressing gown can crease.", "bad": "A doll can crease.", "group": "can crease"}
+{"good": "Tea is a hot drink.", "bad": "A coffee maker is a hot drink.", "group": "is a hot drink"}
+{"good": "A flea can cause an itch.", "bad": "A housefly can cause an itch.", "group": "can cause an itch"}
+{"good": "A finger is brittle.", "bad": "A tongue is brittle.", "group": "is brittle"}
+{"good": "Jeans is protective.", "bad": "A shirt is protective.", "group": "is protective"}
+{"good": "A dandelion has petals.", "bad": "Turnip has petals.", "group": "has petals"}
+{"good": "A radio is an appliance.", "bad": "A toe is an appliance.", "group": "is an appliance"}
+{"good": "An organ can be a source of entertainment.", "bad": "A peeler can be a source of entertainment.", "group": "can be a source of entertainment"}
+{"good": "An axe is a weapon.", "bad": "A chisel is a weapon.", "group": "is a weapon"}
+{"good": "An avocado is mushy.", "bad": "An olive is mushy.", "group": "is mushy"}
+{"good": "A giraffe can be found in hot climate.", "bad": "A crab can be found in hot climate.", "group": "can be found in hot climate"}
+{"good": "A wren can be found on land.", "bad": "A grasshopper can be found on land.", "group": "can be found on land"}
+{"good": "A puppet is used by a puppeteer.", "bad": "A rattle is used by a puppeteer.", "group": "is used by a puppeteer"}
+{"good": "A canoe can be used on rough waters.", "bad": "A coffee maker can be used on rough waters.", "group": "can be used on rough waters"}
+{"good": "A hedgehog has an insatiable appetite.", "bad": "A porcupine has an insatiable appetite.", "group": "has an insatiable appetite"}
+{"good": "Grapefruit contains juice.", "bad": "A nectarine contains juice.", "group": "contains juice"}
+{"good": "A bean is dried.", "bad": "Rice is dried.", "group": "is dried"}
+{"good": "A crossbow has a trigger.", "bad": "A bow has a trigger.", "group": "has a trigger"}
+{"good": "Tangerine is soft when ripe.", "bad": "Pineapple is soft when ripe.", "group": "is soft when ripe"}
+{"good": "A pony wears shoes.", "bad": "A donkey wears shoes.", "group": "wears shoes"}
+{"good": "A shotgun can cause injuries.", "bad": "A hatchet can cause injuries.", "group": "can cause injuries"}
+{"good": "A basin has a drain hole.", "bad": "A bowl has a drain hole.", "group": "has a drain hole"}
+{"good": "A cello has a hollow body.", "bad": "A leg has a hollow body.", "group": "has a hollow body"}
+{"good": "An otter has a black nose.", "bad": "A raccoon has a black nose.", "group": "has a black nose"}
+{"good": "A drum is made of hide.", "bad": "A cymbal is made of hide.", "group": "is made of hide"}

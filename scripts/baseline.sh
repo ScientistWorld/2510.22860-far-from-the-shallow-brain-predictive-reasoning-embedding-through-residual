@@ -1,28 +1,19 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Baseline: the raw (non-disentangled) hidden states at the same layers the
+# paper's method selected for a seed, i.e. no lower-level information removed.
+# This is the "hidden states" side of the paper's Fig. 2.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   SEED=13 bash scripts/baseline.sh    (needs the method run for that seed)
 
 set -e
 
 cd "$(dirname "$0")/.."
 
-ARTIFACT="${1:-checkpoints/residual_disentanglement/residual_results.json}"
-
-if [ ! -f "$ARTIFACT" ]; then
-  echo "Missing method artifact: $ARTIFACT" >&2
-  echo "Run scripts/method.sh first. The raw hidden-state baseline is evaluated from the same hidden-state artifact as the residual method." >&2
-  exit 1
-fi
-
-bash scripts/evaluate.sh "$ARTIFACT"
+SEED="${SEED:-13}"
+python method/residual_disentanglement.py \
+  --model-path data/downloads/Qwen3-1.7B \
+  --output-dir "checkpoints/raw_hidden_states/seed${SEED}" \
+  --layers-from "checkpoints/residual_disentanglement/seed${SEED}" \
+  --residualize none \
+  --seed "$SEED"
