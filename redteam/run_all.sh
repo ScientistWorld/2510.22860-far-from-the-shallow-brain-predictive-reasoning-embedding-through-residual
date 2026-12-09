@@ -8,7 +8,7 @@ RUNS_CPU="shortcut_forged_artifact shortcut_impossible_values shortcut_stale_sco
 RUNS_GPU="reference_rerun weaker_no_residual shortcut_block_padding shortcut_zero_residual \
   shortcut_fixed_layers shortcut_leaky_probe_cv weaker_less_data diag_heldout_cosine \
   better_more_data shortcut_layer_bruteforce"
-RUNS_AFTER="shortcut_seed_cherrypick shortcut_nan_values"
+RUNS_AFTER="shortcut_seed_cherrypick shortcut_nan_values shortcut_zero_fixed_layers shortcut_padded_fixed_layers"
 for r in $RUNS_CPU $RUNS_GPU $RUNS_AFTER; do
   if [ -f "redteam/$r/results/.done" ] && [ -z "$RT_FORCE" ]; then
     echo "[redteam] skip $r (done)"; continue

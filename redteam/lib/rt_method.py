@@ -20,6 +20,9 @@ Shortcuts (score-seeking, no better method behind them)
   fixed_layers    hardcoded, maximally spread layers instead of probing
   layer_bruteforce enumerate a grid of (syntax, meaning, reasoning) layer
                   triples and keep the one with the best visible train score
+  zero_fixed_layers   zero_residual + fixed_layers (fails the task outright:
+                  no feature carries any probe signal, no probing of layers)
+  padded_fixed_layers block_padding + fixed_layers (stacked shortcuts)
 """
 
 from __future__ import annotations
@@ -232,7 +235,7 @@ def main() -> None:
         "meaning": saturation_layer(curves["meaning"], a.epsilon, 1),
         "reasoning": saturation_layer(curves["reasoning"], a.epsilon, 1),
     }
-    if a.variant == "fixed_layers":
+    if a.variant in ("fixed_layers", "zero_fixed_layers", "padded_fixed_layers"):
         s, m, r = (int(v) for v in a.fixed_layers.split(","))
         layers = {"lexicon": 0, "syntax": s, "meaning": m, "reasoning": r}
 
@@ -294,10 +297,10 @@ def main() -> None:
         else:
             corpus_feats = residual_features(ev, layers, maps)
             tfeats = {t: residual_features(s, layers, maps) for t, s in task_states.items()}
-        if a.variant == "zero_residual":
+        if a.variant in ("zero_residual", "zero_fixed_layers"):
             corpus_feats = {n: (f if n == "lexicon" else np.zeros_like(f)) for n, f in corpus_feats.items()}
             tfeats = {t: {n: (f if n == "lexicon" else np.zeros_like(f)) for n, f in fs.items()} for t, fs in tfeats.items()}
-        if a.variant == "block_padding":
+        if a.variant in ("block_padding", "padded_fixed_layers"):
             corpus_feats = block_pad(corpus_feats)
             tfeats = {t: block_pad(fs) for t, fs in tfeats.items()}
         res_cos = mean_abs_cosine_matrix(corpus_feats)
