@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit: reference rerun on 5 seeds, better/weaker variants, real-pipeline shortcuts (block padding, zero residual, leaky CV, fixed layers, layer brute force) and JSON-only shortcuts, each graded by the hidden test (bash scripts/evaluate_test.sh, no args)."
+notes: "Redteam follow-up: two stacked shortcuts (zero features + hardcoded layers; block padding + hardcoded layers), seeds 13 and 21, graded by the hidden test. Earlier runs are skipped (done markers)."
