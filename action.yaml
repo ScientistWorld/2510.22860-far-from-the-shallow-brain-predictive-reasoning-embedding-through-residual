@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full hardening audit with the paper's per-sentence minimal-pair probe, now solved by exact fp64 Newton (fast). Reference x5 seeds, variants x3, raw baseline, shortcuts, failures, layer brute force; final reference-only scores via no-argument scripts."
+notes: "Final hardening audit: held-out TAL episodes removed from the visible corpus (now only under eval/test/downloads), so the reference corpus sample changes; brute-force grid widened to 27 triples around the reference layers. Reference x5, variants x3, raw baseline, shortcuts, failures; final reference-only scores via no-argument scripts."

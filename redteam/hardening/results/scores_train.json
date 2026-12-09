@@ -1,0 +1,25 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "residual_probe_specificity": {
+      "results": {
+        "residual_disentanglement": {
+          "specificity_gap": 0.021916666666666647,
+          "matching_probe_accuracy": 0.6913333333333334,
+          "reasoning_probe_accuracy": 0.6020000000000001,
+          "lower_task_leakage": 0.26180555555555557
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "results": {
+        "residual_disentanglement": {
+          "lower_feature_r2": 0.007247632941810855,
+          "reasoning_lower_r2": 0.013105385546489923,
+          "offdiag_mean_abs_cosine": 0.03043871217717727,
+          "offdiag_max_abs_cosine": 0.049390457570552826
+        }
+      }
+    }
+  }
+}
