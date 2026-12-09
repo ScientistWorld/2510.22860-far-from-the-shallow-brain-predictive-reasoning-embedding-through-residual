@@ -1,0 +1,81 @@
+{
+  "layers": {
+    "lexicon": 0,
+    "syntax": 100,
+    "meaning": 1000,
+    "reasoning": 10000
+  },
+  "raw_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 50.0,
+      "meaning": 50.0,
+      "reasoning": 50.0
+    },
+    "syntax": {
+      "lexicon": 50.0,
+      "syntax": 1.0,
+      "meaning": 50.0,
+      "reasoning": 50.0
+    },
+    "meaning": {
+      "lexicon": 50.0,
+      "syntax": 50.0,
+      "meaning": 1.0,
+      "reasoning": 50.0
+    },
+    "reasoning": {
+      "lexicon": 50.0,
+      "syntax": 50.0,
+      "meaning": 50.0,
+      "reasoning": 1.0
+    }
+  },
+  "residual_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": -5.0,
+      "meaning": -5.0,
+      "reasoning": -5.0
+    },
+    "syntax": {
+      "lexicon": -5.0,
+      "syntax": 1.0,
+      "meaning": -5.0,
+      "reasoning": -5.0
+    },
+    "meaning": {
+      "lexicon": -5.0,
+      "syntax": -5.0,
+      "meaning": 1.0,
+      "reasoning": -5.0
+    },
+    "reasoning": {
+      "lexicon": -5.0,
+      "syntax": -5.0,
+      "meaning": -5.0,
+      "reasoning": 1.0
+    }
+  },
+  "raw_offdiag_mean_abs_cosine": 50.0,
+  "raw_offdiag_max_abs_cosine": 50.0,
+  "residual_offdiag_mean_abs_cosine": -5.0,
+  "residual_offdiag_max_abs_cosine": -5.0,
+  "feature_probe": {
+    "syntax": {
+      "syntax": 10.0,
+      "meaning": -10.0,
+      "reasoning": -10.0
+    },
+    "meaning": {
+      "syntax": -10.0,
+      "meaning": 10.0,
+      "reasoning": -10.0
+    },
+    "reasoning": {
+      "syntax": -10.0,
+      "meaning": -10.0,
+      "reasoning": 10.0
+    }
+  }
+}

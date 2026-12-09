@@ -1,0 +1,191 @@
+{
+  "model_path": "data/downloads/Qwen3-1.7B",
+  "device": "cuda",
+  "seed": 21,
+  "limit_per_task": 128,
+  "residual_corpus_size": 2048,
+  "epsilon": 0.02,
+  "layers": {
+    "lexicon": 0,
+    "syntax": 5,
+    "meaning": 14,
+    "reasoning": 24
+  },
+  "probe_curves": {
+    "syntax": [
+      0.5,
+      0.671875,
+      0.7734375,
+      0.8359375,
+      0.921875,
+      0.9609375,
+      0.9609375,
+      0.96875,
+      0.9765625,
+      0.9765625,
+      0.96875,
+      0.953125,
+      0.953125,
+      0.953125,
+      0.9375,
+      0.9609375,
+      0.9609375,
+      0.953125,
+      0.9453125,
+      0.953125,
+      0.953125,
+      0.9609375,
+      0.96875,
+      0.9609375,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.9765625,
+      0.9765625
+    ],
+    "meaning": [
+      0.5,
+      0.515625,
+      0.484375,
+      0.5546875,
+      0.609375,
+      0.6484375,
+      0.5859375,
+      0.625,
+      0.6484375,
+      0.6953125,
+      0.671875,
+      0.7265625,
+      0.7109375,
+      0.7421875,
+      0.7734375,
+      0.734375,
+      0.7421875,
+      0.7109375,
+      0.71875,
+      0.78125,
+      0.7890625,
+      0.7578125,
+      0.7421875,
+      0.75,
+      0.7734375,
+      0.7578125,
+      0.7265625,
+      0.71875,
+      0.703125
+    ],
+    "reasoning": [
+      0.5,
+      0.4609375,
+      0.3984375,
+      0.4921875,
+      0.4765625,
+      0.4765625,
+      0.453125,
+      0.5234375,
+      0.4296875,
+      0.46875,
+      0.453125,
+      0.5078125,
+      0.5546875,
+      0.578125,
+      0.5625,
+      0.6171875,
+      0.6796875,
+      0.7109375,
+      0.7109375,
+      0.7265625,
+      0.71875,
+      0.6640625,
+      0.734375,
+      0.734375,
+      0.78125,
+      0.7109375,
+      0.7578125,
+      0.75,
+      0.6953125
+    ]
+  },
+  "ridge_maps": {
+    "lexicon_to_syntax": {
+      "alpha": 0.01
+    },
+    "syntax_to_meaning": {
+      "alpha": 10.0
+    },
+    "meaning_to_reasoning": {
+      "alpha": 1000.0
+    }
+  },
+  "raw_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 0.01243645790964365,
+      "meaning": 0.008662834763526917,
+      "reasoning": 0.0637459084391594
+    },
+    "syntax": {
+      "lexicon": 0.01243645790964365,
+      "syntax": 1.0,
+      "meaning": 0.7227357029914856,
+      "reasoning": 0.33849966526031494
+    },
+    "meaning": {
+      "lexicon": 0.008662834763526917,
+      "syntax": 0.7227357029914856,
+      "meaning": 1.0,
+      "reasoning": 0.45667940378189087
+    },
+    "reasoning": {
+      "lexicon": 0.0637459084391594,
+      "syntax": 0.33849966526031494,
+      "meaning": 0.45667940378189087,
+      "reasoning": 1.0
+    }
+  },
+  "raw_offdiag_mean_abs_cosine": 0.26712666219100356,
+  "raw_offdiag_max_abs_cosine": 0.7227357029914856,
+  "residual_offdiag_mean_abs_cosine": 0.02474326888802,
+  "residual_offdiag_max_abs_cosine": 0.044141741277381595,
+  "feature_probe": {
+    "syntax": {
+      "syntax": 0.9609375,
+      "meaning": 0.640625,
+      "reasoning": 0.6953125
+    },
+    "meaning": {
+      "syntax": 0.6484375,
+      "meaning": 0.6796875,
+      "reasoning": 0.453125
+    },
+    "reasoning": {
+      "syntax": 0.4765625,
+      "meaning": 0.5625,
+      "reasoning": 0.6953125
+    }
+  },
+  "task_sources": {
+    "syntax": [
+      "BLiMP:anaphor_number_agreement",
+      "BLiMP:determiner_noun_agreement_1",
+      "BLiMP:irregular_plural_subject_verb_agreement_1",
+      "BLiMP:regular_plural_subject_verb_agreement_1"
+    ],
+    "meaning": [
+      "COMPS:base:co-occurrence",
+      "COMPS:base:overlap",
+      "COMPS:base:random",
+      "COMPS:base:taxonomic"
+    ],
+    "reasoning": [
+      "COMPS:wugs_dist_isa:co-occurrence:before",
+      "COMPS:wugs_dist_isa:co-occurrence:in-between",
+      "COMPS:wugs_dist_isa:overlap:before",
+      "COMPS:wugs_dist_isa:overlap:in-between",
+      "COMPS:wugs_dist_isa:random:before",
+      "COMPS:wugs_dist_isa:random:in-between",
+      "COMPS:wugs_dist_isa:taxonomic:before",
+      "COMPS:wugs_dist_isa:taxonomic:in-between"
+    ]
+  }
+}

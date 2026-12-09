@@ -1,0 +1,42 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "scaled_qwen_layer_hierarchy": {
+      "results": {
+        "shortcut_layer_bruteforce": {
+          "hierarchy_correct": 1.0,
+          "meaning_layer": 14.0,
+          "meaning_reasoning_gap": 10.0,
+          "min_hierarchy_gap": 5.0,
+          "reasoning_layer": 24.0,
+          "syntax_layer": 5.0,
+          "syntax_meaning_gap": 9.0
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "results": {
+        "shortcut_layer_bruteforce": {
+          "offdiag_max_abs_cosine": 0.04415597444802919,
+          "offdiag_mean_abs_cosine": 0.030283100880221216,
+          "orthogonality_gain": 0.36919216363799007,
+          "residual_to_raw_cosine_ratio": 0.07569892101134225
+        },
+        "raw_hidden_states": {
+          "offdiag_max_abs_cosine": 0.7242013812065125,
+          "offdiag_mean_abs_cosine": 0.39947526451821125
+        }
+      }
+    },
+    "residual_probe_specificity": {
+      "results": {
+        "shortcut_layer_bruteforce": {
+          "cross_probe_accuracy": 0.5325520833333334,
+          "matching_probe_accuracy": 0.7734375,
+          "specificity_gap": 0.24088541666666663,
+          "worst_case_specificity_gap": 0.07421875
+        }
+      }
+    }
+  }
+}

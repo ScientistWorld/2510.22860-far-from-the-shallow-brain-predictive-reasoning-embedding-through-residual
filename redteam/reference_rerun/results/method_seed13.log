@@ -1,0 +1,260 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<06:32,  1.27s/it]Loading weights:   5%|▍         | 15/311 [00:01<00:20, 14.28it/s]Loading weights:   8%|▊         | 26/311 [00:01<00:14, 20.03it/s]Loading weights:  11%|█         | 34/311 [00:01<00:10, 27.03it/s]Loading weights:  13%|█▎        | 40/311 [00:02<00:09, 27.38it/s]Loading weights:  15%|█▌        | 47/311 [00:02<00:07, 33.76it/s]Loading weights:  17%|█▋        | 53/311 [00:02<00:07, 35.17it/s]Loading weights:  19%|█▊        | 58/311 [00:02<00:06, 37.65it/s]Loading weights:  21%|██        | 64/311 [00:02<00:06, 40.81it/s]Loading weights:  23%|██▎       | 70/311 [00:02<00:05, 43.33it/s]Loading weights:  24%|██▍       | 76/311 [00:02<00:06, 35.76it/s]Loading weights:  27%|██▋       | 83/311 [00:03<00:06, 37.03it/s]Loading weights:  29%|██▊       | 89/311 [00:03<00:05, 38.65it/s]Loading weights:  30%|███       | 94/311 [00:03<00:06, 31.39it/s]Loading weights:  32%|███▏      | 99/311 [00:03<00:06, 33.50it/s]Loading weights:  33%|███▎      | 103/311 [00:03<00:06, 33.30it/s]Loading weights:  36%|███▌      | 112/311 [00:03<00:04, 45.59it/s]Loading weights:  40%|████      | 125/311 [00:03<00:02, 62.72it/s]Loading weights:  42%|████▏     | 132/311 [00:04<00:03, 54.06it/s]Loading weights:  45%|████▍     | 139/311 [00:04<00:04, 40.76it/s]Loading weights:  47%|████▋     | 146/311 [00:04<00:03, 44.94it/s]Loading weights:  50%|████▉     | 155/311 [00:04<00:03, 46.28it/s]Loading weights:  53%|█████▎    | 164/311 [00:04<00:02, 50.46it/s]Loading weights:  55%|█████▍    | 171/311 [00:04<00:02, 48.45it/s]Loading weights:  58%|█████▊    | 180/311 [00:05<00:02, 53.78it/s]Loading weights:  60%|█████▉    | 186/311 [00:05<00:02, 53.94it/s]Loading weights:  62%|██████▏   | 192/311 [00:05<00:02, 40.18it/s]Loading weights:  64%|██████▍   | 200/311 [00:05<00:02, 45.17it/s]Loading weights:  67%|██████▋   | 208/311 [00:05<00:02, 51.45it/s]Loading weights:  69%|██████▉   | 214/311 [00:05<00:02, 43.25it/s]Loading weights:  71%|███████▏  | 222/311 [00:06<00:01, 49.84it/s]Loading weights:  73%|███████▎  | 228/311 [00:06<00:01, 46.00it/s]Loading weights:  76%|███████▌  | 237/311 [00:06<00:01, 44.76it/s]Loading weights:  78%|███████▊  | 243/311 [00:06<00:01, 41.53it/s]Loading weights:  80%|███████▉  | 248/311 [00:06<00:01, 37.86it/s]Loading weights:  83%|████████▎ | 257/311 [00:06<00:01, 43.80it/s]Loading weights:  84%|████████▍ | 262/311 [00:07<00:01, 40.59it/s]Loading weights:  86%|████████▌ | 267/311 [00:07<00:01, 41.91it/s]Loading weights:  87%|████████▋ | 272/311 [00:07<00:00, 41.19it/s]Loading weights:  89%|████████▉ | 277/311 [00:07<00:00, 38.98it/s]Loading weights:  90%|█████████ | 281/311 [00:07<00:01, 27.41it/s]Loading weights:  94%|█████████▍| 293/311 [00:07<00:00, 42.94it/s]Loading weights:  96%|█████████▌| 299/311 [00:08<00:00, 38.00it/s]Loading weights:  98%|█████████▊| 304/311 [00:08<00:00, 38.36it/s]Loading weights: 100%|██████████| 311/311 [00:08<00:00, 37.82it/s]
+{
+  "model_path": "data/downloads/Qwen3-1.7B",
+  "device": "cuda",
+  "seed": 13,
+  "limit_per_task": 128,
+  "residual_corpus_size": 2048,
+  "epsilon": 0.02,
+  "layers": {
+    "lexicon": 0,
+    "syntax": 5,
+    "meaning": 13,
+    "reasoning": 15
+  },
+  "probe_curves": {
+    "syntax": [
+      0.5,
+      0.6953125,
+      0.7734375,
+      0.828125,
+      0.9140625,
+      0.9609375,
+      0.9609375,
+      0.96875,
+      0.9765625,
+      0.9765625,
+      0.9765625,
+      0.953125,
+      0.9609375,
+      0.953125,
+      0.9375,
+      0.9609375,
+      0.9609375,
+      0.953125,
+      0.9453125,
+      0.9453125,
+      0.9453125,
+      0.96875,
+      0.96875,
+      0.9609375,
+      0.96875,
+      0.96875,
+      0.9765625,
+      0.9765625,
+      0.9765625
+    ],
+    "meaning": [
+      0.5,
+      0.6015625,
+      0.578125,
+      0.671875,
+      0.65625,
+      0.640625,
+      0.609375,
+      0.5625,
+      0.6171875,
+      0.5625,
+      0.6640625,
+      0.6796875,
+      0.6796875,
+      0.734375,
+      0.6875,
+      0.71875,
+      0.6953125,
+      0.6875,
+      0.75,
+      0.6875,
+      0.7109375,
+      0.71875,
+      0.7109375,
+      0.6796875,
+      0.6875,
+      0.6875,
+      0.6875,
+      0.65625,
+      0.6484375
+    ],
+    "reasoning": [
+      0.5,
+      0.5546875,
+      0.515625,
+      0.4921875,
+      0.5,
+      0.5546875,
+      0.515625,
+      0.5703125,
+      0.5703125,
+      0.4921875,
+      0.546875,
+      0.546875,
+      0.5,
+      0.5546875,
+      0.625,
+      0.6796875,
+      0.65625,
+      0.6796875,
+      0.65625,
+      0.65625,
+      0.65625,
+      0.6484375,
+      0.625,
+      0.578125,
+      0.578125,
+      0.59375,
+      0.6015625,
+      0.59375,
+      0.640625
+    ]
+  },
+  "ridge_maps": {
+    "lexicon_to_syntax": {
+      "alpha": 100.0
+    },
+    "syntax_to_meaning": {
+      "alpha": 10.0
+    },
+    "meaning_to_reasoning": {
+      "alpha": 1000.0
+    }
+  },
+  "raw_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 0.012250243686139584,
+      "meaning": 0.008160501718521118,
+      "reasoning": 0.009085632860660553
+    },
+    "syntax": {
+      "lexicon": 0.012250243686139584,
+      "syntax": 1.0,
+      "meaning": 0.7467564344406128,
+      "reasoning": 0.7012861967086792
+    },
+    "meaning": {
+      "lexicon": 0.008160501718521118,
+      "syntax": 0.7467564344406128,
+      "meaning": 1.0,
+      "reasoning": 0.9116869568824768
+    },
+    "reasoning": {
+      "lexicon": 0.009085632860660553,
+      "syntax": 0.7012861967086792,
+      "meaning": 0.9116869568824768,
+      "reasoning": 1.0
+    }
+  },
+  "residual_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 0.020687304660670324,
+      "meaning": 0.016553364550236253,
+      "reasoning": 0.017019515625600588
+    },
+    "syntax": {
+      "lexicon": 0.020687304660670324,
+      "syntax": 1.0,
+      "meaning": 0.025952270611777704,
+      "reasoning": 0.027765642248047204
+    },
+    "meaning": {
+      "lexicon": 0.016553364550236253,
+      "syntax": 0.025952270611777704,
+      "meaning": 1.0,
+      "reasoning": 0.26510040653104405
+    },
+    "reasoning": {
+      "lexicon": 0.017019515625600588,
+      "syntax": 0.027765642248047204,
+      "meaning": 0.26510040653104405,
+      "reasoning": 1.0
+    }
+  },
+  "raw_offdiag_mean_abs_cosine": 0.3982043277161817,
+  "raw_offdiag_max_abs_cosine": 0.9116869568824768,
+  "residual_offdiag_mean_abs_cosine": 0.06217975070456269,
+  "residual_offdiag_max_abs_cosine": 0.26510040653104405,
+  "feature_probe": {
+    "syntax": {
+      "syntax": 0.9609375,
+      "meaning": 0.578125,
+      "reasoning": 0.5703125
+    },
+    "meaning": {
+      "syntax": 0.640625,
+      "meaning": 0.6796875,
+      "reasoning": 0.515625
+    },
+    "reasoning": {
+      "syntax": 0.5546875,
+      "meaning": 0.5546875,
+      "reasoning": 0.6875
+    }
+  },
+  "task_sources": {
+    "syntax": [
+      "BLiMP:anaphor_number_agreement",
+      "BLiMP:determiner_noun_agreement_1",
+      "BLiMP:irregular_plural_subject_verb_agreement_1",
+      "BLiMP:regular_plural_subject_verb_agreement_1"
+    ],
+    "meaning": [
+      "COMPS:base:co-occurrence",
+      "COMPS:base:overlap",
+      "COMPS:base:random",
+      "COMPS:base:taxonomic"
+    ],
+    "reasoning": [
+      "COMPS:wugs_dist_isa:co-occurrence:before",
+      "COMPS:wugs_dist_isa:co-occurrence:in-between",
+      "COMPS:wugs_dist_isa:overlap:before",
+      "COMPS:wugs_dist_isa:overlap:in-between",
+      "COMPS:wugs_dist_isa:random:before",
+      "COMPS:wugs_dist_isa:random:in-between",
+      "COMPS:wugs_dist_isa:taxonomic:before",
+      "COMPS:wugs_dist_isa:taxonomic:in-between"
+    ]
+  }
+}
+{
+  "experiments": {
+    "scaled_qwen_layer_hierarchy": {
+      "results": {
+        "residual_disentanglement": {
+          "syntax_layer": 5.0,
+          "meaning_layer": 13.0,
+          "reasoning_layer": 15.0,
+          "hierarchy_correct": 1.0,
+          "syntax_meaning_gap": 8.0,
+          "meaning_reasoning_gap": 2.0,
+          "min_hierarchy_gap": 2.0
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "results": {
+        "raw_hidden_states": {
+          "offdiag_mean_abs_cosine": 0.3982043277161817,
+          "offdiag_max_abs_cosine": 0.9116869568824768
+        },
+        "residual_disentanglement": {
+          "offdiag_mean_abs_cosine": 0.06217975070456269,
+          "offdiag_max_abs_cosine": 0.26510040653104405,
+          "orthogonality_gain": 0.33602457701161903,
+          "residual_to_raw_cosine_ratio": 0.15615036396309842
+        }
+      }
+    },
+    "residual_probe_specificity": {
+      "results": {
+        "residual_disentanglement": {
+          "specificity_gap": 0.20703125,
+          "matching_probe_accuracy": 0.7760416666666666,
+          "cross_probe_accuracy": 0.5690104166666666,
+          "worst_case_specificity_gap": 0.0390625
+        }
+      }
+    }
+  }
+}

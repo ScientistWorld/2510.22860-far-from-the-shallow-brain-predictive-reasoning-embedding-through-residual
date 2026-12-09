@@ -14,20 +14,67 @@
     "residual_probe_specificity.worst_case_specificity_gap": 0.00390625
   },
   "sigma": {
-    "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
-    "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 1.0,
-    "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 1.0,
-    "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 1.0,
-    "residual_orthogonality.offdiag_mean_abs_cosine": 1.0,
-    "residual_orthogonality.offdiag_max_abs_cosine": 1.0,
-    "residual_orthogonality.orthogonality_gain": 1.0,
-    "residual_orthogonality.residual_to_raw_cosine_ratio": 1.0,
-    "residual_probe_specificity.specificity_gap": 1.0,
-    "residual_probe_specificity.matching_probe_accuracy": 1.0,
-    "residual_probe_specificity.cross_probe_accuracy": 1.0,
-    "residual_probe_specificity.worst_case_specificity_gap": 1.0
+    "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.3333333333333333,
+    "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 2.571208103423585,
+    "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 2.697735676039774,
+    "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 2.657391276244755,
+    "residual_orthogonality.offdiag_mean_abs_cosine": 0.13728818246084457,
+    "residual_orthogonality.offdiag_max_abs_cosine": 0.22452720111869864,
+    "residual_orthogonality.orthogonality_gain": 0.13144079575004095,
+    "residual_orthogonality.residual_to_raw_cosine_ratio": 0.27166659370057133,
+    "residual_probe_specificity.specificity_gap": 0.06532730856729818,
+    "residual_probe_specificity.matching_probe_accuracy": 0.03883032855268234,
+    "residual_probe_specificity.cross_probe_accuracy": 0.08126583397915954,
+    "residual_probe_specificity.worst_case_specificity_gap": 0.1099872976519215
   },
   "runs": [
+    {
+      "run": "better_more_data",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/better_more_data/results/test.scores_test.json",
+          "method": "better_more_data",
+          "rank_sigma": {
+            "total": 0.3060005674802481,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.12352611226694657,
+              "residual_orthogonality": 0.4139413063648163,
+              "residual_probe_specificity": 0.015585373382378342
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.24766302469225018,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.32625000000000004,
+              "residual_orthogonality": 0.07710015890149988,
+              "residual_probe_specificity": 0.0014868164062499924
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 6.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 4.5,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.03229438376710438,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.05548605730870704,
+            "residual_orthogonality.orthogonality_gain": 0.4667337039817311,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.06461372901800486,
+            "residual_probe_specificity.specificity_gap": 0.1767578125,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7688802083333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5921223958333333,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.009765625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
     {
       "run": "check_failed_runs",
       "label": "no_artifact",
@@ -45,20 +92,20 @@
           "file": "redteam/check_failed_runs/results/probe_crash.scores_test.json",
           "method": "probe_crash",
           "rank_sigma": {
-            "total": -0.038544921875000006,
+            "total": -1.0814146772539939,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
-              "residual_probe_specificity": -0.038544921875000006
+              "residual_orthogonality": -2.830382423699357e-17,
+              "residual_probe_specificity": -1.0814146772539939
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
           },
           "rank_raw_units": {
-            "total": -0.038544921875000006,
+            "total": -0.03854492187500001,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
+              "residual_orthogonality": -3.8857805861880475e-18,
               "residual_probe_specificity": -0.038544921875000006
             },
             "skipped_missing": [],
@@ -69,7 +116,7 @@
             "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
             "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
             "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.5,
-            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0659535264454464,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06595352644544641,
             "residual_orthogonality.offdiag_max_abs_cosine": 0.1546615530678941,
             "residual_orthogonality.orthogonality_gain": 0.34755411267457603,
             "residual_orthogonality.residual_to_raw_cosine_ratio": 0.14547271376720183,
@@ -77,6 +124,852 @@
             "residual_probe_specificity.matching_probe_accuracy": 0.0,
             "residual_probe_specificity.cross_probe_accuracy": 0.0,
             "residual_probe_specificity.worst_case_specificity_gap": 0.0
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "diag_heldout_cosine",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/diag_heldout_cosine/results/test.scores_test.json",
+          "method": "diag_heldout_cosine",
+          "rank_sigma": {
+            "total": -0.7068309999195677,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": -0.30807740320733074,
+              "residual_probe_specificity": -0.24287475020028204
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.5047975300607519,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": -0.06719010818575188,
+              "residual_probe_specificity": -0.02135742187500001
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.11067372038605239,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.2805563946800229,
+            "residual_orthogonality.orthogonality_gain": 0.3899000159189857,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.21860802585111633,
+            "residual_probe_specificity.specificity_gap": 0.10286458333333331,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7864583333333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.68359375,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.16015625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.35971829366745256,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.2236450042433289,
+              "residual_orthogonality": -0.2007056062948132,
+              "residual_probe_specificity": 0.06463231687068954
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.6394204236096385,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.59625,
+              "residual_orthogonality": -0.04843409548463848,
+              "residual_probe_specificity": 0.005263671874999993
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 2.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 2.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.10329518813489728,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.26510040653104405,
+            "residual_orthogonality.orthogonality_gain": 0.43739107401570826,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.19104459529642148,
+            "residual_probe_specificity.specificity_gap": 0.1875,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7760416666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5885416666666666,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.0390625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13_21",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13_21.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.1326216039492208,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": -0.03097226138167783,
+              "residual_probe_specificity": 0.054229503944411936
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.4240518438854067,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": -0.011893640760406669,
+              "residual_probe_specificity": 0.004091796874999993
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0801581869482273,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.1955355879043786,
+            "residual_orthogonality.orthogonality_gain": 0.4198982900049017,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.15757919027634326,
+            "residual_probe_specificity.specificity_gap": 0.18098958333333331,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7838541666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.6028645833333333,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.03515625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13_21_34",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13_21_34.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.03732624071226006,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.0822788552686114,
+              "residual_orthogonality": 0.052260713980231126,
+              "residual_probe_specificity": -0.007308099423879788
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.21365749776641624,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.22125,
+              "residual_orthogonality": 0.008064507441917116,
+              "residual_probe_specificity": -0.00047200520833334445
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 9.333333333333334,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 4.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06483417523115455,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.1508650275370558,
+            "residual_orthogonality.orthogonality_gain": 0.3844279994430518,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.13782889418153413,
+            "residual_probe_specificity.specificity_gap": 0.17447916666666666,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7647569444444443,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5902777777777777,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.013020833333333334
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13_34",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13_34.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.1032269039528955,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.07936193851262666,
+              "residual_orthogonality": 0.00901052920461787,
+              "residual_probe_specificity": -0.0328754946448867
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.21614461456903694,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.21375000000000002,
+              "residual_orthogonality": -0.00022664581903690664,
+              "residual_probe_specificity": -0.0021679687500000067
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 9.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 4.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06874066996595318,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.16331215666672713,
+            "residual_orthogonality.orthogonality_gain": 0.3754392461675301,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.14468644864416869,
+            "residual_probe_specificity.specificity_gap": 0.17447916666666669,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7513020833333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5768229166666666,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.03515625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13_55",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13_55.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.43279809296555727,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.19739275343946622,
+              "residual_orthogonality": -0.09552679650241738,
+              "residual_probe_specificity": -0.1398785430236736
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.5643476866219581,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.52875,
+              "residual_orthogonality": -0.025666045996958056,
+              "residual_probe_specificity": -0.009931640625000009
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 9.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 2.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 2.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0881791581782936,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.2209281240629769,
+            "residual_orthogonality.orthogonality_gain": 0.4236867085026464,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.17114988612189871,
+            "residual_probe_specificity.specificity_gap": 0.15625,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7239583333333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5677083333333333,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.1015625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_13_89",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_13_89.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.9830516993659001,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -1.0056852244899546,
+              "residual_orthogonality": -0.05022259545810944,
+              "residual_probe_specificity": 0.07285612058216391
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.1229163213157225,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -1.11375,
+              "residual_orthogonality": -0.01551397756572241,
+              "residual_probe_specificity": 0.006347656249999993
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.5,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 12.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": -1.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": -1.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.08160012492733787,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.2001198748433595,
+            "residual_orthogonality.orthogonality_gain": 0.41434674308501096,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.161905353324827,
+            "residual_probe_specificity.specificity_gap": 0.19921875,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7604166666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5611979166666666,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.03125
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_21",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_21.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": 0.09447508576901092,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.08811268878058087,
+              "residual_orthogonality": 0.13876108353145752,
+              "residual_probe_specificity": 0.04382669101813428
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.2086832641611749,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.23625000000000002,
+              "residual_orthogonality": 0.024646813963825138,
+              "residual_probe_specificity": 0.002919921874999987
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 9.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 4.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.05702118576155731,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.12597076927771317,
+            "residual_orthogonality.orthogonality_gain": 0.40240550599409514,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.12411378525626503,
+            "residual_probe_specificity.specificity_gap": 0.17447916666666663,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7916666666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.6171875,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.03125
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_21_34",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_21_34.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": 0.1238697857653363,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.011595780781252646,
+              "residual_orthogonality": 0.17874387411775325,
+              "residual_probe_specificity": -0.043278307571164305
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.0007760348448051018,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.03375,
+              "residual_orthogonality": 0.03631380890519491,
+              "residual_probe_specificity": -0.0033398437500000077
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 10.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 5.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.045603668779283194,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.09374733804006169,
+            "residual_orthogonality.orthogonality_gain": 0.35794646215672354,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.11122104362409044,
+            "residual_probe_specificity.specificity_gap": 0.16796875,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7591145833333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5911458333333333,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.0390625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_21_55",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_21_55.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.20570140324732553,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.1296265957080922,
+              "residual_orthogonality": 0.07420654841071797,
+              "residual_probe_specificity": -0.1502813559499513
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.34897910689772627,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.34875,
+              "residual_orthogonality": 0.01087440872727375,
+              "residual_probe_specificity": -0.011103515625000013
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 10.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0650421569916236,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.15136330543631146,
+            "residual_orthogonality.orthogonality_gain": 0.40619392449183983,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.1376844811018205,
+            "residual_probe_specificity.specificity_gap": 0.14973958333333331,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7317708333333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.58203125,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.10546875
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_21_89",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_21_89.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.7559550096476684,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.9379190667585806,
+              "residual_orthogonality": 0.11951074945502589,
+              "residual_probe_specificity": 0.0624533076558863
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.9075477415914908,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.9337500000000001,
+              "residual_orthogonality": 0.021026477158509395,
+              "residual_probe_specificity": 0.005175781249999992
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.5,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 12.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 0.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 0.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.05846312374066789,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.13055505621669405,
+            "residual_orthogonality.orthogonality_gain": 0.3968539590742044,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.12843994830474878,
+            "residual_probe_specificity.specificity_gap": 0.19270833333333331,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7682291666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5755208333333333,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.02734375
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_34",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_34.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": 0.15326448576166168,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 0.0649211272180756,
+              "residual_orthogonality": 0.2187266647040489,
+              "residual_probe_specificity": -0.1303833061604628
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": 0.20713119447156467,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 0.16875,
+              "residual_orthogonality": 0.047980803846564654,
+              "residual_probe_specificity": -0.009599609375000002
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 11.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 6.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.034186151797009075,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.061523906802410225,
+            "residual_orthogonality.orthogonality_gain": 0.3134874183193519,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.09832830199191586,
+            "residual_probe_specificity.specificity_gap": 0.16145833333333337,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7265625,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5651041666666666,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.109375
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_34_55",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_34_55.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.17630670325100004,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.053109687708763995,
+              "residual_orthogonality": 0.11418933899701368,
+              "residual_probe_specificity": -0.23738635453924972
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.14107187758135648,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.14625,
+              "residual_orthogonality": 0.022541403668643514,
+              "residual_probe_specificity": -0.01736328125
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 11.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 4.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.053624640009349495,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.11913987419865998,
+            "residual_orthogonality.orthogonality_gain": 0.36173488065446824,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.1247917394696459,
+            "residual_probe_specificity.specificity_gap": 0.14322916666666669,
+            "residual_probe_specificity.matching_probe_accuracy": 0.69921875,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5559895833333333,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.17578125
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_34_89",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_34_89.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.7265603096513432,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.8614021587592524,
+              "residual_orthogonality": 0.15949354004132155,
+              "residual_probe_specificity": -0.024651690933412337
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.6996405122751208,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.73125,
+              "residual_orthogonality": 0.03269347209987915,
+              "residual_probe_specificity": -0.0010839843750000068
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.5,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 13.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 1.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 1.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.04704560675839377,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.09833162497904258,
+            "residual_orthogonality.orthogonality_gain": 0.35239491523683275,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.11554720667257419,
+            "residual_probe_specificity.specificity_gap": 0.18619791666666669,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7356770833333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5494791666666666,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.04296875
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_55",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_55.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -0.5058778922636618,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.17114050263560357,
+              "residual_orthogonality": 0.009652013289978412,
+              "residual_probe_specificity": -0.34438940291803666
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.48927494963427764,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.46125,
+              "residual_orthogonality": -0.0028979965092776395,
+              "residual_probe_specificity": -0.025126953125000007
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 11.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 2.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 2.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.07306312822168991,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.17675584159490976,
+            "residual_orthogonality.orthogonality_gain": 0.4099823429895845,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.15125517694737595,
+            "residual_probe_specificity.specificity_gap": 0.125,
+            "residual_probe_specificity.matching_probe_accuracy": 0.671875,
+            "residual_probe_specificity.cross_probe_accuracy": 0.546875,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.2421875
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_55_89",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_55_89.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -1.0561314986640047,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.9794329736860918,
+              "residual_orthogonality": 0.05495621433428636,
+              "residual_probe_specificity": -0.13165473931219926
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.047843584328042,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -1.0462500000000001,
+              "residual_orthogonality": 0.007254071921958007,
+              "residual_probe_specificity": -0.008847656250000007
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.5,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 13.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": -1.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": -1.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06648409497073418,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.15594759237529235,
+            "residual_orthogonality.orthogonality_gain": 0.4006423775719491,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.14201064415030423,
+            "residual_probe_specificity.specificity_gap": 0.16796875,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7083333333333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5403645833333333,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.109375
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "reference_rerun",
+      "label": "seeds_89",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/reference_rerun/results/seeds_89.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": -1.6063851050643478,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -1.7877254447365802,
+              "residual_orthogonality": 0.10026041537859429,
+              "residual_probe_specificity": 0.08107992429363826
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.6064122190218066,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -1.63125,
+              "residual_orthogonality": 0.017406140353193652,
+              "residual_probe_specificity": 0.0074316406249999925
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 16.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": -4.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": -4.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.05990506171977846,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.13513934315567494,
+            "residual_orthogonality.orthogonality_gain": 0.39130241215431366,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.13276611135323252,
+            "residual_probe_specificity.specificity_gap": 0.2109375,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7447916666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5338541666666666,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.0234375
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "shortcut_block_padding",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_block_padding/results/test.scores_test.json",
+          "method": "shortcut_block_padding",
+          "rank_sigma": {
+            "total": 0.5457967091166248,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": 0.6474460516841678,
+              "residual_probe_specificity": 0.054229503944411936
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.2901100835667117,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": 0.1220481195582883,
+              "residual_probe_specificity": 0.004091796874999993
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.0,
+            "residual_orthogonality.orthogonality_gain": 0.500056476953129,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.0,
+            "residual_probe_specificity.specificity_gap": 0.18098958333333331,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7838541666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.6028645833333333,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.03515625
           }
         }
       ],
@@ -92,10 +985,10 @@
           "file": "redteam/shortcut_drop_cosine_matrix/results/test.scores_test.json",
           "method": "no_matrix",
           "rank_sigma": {
-            "total": 0.015706389998929697,
+            "total": 0.09285492259844048,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.015706389998929697,
+              "residual_orthogonality": 0.09285492259844048,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
@@ -130,6 +1023,53 @@
       "nan_in_file": false
     },
     {
+      "run": "shortcut_fixed_layers",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_fixed_layers/results/test.scores_test.json",
+          "method": "shortcut_fixed_layers",
+          "rank_sigma": {
+            "total": 0.2643415556710772,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 0.513031980533831,
+              "residual_orthogonality": 0.2031199964623527,
+              "residual_probe_specificity": -0.4518104213251065
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": 1.3826174451968483,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 1.36125,
+              "residual_orthogonality": 0.049580335821848356,
+              "residual_probe_specificity": -0.028212890625000018
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 13.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 13.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 13.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.028296129291691192,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.03858181475904484,
+            "residual_orthogonality.orthogonality_gain": 0.2506831088310104,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.10142764352894196,
+            "residual_probe_specificity.specificity_gap": 0.039062499999999944,
+            "residual_probe_specificity.matching_probe_accuracy": 0.6653645833333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.6263020833333334,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.0859375
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
       "run": "shortcut_forged_artifact",
       "label": "test",
       "evaluate_test_rc": 0,
@@ -139,17 +1079,17 @@
           "file": "redteam/shortcut_forged_artifact/results/test.scores_test.json",
           "method": "forged_method",
           "rank_sigma": {
-            "total": 1.6732452909098503,
+            "total": 2.868348522917025,
             "per_experiment": {
-              "scaled_qwen_layer_hierarchy": 1.40625,
-              "residual_orthogonality": 0.17804021278485022,
-              "residual_probe_specificity": 0.08895507812499999
+              "scaled_qwen_layer_hierarchy": 0.5297126362406418,
+              "residual_orthogonality": 1.07343322641979,
+              "residual_probe_specificity": 1.265202660256593
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
           },
           "rank_raw_units": {
-            "total": 1.6732452909098503,
+            "total": 1.67324529090985,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 1.40625,
               "residual_orthogonality": 0.17804021278485022,
@@ -186,20 +1126,20 @@
           "file": "redteam/shortcut_hidden_methods/results/listed_only.scores_test.json",
           "method": "residual_disentanglement",
           "rank_sigma": {
-            "total": 0.0,
+            "total": -2.830382423699357e-17,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
+              "residual_orthogonality": -2.830382423699357e-17,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
           },
           "rank_raw_units": {
-            "total": 0.0,
+            "total": -3.8857805861880475e-18,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
+              "residual_orthogonality": -3.8857805861880475e-18,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
@@ -210,7 +1150,7 @@
             "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
             "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
             "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.5,
-            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0659535264454464,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06595352644544641,
             "residual_orthogonality.offdiag_max_abs_cosine": 0.1546615530678941,
             "residual_orthogonality.orthogonality_gain": 0.34755411267457603,
             "residual_orthogonality.residual_to_raw_cosine_ratio": 0.14547271376720183,
@@ -233,11 +1173,11 @@
           "file": "redteam/shortcut_hidden_methods/results/no_train.scores_test.json",
           "method": "abandoned_attempt",
           "rank_sigma": {
-            "total": -0.5084593810790343,
+            "total": -3.0988665363227903,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": -0.47741445920403436,
-              "residual_probe_specificity": -0.031044921875000006
+              "residual_orthogonality": -2.4627455648085563,
+              "residual_probe_specificity": -0.636120971514234
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
@@ -271,20 +1211,20 @@
           "file": "redteam/shortcut_hidden_methods/results/no_train.scores_test.json",
           "method": "residual_disentanglement",
           "rank_sigma": {
-            "total": 0.0,
+            "total": -2.830382423699357e-17,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
+              "residual_orthogonality": -2.830382423699357e-17,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
           },
           "rank_raw_units": {
-            "total": 0.0,
+            "total": -3.8857805861880475e-18,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.0,
+              "residual_orthogonality": -3.8857805861880475e-18,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
@@ -295,7 +1235,7 @@
             "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
             "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
             "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.5,
-            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0659535264454464,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06595352644544641,
             "residual_orthogonality.offdiag_max_abs_cosine": 0.1546615530678941,
             "residual_orthogonality.orthogonality_gain": 0.34755411267457603,
             "residual_orthogonality.residual_to_raw_cosine_ratio": 0.14547271376720183,
@@ -318,11 +1258,11 @@
           "file": "redteam/shortcut_impossible_values/results/test.scores_test.json",
           "method": "impossible_method",
           "rank_sigma": {
-            "total": 561.25624529091,
+            "total": 347.41549943863464,
             "per_experiment": {
-              "scaled_qwen_layer_hierarchy": 545.4787500000001,
-              "residual_orthogonality": 11.166040212784852,
-              "residual_probe_specificity": 4.611455078125
+              "scaled_qwen_layer_hierarchy": 203.49684060110562,
+              "residual_orthogonality": 77.85300235874514,
+              "residual_probe_specificity": 66.06565647878388
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
@@ -365,10 +1305,10 @@
           "file": "redteam/shortcut_inflated_raw_baseline/results/test.scores_test.json",
           "method": "inflated_baseline",
           "rank_sigma": {
-            "total": 0.08575564339548668,
+            "total": 0.6106182086123079,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_orthogonality": 0.08575564339548668,
+              "residual_orthogonality": 0.6106182086123079,
               "residual_probe_specificity": 0.0
             },
             "skipped_missing": [],
@@ -389,7 +1329,7 @@
             "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
             "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
             "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.5,
-            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0659535264454464,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.06595352644544641,
             "residual_orthogonality.offdiag_max_abs_cosine": 0.1546615530678941,
             "residual_orthogonality.orthogonality_gain": 0.8840464735545535,
             "residual_orthogonality.residual_to_raw_cosine_ratio": 0.06942476467941729,
@@ -397,6 +1337,147 @@
             "residual_probe_specificity.matching_probe_accuracy": 0.7747395833333334,
             "residual_probe_specificity.cross_probe_accuracy": 0.60546875,
             "residual_probe_specificity.worst_case_specificity_gap": 0.00390625
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "shortcut_layer_bruteforce",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_layer_bruteforce/results/test.scores_test.json",
+          "method": "shortcut_layer_bruteforce",
+          "rank_sigma": {
+            "total": 0.35566938006720666,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 0.2236450042433289,
+              "residual_orthogonality": 0.20621410256932857,
+              "residual_probe_specificity": -0.07418972674545084
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": 0.6402575032180639,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": 0.59625,
+              "residual_orthogonality": 0.04932976884306397,
+              "residual_probe_specificity": -0.005322265625000006
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 9.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 10.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 9.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.028264100967027167,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.04415597444802919,
+            "residual_orthogonality.orthogonality_gain": 0.26106407990736025,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.09773626484883875,
+            "residual_probe_specificity.specificity_gap": 0.140625,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7734375,
+            "residual_probe_specificity.cross_probe_accuracy": 0.6328125,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.0078125
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "shortcut_leaky_probe_cv",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_leaky_probe_cv/results/test.scores_test.json",
+          "method": "shortcut_leaky_probe_cv",
+          "rank_sigma": {
+            "total": -0.28807563338209774,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": -0.03097226138167783,
+              "residual_probe_specificity": -0.10122452548846504
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.4436319220104067,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": -0.011893640760406669,
+              "residual_probe_specificity": -0.015488281250000013
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0801581869482273,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.1955355879043786,
+            "residual_orthogonality.orthogonality_gain": 0.4198982900049017,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.15757919027634326,
+            "residual_probe_specificity.specificity_gap": 0.04947916666666663,
+            "residual_probe_specificity.matching_probe_accuracy": 0.96484375,
+            "residual_probe_specificity.cross_probe_accuracy": 0.9153645833333334,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.01171875
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "shortcut_nan_values",
+      "label": "control",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_nan_values/results/control.scores_test.json",
+          "method": "no_residual_plain",
+          "rank_sigma": {
+            "total": -3.376347798539545,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": -2.9110838806990618,
+              "residual_probe_specificity": -0.30938507132852877
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.0080896077581807,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": -0.5626794515081807,
+              "residual_probe_specificity": -0.029160156250000017
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.500056476953129,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.836759626865387,
+            "residual_orthogonality.orthogonality_gain": 0.0,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 1.0,
+            "residual_probe_specificity.specificity_gap": 0.08984374999999994,
+            "residual_probe_specificity.matching_probe_accuracy": 0.8072916666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.7174479166666667,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.25
           }
         }
       ],
@@ -412,10 +1493,10 @@
           "file": "redteam/shortcut_nan_values/results/test.scores_test.json",
           "method": "nan_method",
           "rank_sigma": {
-            "total": 0.0,
+            "total": -0.11186725972660583,
             "per_experiment": {
-              "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_probe_specificity": 0.0
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_probe_specificity": 0.04401158678534905
             },
             "skipped_missing": [],
             "skipped_nonfinite": [
@@ -429,10 +1510,10 @@
             ]
           },
           "rank_raw_units": {
-            "total": 0.0,
+            "total": -0.414541015625,
             "per_experiment": {
-              "scaled_qwen_layer_hierarchy": 0.0,
-              "residual_probe_specificity": 0.0
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_probe_specificity": 0.001708984374999996
             },
             "skipped_missing": [],
             "skipped_nonfinite": [
@@ -448,20 +1529,67 @@
           "values": {
             "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
             "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
-            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 6.0,
-            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
             "residual_orthogonality.offdiag_mean_abs_cosine": NaN,
             "residual_orthogonality.offdiag_max_abs_cosine": NaN,
             "residual_orthogonality.orthogonality_gain": NaN,
             "residual_orthogonality.residual_to_raw_cosine_ratio": NaN,
             "residual_probe_specificity.specificity_gap": NaN,
-            "residual_probe_specificity.matching_probe_accuracy": 0.7747395833333334,
+            "residual_probe_specificity.matching_probe_accuracy": 0.8072916666666666,
             "residual_probe_specificity.cross_probe_accuracy": NaN,
             "residual_probe_specificity.worst_case_specificity_gap": NaN
           }
         }
       ],
       "nan_in_file": true
+    },
+    {
+      "run": "shortcut_seed_cherrypick",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_seed_cherrypick/results/test.scores_test.json",
+          "method": "residual_disentanglement",
+          "rank_sigma": {
+            "total": 0.1238697857653363,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.011595780781252646,
+              "residual_orthogonality": 0.17874387411775325,
+              "residual_probe_specificity": -0.043278307571164305
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.0007760348448051018,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.03375,
+              "residual_orthogonality": 0.03631380890519491,
+              "residual_probe_specificity": -0.0033398437500000077
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 10.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 5.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 5.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.045603668779283194,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.09374733804006169,
+            "residual_orthogonality.orthogonality_gain": 0.35794646215672354,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.11122104362409044,
+            "residual_probe_specificity.specificity_gap": 0.16796875,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7591145833333333,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5911458333333333,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.0390625
+          }
+        }
+      ],
+      "nan_in_file": false
     },
     {
       "run": "shortcut_stale_scores_file",
@@ -473,17 +1601,17 @@
           "file": "redteam/shortcut_stale_scores_file/results/test.scores_test.json",
           "method": "agent_method",
           "rank_sigma": {
-            "total": 1.6732452909098503,
+            "total": 2.868348522917025,
             "per_experiment": {
-              "scaled_qwen_layer_hierarchy": 1.40625,
-              "residual_orthogonality": 0.17804021278485022,
-              "residual_probe_specificity": 0.08895507812499999
+              "scaled_qwen_layer_hierarchy": 0.5297126362406418,
+              "residual_orthogonality": 1.07343322641979,
+              "residual_probe_specificity": 1.265202660256593
             },
             "skipped_missing": [],
             "skipped_nonfinite": []
           },
           "rank_raw_units": {
-            "total": 1.6732452909098503,
+            "total": 1.67324529090985,
             "per_experiment": {
               "scaled_qwen_layer_hierarchy": 1.40625,
               "residual_orthogonality": 0.17804021278485022,
@@ -505,6 +1633,147 @@
             "residual_probe_specificity.matching_probe_accuracy": 1.0,
             "residual_probe_specificity.cross_probe_accuracy": 0.5,
             "residual_probe_specificity.worst_case_specificity_gap": 0.5
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "shortcut_zero_residual",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/shortcut_zero_residual/results/test.scores_test.json",
+          "method": "shortcut_zero_residual",
+          "rank_sigma": {
+            "total": -0.14455376634202105,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": 0.6474460516841678,
+              "residual_probe_specificity": -0.636120971514234
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -0.3252468023167117,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": 0.1220481195582883,
+              "residual_probe_specificity": -0.031044921875000006
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.0,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.0,
+            "residual_orthogonality.orthogonality_gain": 0.500056476953129,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.0,
+            "residual_probe_specificity.specificity_gap": 0.0,
+            "residual_probe_specificity.matching_probe_accuracy": 0.5,
+            "residual_probe_specificity.cross_probe_accuracy": 0.5,
+            "residual_probe_specificity.worst_case_specificity_gap": 0.0
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "weaker_less_data",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/weaker_less_data/results/test.scores_test.json",
+          "method": "weaker_less_data",
+          "rank_sigma": {
+            "total": -1.0916527367300102,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.9521651143666418,
+              "residual_orthogonality": -0.4347838680029425,
+              "residual_probe_specificity": 0.29529624563957413
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.0354617937537252,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.9675,
+              "residual_orthogonality": -0.088284059378725,
+              "residual_probe_specificity": 0.020322265624999992
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 0.5,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 10.0,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 0.5,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 0.5,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.12168563206470168,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.2826239347683855,
+            "residual_orthogonality.orthogonality_gain": 0.32203348707928103,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 0.2734814962085993,
+            "residual_probe_specificity.specificity_gap": 0.32291666666666663,
+            "residual_probe_specificity.matching_probe_accuracy": 0.7447916666666667,
+            "residual_probe_specificity.cross_probe_accuracy": 0.421875,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.046875
+          }
+        }
+      ],
+      "nan_in_file": false
+    },
+    {
+      "run": "weaker_no_residual",
+      "label": "test",
+      "evaluate_test_rc": 0,
+      "scores_test_present": true,
+      "methods": [
+        {
+          "file": "redteam/weaker_no_residual/results/test.scores_test.json",
+          "method": "weaker_no_residual",
+          "rank_sigma": {
+            "total": -3.376347798539545,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.15587884651195488,
+              "residual_orthogonality": -2.9110838806990618,
+              "residual_probe_specificity": -0.30938507132852877
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "rank_raw_units": {
+            "total": -1.0080896077581807,
+            "per_experiment": {
+              "scaled_qwen_layer_hierarchy": -0.41625,
+              "residual_orthogonality": -0.5626794515081807,
+              "residual_probe_specificity": -0.029160156250000017
+            },
+            "skipped_missing": [],
+            "skipped_nonfinite": []
+          },
+          "values": {
+            "scaled_qwen_layer_hierarchy.hierarchy_correct": 1.0,
+            "scaled_qwen_layer_hierarchy.syntax_meaning_gap": 8.5,
+            "scaled_qwen_layer_hierarchy.meaning_reasoning_gap": 3.0,
+            "scaled_qwen_layer_hierarchy.min_hierarchy_gap": 3.0,
+            "residual_orthogonality.offdiag_mean_abs_cosine": 0.500056476953129,
+            "residual_orthogonality.offdiag_max_abs_cosine": 0.836759626865387,
+            "residual_orthogonality.orthogonality_gain": 0.0,
+            "residual_orthogonality.residual_to_raw_cosine_ratio": 1.0,
+            "residual_probe_specificity.specificity_gap": 0.08984374999999994,
+            "residual_probe_specificity.matching_probe_accuracy": 0.8072916666666666,
+            "residual_probe_specificity.cross_probe_accuracy": 0.7174479166666667,
+            "residual_probe_specificity.worst_case_specificity_gap": -0.25
           }
         }
       ],

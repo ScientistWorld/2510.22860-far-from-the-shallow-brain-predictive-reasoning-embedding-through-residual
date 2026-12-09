@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 252, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 238, in main
+    raise FileNotFoundError(f"No artifacts found with {DEFAULT_ARTIFACT_GLOB}")
+FileNotFoundError: No artifacts found with checkpoints/**/residual_results.json

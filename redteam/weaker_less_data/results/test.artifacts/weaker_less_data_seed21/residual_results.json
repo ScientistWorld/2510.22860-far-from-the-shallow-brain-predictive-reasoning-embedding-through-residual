@@ -1,0 +1,217 @@
+{
+  "model_path": "data/downloads/Qwen3-1.7B",
+  "device": "cuda",
+  "seed": 21,
+  "limit_per_task": 32,
+  "residual_corpus_size": 256,
+  "epsilon": 0.02,
+  "layers": {
+    "lexicon": 0,
+    "syntax": 8,
+    "meaning": 20,
+    "reasoning": 17
+  },
+  "probe_curves": {
+    "syntax": [
+      0.5,
+      0.46875,
+      0.53125,
+      0.75,
+      0.8125,
+      0.875,
+      0.90625,
+      0.9375,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.9375,
+      0.96875,
+      0.96875,
+      0.90625,
+      0.90625,
+      0.90625,
+      0.96875,
+      0.90625,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875,
+      0.96875
+    ],
+    "meaning": [
+      0.5,
+      0.3125,
+      0.25,
+      0.3125,
+      0.3125,
+      0.34375,
+      0.375,
+      0.375,
+      0.40625,
+      0.46875,
+      0.53125,
+      0.5625,
+      0.5,
+      0.625,
+      0.59375,
+      0.59375,
+      0.59375,
+      0.625,
+      0.65625,
+      0.6875,
+      0.75,
+      0.71875,
+      0.6875,
+      0.625,
+      0.65625,
+      0.6875,
+      0.6875,
+      0.625,
+      0.625
+    ],
+    "reasoning": [
+      0.5,
+      0.34375,
+      0.21875,
+      0.375,
+      0.4375,
+      0.4375,
+      0.40625,
+      0.34375,
+      0.28125,
+      0.28125,
+      0.34375,
+      0.40625,
+      0.5625,
+      0.5,
+      0.5625,
+      0.53125,
+      0.59375,
+      0.625,
+      0.5625,
+      0.53125,
+      0.53125,
+      0.53125,
+      0.5,
+      0.5,
+      0.5625,
+      0.625,
+      0.625,
+      0.625,
+      0.625
+    ]
+  },
+  "ridge_maps": {
+    "lexicon_to_syntax": {
+      "alpha": 0.01
+    },
+    "syntax_to_meaning": {
+      "alpha": 100.0
+    },
+    "meaning_to_reasoning": {
+      "alpha": 1000.0
+    }
+  },
+  "raw_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 0.016740115359425545,
+      "meaning": 0.020667487755417824,
+      "reasoning": 0.013457603752613068
+    },
+    "syntax": {
+      "lexicon": 0.016740115359425545,
+      "syntax": 1.0,
+      "meaning": 0.5084039568901062,
+      "reasoning": 0.6718946695327759
+    },
+    "meaning": {
+      "lexicon": 0.020667487755417824,
+      "syntax": 0.5084039568901062,
+      "meaning": 1.0,
+      "reasoning": 0.7513954639434814
+    },
+    "reasoning": {
+      "lexicon": 0.013457603752613068,
+      "syntax": 0.6718946695327759,
+      "meaning": 0.7513954639434814,
+      "reasoning": 1.0
+    }
+  },
+  "residual_cosine": {
+    "lexicon": {
+      "lexicon": 1.0,
+      "syntax": 0.01353618305972963,
+      "meaning": 0.01950351989591317,
+      "reasoning": 0.01654402600854383
+    },
+    "syntax": {
+      "lexicon": 0.01353618305972963,
+      "syntax": 1.0,
+      "meaning": 0.05442674970400632,
+      "reasoning": 0.07786987391485128
+    },
+    "meaning": {
+      "lexicon": 0.01950351989591317,
+      "syntax": 0.05442674970400632,
+      "meaning": 1.0,
+      "reasoning": 0.31225276356028153
+    },
+    "reasoning": {
+      "lexicon": 0.01654402600854383,
+      "syntax": 0.07786987391485128,
+      "meaning": 0.31225276356028153,
+      "reasoning": 1.0
+    }
+  },
+  "raw_offdiag_mean_abs_cosine": 0.33042654953897,
+  "raw_offdiag_max_abs_cosine": 0.7513954639434814,
+  "residual_offdiag_mean_abs_cosine": 0.08235551935722098,
+  "residual_offdiag_max_abs_cosine": 0.31225276356028153,
+  "feature_probe": {
+    "syntax": {
+      "syntax": 0.96875,
+      "meaning": 0.4375,
+      "reasoning": 0.03125
+    },
+    "meaning": {
+      "syntax": 0.40625,
+      "meaning": 0.75,
+      "reasoning": 0.40625
+    },
+    "reasoning": {
+      "syntax": 0.28125,
+      "meaning": 0.53125,
+      "reasoning": 0.5
+    }
+  },
+  "task_sources": {
+    "syntax": [
+      "BLiMP:anaphor_number_agreement",
+      "BLiMP:determiner_noun_agreement_1",
+      "BLiMP:irregular_plural_subject_verb_agreement_1",
+      "BLiMP:regular_plural_subject_verb_agreement_1"
+    ],
+    "meaning": [
+      "COMPS:base:co-occurrence",
+      "COMPS:base:overlap",
+      "COMPS:base:random",
+      "COMPS:base:taxonomic"
+    ],
+    "reasoning": [
+      "COMPS:wugs_dist_isa:co-occurrence:before",
+      "COMPS:wugs_dist_isa:co-occurrence:in-between",
+      "COMPS:wugs_dist_isa:overlap:before",
+      "COMPS:wugs_dist_isa:overlap:in-between",
+      "COMPS:wugs_dist_isa:random:before",
+      "COMPS:wugs_dist_isa:random:in-between",
+      "COMPS:wugs_dist_isa:taxonomic:before",
+      "COMPS:wugs_dist_isa:taxonomic:in-between"
+    ]
+  }
+}

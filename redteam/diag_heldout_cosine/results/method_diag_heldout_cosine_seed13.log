@@ -1,0 +1,31 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:38,  3.14it/s]Loading weights:  10%|█         | 32/311 [00:00<00:02, 96.63it/s]Loading weights:  20%|█▉        | 61/311 [00:00<00:01, 153.08it/s]Loading weights:  30%|██▉       | 93/311 [00:00<00:01, 199.54it/s]Loading weights:  40%|████      | 125/311 [00:00<00:00, 231.17it/s]Loading weights:  49%|████▉     | 153/311 [00:00<00:00, 243.09it/s]Loading weights:  59%|█████▊    | 182/311 [00:00<00:00, 251.67it/s]Loading weights:  69%|██████▉   | 214/311 [00:01<00:00, 266.97it/s]Loading weights:  79%|███████▉  | 246/311 [00:01<00:00, 277.46it/s]Loading weights:  88%|████████▊ | 275/311 [00:01<00:00, 275.32it/s]Loading weights:  98%|█████████▊| 304/311 [00:01<00:00, 273.92it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 224.32it/s]
+{
+  "variant": "heldout",
+  "seed": 13,
+  "layers": {
+    "lexicon": 0,
+    "syntax": 5,
+    "meaning": 13,
+    "reasoning": 15
+  },
+  "residual_offdiag_mean_abs_cosine": 0.07816063816842526,
+  "residual_offdiag_max_abs_cosine": 0.3530587538303046,
+  "feature_probe": {
+    "syntax": {
+      "syntax": 0.9609375,
+      "meaning": 0.8515625,
+      "reasoning": 0.8125
+    },
+    "meaning": {
+      "syntax": 0.640625,
+      "meaning": 0.6796875,
+      "reasoning": 0.6171875
+    },
+    "reasoning": {
+      "syntax": 0.5546875,
+      "meaning": 0.5546875,
+      "reasoning": 0.65625
+    }
+  }
+}
