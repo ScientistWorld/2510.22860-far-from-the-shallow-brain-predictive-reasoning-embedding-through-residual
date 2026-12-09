@@ -155,22 +155,45 @@ def pairs_to_sentences(pairs: list[MinimalPair]):
     return sentences, np.asarray(groups)
 
 
-def fit_logistic(x: torch.Tensor, y: torch.Tensor, c: float = 1.0, iters: int = 100):
-    """L2 logistic regression (sklearn-style C) with an unpenalised intercept."""
+def fit_logistic(x: torch.Tensor, y: torch.Tensor, c: float = 1.0, iters: int = 50):
+    """L2-penalised logistic regression with an unpenalised intercept, solved exactly.
 
-    w = torch.zeros(x.shape[1], device=x.device, dtype=x.dtype, requires_grad=True)
-    b = torch.zeros(1, device=x.device, dtype=x.dtype, requires_grad=True)
-    sign = 2.0 * y - 1.0
-    opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=iters, history_size=20, line_search_fn="strong_wolfe")
+    Minimises C * sum_i log(1 + exp(-s_i (x_i.w + b))) + ||w||^2 / 2 (sklearn's
+    LogisticRegression objective) by damped Newton steps in float64.
+    """
 
-    def closure():
-        opt.zero_grad()
-        loss = c * torch.nn.functional.softplus(-sign * (x @ w + b)).sum() + 0.5 * (w * w).sum()
-        loss.backward()
-        return loss
+    x = x.double()
+    y = y.double()
+    n, d = x.shape
+    xa = torch.cat([x, torch.ones(n, 1, dtype=x.dtype, device=x.device)], dim=1)
+    reg = torch.ones(d + 1, dtype=x.dtype, device=x.device)
+    reg[-1] = 0.0
+    theta = torch.zeros(d + 1, dtype=x.dtype, device=x.device)
 
-    opt.step(closure)
-    return w.detach(), b.detach()
+    def objective(t):
+        z = xa @ t
+        return float(c * (torch.nn.functional.softplus(z) - y * z).sum() + 0.5 * (reg * t * t).sum())
+
+    f = objective(theta)
+    for _ in range(iters):
+        p = torch.sigmoid(xa @ theta)
+        g = c * (xa.T @ (p - y)) + reg * theta
+        h = (xa.T * (c * p * (1.0 - p))) @ xa
+        h.diagonal().add_(reg + 1e-10)
+        chol, info = torch.linalg.cholesky_ex(h)
+        step = torch.cholesky_solve(g[:, None], chol)[:, 0] if int(info) == 0 else torch.linalg.lstsq(h, g[:, None]).solution[:, 0]
+        decrement = float(g @ step)
+        if decrement < 1e-10 * (1.0 + abs(f)):
+            break
+        t = 1.0
+        while True:
+            cand = theta - t * step
+            fc = objective(cand)
+            if fc <= f - 1e-4 * t * decrement or t < 1e-8:
+                break
+            t *= 0.5
+        theta, f = cand, fc
+    return theta[:-1].float(), theta[-1:].float()
 
 
 def probe_accuracy(states: np.ndarray, groups: np.ndarray, n_splits: int = 4) -> float:

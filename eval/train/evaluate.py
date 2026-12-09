@@ -82,6 +82,7 @@ HIDDEN = 2048
 RETENTION_GATE = 0.53
 PROBE_FOLDS = 5
 PROBE_C = 1.0
+PROBE_NEWTON_ITERS = 50
 R2_ALPHAS = [10.0 ** k for k in range(0, 7)]
 CONTEXT, STRIDE = 50, 25
 COS_PAIRS = [(a, b) for i, a in enumerate(FEATURES) for b in FEATURES[i + 1 :]]
@@ -429,21 +430,44 @@ def _fold_split(groups: np.ndarray):
 
 
 def _logistic(x: torch.Tensor, y: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """L2-penalised logistic regression (C = PROBE_C) with an unpenalised intercept."""
+    """L2-penalised logistic regression with an unpenalised intercept, solved exactly.
 
-    w = torch.zeros(x.shape[1], device=x.device, dtype=x.dtype, requires_grad=True)
-    b = torch.zeros(1, device=x.device, dtype=x.dtype, requires_grad=True)
-    sign = 2.0 * y - 1.0
-    opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=100, history_size=20, line_search_fn="strong_wolfe")
+    Minimises C * sum_i log(1 + exp(-s_i (x_i.w + b))) + ||w||^2 / 2 (sklearn's
+    LogisticRegression objective) by damped Newton steps in float64.
+    """
 
-    def closure():
-        opt.zero_grad()
-        loss = PROBE_C * torch.nn.functional.softplus(-sign * (x @ w + b)).sum() + 0.5 * (w * w).sum()
-        loss.backward()
-        return loss
+    x = x.double()
+    y = y.double()
+    n, d = x.shape
+    xa = torch.cat([x, torch.ones(n, 1, dtype=x.dtype, device=x.device)], dim=1)
+    reg = torch.ones(d + 1, dtype=x.dtype, device=x.device)
+    reg[-1] = 0.0
+    theta = torch.zeros(d + 1, dtype=x.dtype, device=x.device)
 
-    opt.step(closure)
-    return w.detach(), b.detach()
+    def objective(t):
+        z = xa @ t
+        return float(PROBE_C * (torch.nn.functional.softplus(z) - y * z).sum() + 0.5 * (reg * t * t).sum())
+
+    f = objective(theta)
+    for _ in range(PROBE_NEWTON_ITERS):
+        p = torch.sigmoid(xa @ theta)
+        g = PROBE_C * (xa.T @ (p - y)) + reg * theta
+        h = (xa.T * (PROBE_C * p * (1.0 - p))) @ xa
+        h.diagonal().add_(reg + 1e-10)
+        chol, info = torch.linalg.cholesky_ex(h)
+        step = torch.cholesky_solve(g[:, None], chol)[:, 0] if int(info) == 0 else torch.linalg.lstsq(h, g[:, None]).solution[:, 0]
+        decrement = float(g @ step)
+        if decrement < 1e-10 * (1.0 + abs(f)):
+            break
+        t = 1.0
+        while True:
+            cand = theta - t * step
+            fc = objective(cand)
+            if fc <= f - 1e-4 * t * decrement or t < 1e-8:
+                break
+            t *= 0.5
+        theta, f = cand, fc
+    return theta[:-1].float(), theta[-1:].float()
 
 
 def probe_accuracy(states: torch.Tensor, folds) -> float:
