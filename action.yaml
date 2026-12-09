@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test (AUDIT_MODE=smoke, tiny sizes) of the hardened method, both evaluators, shortcut generators and audit pipeline before the full audit job."
+notes: "Full hardening audit (AUDIT_MODE=full), rerun with ordered anchor selection: 5 reference seeds, better/weaker variants x3 seeds, raw baseline, shortcuts, failure cases, 18-triple layer brute force; train+hidden-test evaluation; final reference-only scores via the no-argument scripts."
