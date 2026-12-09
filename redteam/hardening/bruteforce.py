@@ -25,7 +25,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT))
 
-SYN, MEAN, REAS = [4, 6], [11, 14, 17], [19, 22, 25]
+# 27 triples around the reference's probe-selected layers (8/13/16 on most seeds).
+SYN, MEAN, REAS = [6, 8, 10], [12, 14, 16], [17, 19, 22]
 
 
 def fit(args) -> None:

@@ -1,23 +1,44 @@
 {
-  "_note": "Scaled reproduction of He et al. 2025 (arXiv 2510.22860) on Qwen3-1.7B instead of Qwen2.5-14B. Every scored number is recomputed by the evaluator from the frozen model on held-out inputs (held-out BLiMP paradigms, held-out COMPS properties with unseen nonce words, and the Podcast-ECoG transcript plus held-out This American Life episodes). The paper's own numbers are kept unchanged under the '_paper_reported' keys; they come from a different model and setup and are not results this gym must match. The 'results' entries for residual_disentanglement are this gym's reference runs (mean of 5 seeds on the hidden test), recorded because the schema needs a value for each primary metric.",
+  "_note": "Scaled reproduction of He et al. 2025 (arXiv 2510.22860) on Qwen3-1.7B instead of Qwen2.5-14B. Every scored number is recomputed by the evaluator from the frozen model on held-out inputs (held-out BLiMP paradigms, held-out COMPS properties with unseen nonce words, and the Podcast-ECoG transcript plus held-out This American Life episodes). The paper's own numbers are kept unchanged under the '_paper_reported' keys; they come from a different model and setup and are not results this gym must match. The 'results' entries for residual_disentanglement are this gym's reference runs (mean of 5 seeds, 13/21/34/55/89, on the hidden test), recorded because the schema needs a value for each primary metric.",
   "_paper_reported": {
     "model": "Qwen2.5-14B (48 layers, d=5120)",
-    "saturation_layers_qwen2.5_14b": {"syntax": 6, "meaning": 20, "reasoning": 30},
-    "saturation_layers_qwen3_1.7b_table1": {"syntax": 9, "meaning": 16, "reasoning": 19},
+    "saturation_layers_qwen2.5_14b": {
+      "syntax": 6,
+      "meaning": 20,
+      "reasoning": 30
+    },
+    "saturation_layers_qwen3_1.7b_table1": {
+      "syntax": 9,
+      "meaning": 16,
+      "reasoning": 19
+    },
     "residual_offdiag_abs_cosine_all_pairs_at_most": 0.045,
     "hidden_state_meaning_reasoning_abs_cosine": 0.751,
-    "residual_probe_offdiag_drops_percent": {"syntax_task_on_meaning_residual": 33.8, "syntax_task_on_reasoning_residual": 36.8, "meaning_task_on_reasoning_residual": 19.4},
+    "residual_probe_offdiag_drops_percent": {
+      "syntax_task_on_meaning_residual": 33.8,
+      "syntax_task_on_reasoning_residual": 36.8,
+      "meaning_task_on_reasoning_residual": 19.4
+    },
     "bow_accuracy_on_comps_base": 0.665,
-    "syntax_and_reasoning_residual_accuracy_on_comps_base": {"syntax_residual": 0.589, "reasoning_residual": 0.605},
+    "syntax_and_reasoning_residual_accuracy_on_comps_base": {
+      "syntax_residual": 0.589,
+      "reasoning_residual": 0.605
+    },
     "ridge_corpus": "16 This American Life episodes, about 160k tokens, 4-fold CV",
     "context_tokens": 50
   },
   "experiments": {
     "residual_probe_specificity": {
-      "description": "Paper Sec. 4.3 / Fig. 2b / App. D. Logistic probes are trained by the evaluator (grouped 5-fold CV) on each submitted feature for held-out syntax, meaning and reasoning minimal pairs. Each feature should keep its own task's information while lower-level tasks drop to chance on higher-level features.",
+      "description": "Paper Sec. 2.3 / 4.3 / Fig. 2b / App. D. The evaluator builds each submitted feature for held-out syntax, meaning and reasoning minimal pairs and trains per-sentence logistic probes (one final-token feature per sentence, labelled acceptable / unacceptable; L2 with C = 1 and an intercept; grouped 5-fold CV that keeps the two sentences of a pair, and every pair of a COMPS property, in one fold). Each feature should keep its own task's information while lower-level tasks fall toward chance on higher-level features.",
       "weight": 0.5,
       "primary_metric": "specificity_gap",
-      "_paper_reported": {"residual_probe_offdiag_drops_percent": {"syntax_task_on_meaning_residual": 33.8, "syntax_task_on_reasoning_residual": 36.8, "meaning_task_on_reasoning_residual": 19.4}},
+      "_paper_reported": {
+        "residual_probe_offdiag_drops_percent": {
+          "syntax_task_on_meaning_residual": 33.8,
+          "syntax_task_on_reasoning_residual": 36.8,
+          "meaning_task_on_reasoning_residual": 19.4
+        }
+      },
       "metrics": {
         "specificity_gap": {
           "higher_is_better": true,
@@ -27,7 +48,7 @@
         "matching_probe_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean accuracy of each task on its own feature (syntax/syntax, meaning/meaning, reasoning/reasoning). The constraint the paper claims to keep: residuals retain their feature's information. Any task below 0.55 fails the run."
+          "description": "Mean accuracy of each task on its own feature (syntax/syntax, meaning/meaning, reasoning/reasoning). The constraint the paper claims to keep: residuals retain their feature's information. Any task below 0.53 (chance + 3 binomial standard errors for 2,400 sentences) fails the run."
         },
         "reasoning_probe_accuracy": {
           "higher_is_better": true,
@@ -43,10 +64,10 @@
       "results": {
         "residual_disentanglement": {
           "type": "proposed",
-          "specificity_gap": 0.0,
-          "matching_probe_accuracy": 0.0,
-          "reasoning_probe_accuracy": 0.0,
-          "lower_task_leakage": 0.0
+          "specificity_gap": 0.017333,
+          "matching_probe_accuracy": 0.694861,
+          "reasoning_probe_accuracy": 0.595833,
+          "lower_task_leakage": 0.277667
         }
       }
     },
@@ -54,7 +75,11 @@
       "description": "Paper Sec. 4.1-4.2 / Fig. 2a. On held-out natural podcast text (token level, 50-token context), each feature should carry little that is linearly predictable from the shallower features (sample-axis orthogonality, Sec. 4.1) and the four features should be near-orthogonal token by token (Sec. 4.2).",
       "weight": 0.5,
       "primary_metric": "lower_feature_r2",
-      "_paper_reported": {"residual_offdiag_abs_cosine_all_pairs_at_most": 0.045, "hidden_state_meaning_reasoning_abs_cosine": 0.751, "note": "Qwen2.5-14B on the podcast transcript, uncentered; not on this gym's scale."},
+      "_paper_reported": {
+        "residual_offdiag_abs_cosine_all_pairs_at_most": 0.045,
+        "hidden_state_meaning_reasoning_abs_cosine": 0.751,
+        "note": "Qwen2.5-14B on the podcast transcript, uncentered; not on this gym's scale."
+      },
       "metrics": {
         "lower_feature_r2": {
           "higher_is_better": false,
@@ -80,10 +105,10 @@
       "results": {
         "residual_disentanglement": {
           "type": "proposed",
-          "lower_feature_r2": 0.0,
-          "reasoning_lower_r2": 0.0,
-          "offdiag_mean_abs_cosine": 0.0,
-          "offdiag_max_abs_cosine": 0.0
+          "lower_feature_r2": 0.012828,
+          "reasoning_lower_r2": 0.019814,
+          "offdiag_mean_abs_cosine": 0.030288,
+          "offdiag_max_abs_cosine": 0.049267
         }
       }
     }

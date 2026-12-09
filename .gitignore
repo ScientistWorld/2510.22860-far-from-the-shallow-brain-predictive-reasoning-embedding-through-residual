@@ -237,3 +237,4 @@ eval/test/cache/
 checkpoints_audit/
 tmp/bf_candidates/
 redteam/hardening/results*/.done_*
+eval/test/downloads/

@@ -1,13 +1,23 @@
 # Experiment Overview
 
-## scaled_qwen_layer_hierarchy
-
-Tests whether a system can identify a depth-ordered progression of linguistic and inferential information in a Qwen-family language model. The purpose is to verify that deeper reasoning-related information is localized later than syntax and meaning under the same probing setup.
+Both experiments score the same submission: four feature spaces (lexicon, syntax, meaning, reasoning) derived from a frozen Qwen3-1.7B. The evaluator rebuilds them on inputs that methods never see. Every number is computed by the evaluator. A run that breaks the submission contract, or keeps too little of its own information, gets the worst value of every metric.
 
 ## residual_orthogonality
 
-Tests whether the submitted feature spaces are separated from one another instead of all reflecting the same entangled hidden-state signal. This is the main constraint target: a system should not improve by keeping high overlap among features.
+Do the features stop repeating shallower information?
+
+The test uses held-out natural running speech (an ECoG podcast transcript and unseen episodes of a radio programme). It measures:
+- how much of each feature can still be predicted linearly from the shallower layers it is meant to exclude;
+- how much the four features overlap token by token.
+
+Raw hidden states score very badly here. A method cannot do well by injecting shallow content, which lowers overlap but raises predictability.
 
 ## residual_probe_specificity
 
-Tests whether submitted feature representations retain task-relevant information. A useful representation set should make each feature more predictive for its matching diagnostic task than for unrelated tasks.
+Does each feature keep the information it is named for, and lose the lower-level information it is meant to exclude?
+
+Probes are trained per sentence on held-out minimal pairs: unseen grammar paradigms, unseen concept properties, and unseen nonce words. It asks two things:
+- **Keeping:** each feature should support its own contrast. This is the constraint side, and a minimum accuracy is required.
+- **Losing:** lower-level contrasts should be harder to decode from higher-level features. This is the benefit side.
+
+Making the orthogonality metrics look good by erasing information fails here.

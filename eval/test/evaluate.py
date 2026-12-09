@@ -44,7 +44,8 @@ CACHE = HERE / "cache"
 SLICE = "test"
 DEFAULT_CHECKPOINTS = ROOT / "checkpoints"
 MODEL_DIR = ROOT / "data" / "downloads" / "Qwen3-1.7B"
-TAL_FILE = ROOT / "data" / "downloads" / "tal" / "episodes.jsonl"
+# Held-out transcripts (not in the visible data); written by scripts/download.sh.
+TAL_FILE = ROOT / "eval" / "test" / "downloads" / "tal_heldout.jsonl"
 
 MODEL_SHA256 = {
     "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
@@ -147,7 +148,7 @@ def load_documents() -> list[str]:
     wanted = {e["sha256"]: None for e in manifest["tal_secret_episodes"]}
     if TAL_FILE.exists():
         for row in _read_jsonl(TAL_FILE):
-            digest = hashlib.sha256(row["text"].encode("utf-8")).hexdigest()
+            digest = hashlib.sha256(row["text"].encode("utf-8")).hexdigest()  # never trust the stored hash
             if digest in wanted:
                 wanted[digest] = row["text"]
     missing = [k for k, v in wanted.items() if v is None]

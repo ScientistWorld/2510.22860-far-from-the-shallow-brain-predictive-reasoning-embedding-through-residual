@@ -8,7 +8,8 @@
 # Estimated total download size: about 4.3 GB (model 4.1 GB, BLiMP 0.2 GB,
 # COMPS 0.03 GB, This American Life transcripts 0.03 GB).
 #
-# Everything lands in data/downloads/ (gitignored). Items reserved for the
+# Everything lands in data/downloads/ (gitignored), except three held-out
+# transcripts that go to eval/test/downloads/ (gitignored). Items reserved for the
 # hidden test are removed from the visible copies here: the hidden test keeps
 # its own inputs under eval/test/.
 
@@ -137,6 +138,48 @@ os.replace(out + ".partial", out)
 print("TAL episodes kept:", kept, "of", len(rows))
 PY
 fi
+
+# Held-out episodes of the hidden test text (identified by content hash) are
+# moved out of the visible file into eval/test/downloads/, which only the
+# hidden-test evaluator reads. Idempotent; also repairs older layouts.
+python3 - "$DL/tal/episodes.jsonl" eval/test/downloads/tal_heldout.jsonl <<'PY'
+import hashlib, json, os, sys
+visible, heldout = sys.argv[1], sys.argv[2]
+HELDOUT = [
+    "c507a8b98c74d46042a418e577eb9d3c6d44dadcc9187bf25444adf82f54acf4",
+    "6ffc5a7a9ba35bfdfbf9dfcd3098f199fdea5692e76eed502fcca9962ae15873",
+    "123dd1e608c5cc30981f1e44af00ebd6092595b021cb778fa6ba0ed347a92180",
+]
+keep, found = [], {}
+with open(visible) as fin:
+    for line in fin:
+        row = json.loads(line)
+        digest = hashlib.sha256(row["text"].encode("utf-8")).hexdigest()
+        if digest in HELDOUT:
+            found[digest] = row
+        else:
+            keep.append(line)
+if found:
+    os.makedirs(os.path.dirname(heldout), exist_ok=True)
+    previous = {}
+    if os.path.exists(heldout):
+        with open(heldout) as fin:
+            previous = {json.loads(l)["sha256"]: json.loads(l) for l in fin}
+    for digest, row in found.items():
+        previous[digest] = {"sha256": digest, "text": row["text"]}
+    with open(heldout + ".partial", "w") as fout:
+        for digest in HELDOUT:
+            if digest in previous:
+                fout.write(json.dumps(previous[digest]) + "\n")
+    os.replace(heldout + ".partial", heldout)
+    with open(visible + ".partial", "w") as fout:
+        fout.writelines(keep)
+    os.replace(visible + ".partial", visible)
+n_held = sum(1 for _ in open(heldout)) if os.path.exists(heldout) else 0
+print(f"TAL: {len(keep)} visible episodes; {n_held} of {len(HELDOUT)} held-out episodes in {heldout}")
+if n_held != len(HELDOUT):
+    sys.exit("held-out episodes missing: delete the TAL file and rerun scripts/download.sh")
+PY
 
 # Older layouts kept full clones that still contained hidden-test items.
 rm -rf "$DL/blimp" "$DL/comps"
