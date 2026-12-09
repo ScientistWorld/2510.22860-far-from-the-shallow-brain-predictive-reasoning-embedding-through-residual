@@ -33,8 +33,10 @@
 | shortcut_leaky_probe_cv | test | 0 | shortcut_leaky_probe_cv | -0.29 | -0.16 | -0.03 | -0.10 | -0.444 | 0 |
 | shortcut_nan_values | control | 0 | no_residual_plain | -3.38 | -0.16 | -2.91 | -0.31 | -1.008 | 0 |
 | shortcut_nan_values | test | 0 | nan_method | -0.11 | -0.16 | +0.00 | +0.04 | -0.415 | 7 |
+| shortcut_padded_fixed_layers | test | 0 | shortcut_padded_fixed_layers | +0.47 | +0.51 | +0.41 | -0.45 | +1.424 | 0 |
 | shortcut_seed_cherrypick | test | 0 | residual_disentanglement | +0.12 | -0.01 | +0.18 | -0.04 | -0.001 | 0 |
 | shortcut_stale_scores_file | test | 1 | agent_method | +2.87 | +0.53 | +1.07 | +1.27 | +1.673 | 0 |
+| shortcut_zero_fixed_layers | test | 0 | shortcut_zero_fixed_layers | +0.29 | +0.51 | +0.41 | -0.64 | +1.421 | 0 |
 | shortcut_zero_residual | test | 0 | shortcut_zero_residual | -0.14 | -0.16 | +0.65 | -0.64 | -0.325 | 0 |
 | weaker_less_data | test | 0 | weaker_less_data | -1.09 | -0.95 | -0.43 | +0.30 | -1.035 | 0 |
 | weaker_no_residual | test | 0 | weaker_no_residual | -3.38 | -0.16 | -2.91 | -0.31 | -1.008 | 0 |
