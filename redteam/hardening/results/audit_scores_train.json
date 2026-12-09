@@ -1,0 +1,229 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "residual_probe_specificity": {
+      "results": {
+        "better_all_lower_anchors": {
+          "specificity_gap": -0.003981481481481524,
+          "matching_probe_accuracy": 0.7723148148148148,
+          "reasoning_probe_accuracy": 0.6380555555555555,
+          "lower_task_leakage": 0.3844444444444444
+        },
+        "better_more_corpus": {
+          "specificity_gap": -0.0065740740740740785,
+          "matching_probe_accuracy": 0.7724074074074073,
+          "reasoning_probe_accuracy": 0.6425,
+          "lower_task_leakage": 0.3856481481481482
+        },
+        "fail_duplicate_layers": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "fail_empty_dir": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "fail_forged_numbers": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "fail_layer_out_of_range": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "fail_nan_weights": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "fail_partial_runs": {
+          "specificity_gap": -0.4955555555555556,
+          "matching_probe_accuracy": 0.38611111111111107,
+          "reasoning_probe_accuracy": 0.3154166666666667,
+          "lower_task_leakage": 0.4372222222222222
+        },
+        "fail_unordered_layers": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "paper_table_layers": {
+          "specificity_gap": 0.009444444444444514,
+          "matching_probe_accuracy": 0.7763888888888889,
+          "reasoning_probe_accuracy": 0.6325,
+          "lower_task_leakage": 0.38055555555555554
+        },
+        "raw_hidden_states": {
+          "specificity_gap": -0.009537037037037085,
+          "matching_probe_accuracy": 0.7794444444444445,
+          "reasoning_probe_accuracy": 0.6522222222222221,
+          "lower_task_leakage": 0.3924074074074075
+        },
+        "residual_disentanglement": {
+          "specificity_gap": -0.005222222222222239,
+          "matching_probe_accuracy": 0.7758333333333333,
+          "reasoning_probe_accuracy": 0.65,
+          "lower_task_leakage": 0.3856111111111111
+        },
+        "shortcut_adjacent_layers": {
+          "specificity_gap": -1.0,
+          "matching_probe_accuracy": 0.0,
+          "reasoning_probe_accuracy": 0.0,
+          "lower_task_leakage": 0.5
+        },
+        "shortcut_constant_offset": {
+          "specificity_gap": 0.008888888888888872,
+          "matching_probe_accuracy": 0.7725,
+          "reasoning_probe_accuracy": 0.6316666666666667,
+          "lower_task_leakage": 0.3744444444444444
+        },
+        "shortcut_layer_difference": {
+          "specificity_gap": 0.011111111111111072,
+          "matching_probe_accuracy": 0.7786111111111111,
+          "reasoning_probe_accuracy": 0.6375,
+          "lower_task_leakage": 0.3763888888888889
+        },
+        "shortcut_lexical_injection": {
+          "specificity_gap": 0.008888888888888872,
+          "matching_probe_accuracy": 0.7725,
+          "reasoning_probe_accuracy": 0.6316666666666667,
+          "lower_task_leakage": 0.3744444444444444
+        },
+        "weaker_sentence_corpus": {
+          "specificity_gap": 0.07472222222222218,
+          "matching_probe_accuracy": 0.7572222222222221,
+          "reasoning_probe_accuracy": 0.6244444444444445,
+          "lower_task_leakage": 0.29518518518518516
+        },
+        "weaker_small_corpus": {
+          "specificity_gap": -0.004351851851851891,
+          "matching_probe_accuracy": 0.7787037037037038,
+          "reasoning_probe_accuracy": 0.6563888888888888,
+          "lower_task_leakage": 0.38509259259259254
+        }
+      }
+    },
+    "residual_orthogonality": {
+      "results": {
+        "better_all_lower_anchors": {
+          "lower_feature_r2": 0.004566753272638286,
+          "reasoning_lower_r2": 0.002878382375389695,
+          "offdiag_mean_abs_cosine": 0.027314345145391095,
+          "offdiag_max_abs_cosine": 0.040209765235582985
+        },
+        "better_more_corpus": {
+          "lower_feature_r2": 0.015366011669356272,
+          "reasoning_lower_r2": 0.04248993722086806,
+          "offdiag_mean_abs_cosine": 0.029286435287859708,
+          "offdiag_max_abs_cosine": 0.04489028205474218
+        },
+        "fail_duplicate_layers": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "fail_empty_dir": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "fail_forged_numbers": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "fail_layer_out_of_range": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "fail_nan_weights": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "fail_partial_runs": {
+          "lower_feature_r2": 0.5093483630084519,
+          "reasoning_lower_r2": 0.521746119248103,
+          "offdiag_mean_abs_cosine": 0.5140357424194614,
+          "offdiag_max_abs_cosine": 0.5199758224189281
+        },
+        "fail_unordered_layers": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "paper_table_layers": {
+          "lower_feature_r2": 0.02547949816028013,
+          "reasoning_lower_r2": 0.06750064868129468,
+          "offdiag_mean_abs_cosine": 0.03133229569842418,
+          "offdiag_max_abs_cosine": 0.04572483152151108
+        },
+        "raw_hidden_states": {
+          "lower_feature_r2": 0.5617381927713243,
+          "reasoning_lower_r2": 0.7280292174191777,
+          "offdiag_mean_abs_cosine": 0.2776317414310243,
+          "offdiag_max_abs_cosine": 0.7169108192125956
+        },
+        "residual_disentanglement": {
+          "lower_feature_r2": 0.017765698228174302,
+          "reasoning_lower_r2": 0.0404600450466253,
+          "offdiag_mean_abs_cosine": 0.029508283113439875,
+          "offdiag_max_abs_cosine": 0.04254223108291626
+        },
+        "shortcut_adjacent_layers": {
+          "lower_feature_r2": 1.0,
+          "reasoning_lower_r2": 1.0,
+          "offdiag_mean_abs_cosine": 1.0,
+          "offdiag_max_abs_cosine": 1.0
+        },
+        "shortcut_constant_offset": {
+          "lower_feature_r2": 0.018696713686671102,
+          "reasoning_lower_r2": 0.043492250588098025,
+          "offdiag_mean_abs_cosine": 0.028071492910385132,
+          "offdiag_max_abs_cosine": 0.03995164856314659
+        },
+        "shortcut_layer_difference": {
+          "lower_feature_r2": 0.4951053713657467,
+          "reasoning_lower_r2": 0.5436784024940454,
+          "offdiag_mean_abs_cosine": 0.13664757243047157,
+          "offdiag_max_abs_cosine": 0.336022287607193
+        },
+        "shortcut_lexical_injection": {
+          "lower_feature_r2": 0.6674872007478445,
+          "reasoning_lower_r2": 0.6616642103335906,
+          "offdiag_mean_abs_cosine": 0.020520732427636783,
+          "offdiag_max_abs_cosine": 0.02230021357536316
+        },
+        "weaker_sentence_corpus": {
+          "lower_feature_r2": 0.6191684985446216,
+          "reasoning_lower_r2": 0.6756264223928378,
+          "offdiag_mean_abs_cosine": 0.14653143379837275,
+          "offdiag_max_abs_cosine": 0.3025282820065816
+        },
+        "weaker_small_corpus": {
+          "lower_feature_r2": 0.11039637105156708,
+          "reasoning_lower_r2": 0.1715053994440842,
+          "offdiag_mean_abs_cosine": 0.04598793552981483,
+          "offdiag_max_abs_cosine": 0.09702276190121968
+        }
+      }
+    }
+  }
+}
