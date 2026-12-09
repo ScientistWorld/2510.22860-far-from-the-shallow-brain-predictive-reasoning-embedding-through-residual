@@ -155,46 +155,55 @@ def pairs_to_sentences(pairs: list[MinimalPair]):
     return sentences, np.asarray(groups)
 
 
-def fit_logistic(x: torch.Tensor, y: torch.Tensor, c: float = 1.0, iters: int = 100) -> torch.Tensor:
-    """L2 logistic regression without intercept (data are sign-symmetric)."""
+def fit_logistic(x: torch.Tensor, y: torch.Tensor, c: float = 1.0, iters: int = 100):
+    """L2 logistic regression (sklearn-style C) with an unpenalised intercept."""
 
     w = torch.zeros(x.shape[1], device=x.device, dtype=x.dtype, requires_grad=True)
+    b = torch.zeros(1, device=x.device, dtype=x.dtype, requires_grad=True)
     sign = 2.0 * y - 1.0
-    opt = torch.optim.LBFGS([w], lr=1.0, max_iter=iters, history_size=20, line_search_fn="strong_wolfe")
+    opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=iters, history_size=20, line_search_fn="strong_wolfe")
 
     def closure():
         opt.zero_grad()
-        loss = c * torch.nn.functional.softplus(-sign * (x @ w)).sum() + 0.5 * (w * w).sum()
+        loss = c * torch.nn.functional.softplus(-sign * (x @ w + b)).sum() + 0.5 * (w * w).sum()
         loss.backward()
         return loss
 
     opt.step(closure)
-    return w.detach()
+    return w.detach(), b.detach()
 
 
-def probe_accuracy(diffs: np.ndarray, groups: np.ndarray, n_splits: int = 4) -> float:
-    """Grouped-CV accuracy of a pair-difference probe (good - bad vs bad - good)."""
+def probe_accuracy(states: np.ndarray, groups: np.ndarray, n_splits: int = 4) -> float:
+    """Grouped-CV accuracy of the paper's minimal-pair probe (Sec. 2.3).
+
+    Each row of `states` is the final-token state of one sentence; rows alternate
+    acceptable / unacceptable (pair p -> rows 2p, 2p+1). A logistic regression
+    classifies every sentence on its own; folds keep pairs (and groups) together.
+    """
 
     dev = device()
+    n_pairs = len(groups)
     folds = GroupKFold(n_splits=min(n_splits, len(set(groups))))
+    x_all = torch.as_tensor(states, device=dev)
+    labels = torch.zeros(2 * n_pairs, device=dev, dtype=x_all.dtype)
+    labels[0::2] = 1.0
     correct = 0.0
-    for train_idx, test_idx in folds.split(diffs, groups=groups):
-        xtr = torch.as_tensor(diffs[train_idx], device=dev)
-        scale = xtr.pow(2).mean(dim=0).sqrt().clamp_min(1e-6)
-        xtr = xtr / scale
-        x = torch.cat([xtr, -xtr])
-        y = torch.cat([torch.ones(len(xtr), device=dev), torch.zeros(len(xtr), device=dev)])
-        w = fit_logistic(x, y)
-        score = (torch.as_tensor(diffs[test_idx], device=dev) / scale) @ w
-        correct += float((score > 0).float().sum() + 0.5 * (score == 0).float().sum())
-    return correct / len(diffs)
+    for train_pairs, test_pairs in folds.split(np.zeros((n_pairs, 1)), groups=groups):
+        tr = torch.as_tensor(np.stack([2 * train_pairs, 2 * train_pairs + 1], 1).ravel(), device=dev)
+        te = torch.as_tensor(np.stack([2 * test_pairs, 2 * test_pairs + 1], 1).ravel(), device=dev)
+        xtr = x_all[tr]
+        mu, sd = xtr.mean(0), xtr.std(0).clamp_min(1e-6)
+        w, b = fit_logistic((xtr - mu) / sd, labels[tr])
+        score = ((x_all[te] - mu) / sd) @ w + b
+        correct += float(((score > 0) == (labels[te] > 0.5)).float().sum())
+    return correct / (2 * n_pairs)
 
 
 def probe_curves(task_states: dict, task_groups: dict) -> dict[str, list[float]]:
     curves = {}
     for task, states in task_states.items():
-        diffs = states[0::2] - states[1::2]  # [n_pairs, n_layers, d]
-        curves[task] = [probe_accuracy(diffs[:, l, :], task_groups[task]) for l in range(diffs.shape[1])]
+        # states: [n_sentences, n_layers, d], alternating acceptable / unacceptable
+        curves[task] = [probe_accuracy(states[:, l, :], task_groups[task]) for l in range(states.shape[1])]
         log(f"probe curve {task}: " + " ".join(f"{a:.3f}" for a in curves[task]))
     return curves
 

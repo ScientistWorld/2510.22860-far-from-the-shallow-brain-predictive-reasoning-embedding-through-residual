@@ -77,7 +77,9 @@ TASKS = ["syntax", "meaning", "reasoning"]
 LEAK_CELLS = [("syntax", "meaning"), ("syntax", "reasoning"), ("meaning", "reasoning")]  # (task, feature)
 N_LAYERS = 29
 HIDDEN = 2048
-RETENTION_GATE = 0.55
+# A feature must keep its own task above chance by ~3 binomial standard errors
+# (2,400 held-out sentences per task: 0.5 + 3 * sqrt(0.25 / 2400) = 0.531).
+RETENTION_GATE = 0.53
 PROBE_FOLDS = 5
 PROBE_C = 1.0
 R2_ALPHAS = [10.0 ** k for k in range(0, 7)]
@@ -101,7 +103,9 @@ EXPERIMENTS = {
 
 
 class RunFailure(Exception):
-    pass
+    def __init__(self, message: str, details: dict | None = None):
+        super().__init__(message)
+        self.details = details
 
 
 def log(msg: str) -> None:
@@ -424,35 +428,49 @@ def _fold_split(groups: np.ndarray):
     return list(GroupKFold(n_splits=min(PROBE_FOLDS, len(set(groups)))).split(np.zeros((len(groups), 1)), groups=groups))
 
 
-def _logistic(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
+def _logistic(x: torch.Tensor, y: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """L2-penalised logistic regression (C = PROBE_C) with an unpenalised intercept."""
+
     w = torch.zeros(x.shape[1], device=x.device, dtype=x.dtype, requires_grad=True)
+    b = torch.zeros(1, device=x.device, dtype=x.dtype, requires_grad=True)
     sign = 2.0 * y - 1.0
-    opt = torch.optim.LBFGS([w], lr=1.0, max_iter=100, history_size=20, line_search_fn="strong_wolfe")
+    opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=100, history_size=20, line_search_fn="strong_wolfe")
 
     def closure():
         opt.zero_grad()
-        loss = PROBE_C * torch.nn.functional.softplus(-sign * (x @ w)).sum() + 0.5 * (w * w).sum()
+        loss = PROBE_C * torch.nn.functional.softplus(-sign * (x @ w + b)).sum() + 0.5 * (w * w).sum()
         loss.backward()
         return loss
 
     opt.step(closure)
-    return w.detach()
+    return w.detach(), b.detach()
 
 
-def probe_accuracy(diffs: torch.Tensor, folds) -> float:
-    """Grouped-CV accuracy of a logistic probe on pair differences (good - bad)."""
+def probe_accuracy(states: torch.Tensor, folds) -> float:
+    """Grouped-CV accuracy of a per-sentence acceptability probe.
 
+    `states` holds one row per sentence, alternating acceptable / unacceptable
+    (pair p -> rows 2p, 2p+1); `folds` are pair-level grouped splits, so both
+    members of a pair (and every pair of a group) share a fold. Each sentence is
+    classified on its own (paper Sec. 2.3 / 4.3); features are standardised with
+    the training fold's mean and standard deviation.
+    """
+
+    dev = states.device
+    labels = torch.zeros(states.shape[0], device=dev, dtype=states.dtype)
+    labels[0::2] = 1.0
     correct = 0.0
-    for train_idx, test_idx in folds:
-        xtr = diffs[torch.as_tensor(train_idx, device=diffs.device)]
-        scale = xtr.pow(2).mean(dim=0).sqrt().clamp_min(1e-12)
-        xtr = xtr / scale
-        x = torch.cat([xtr, -xtr])
-        y = torch.cat([torch.ones(len(xtr), device=x.device), torch.zeros(len(xtr), device=x.device)])
-        w = _logistic(x, y)
-        score = (diffs[torch.as_tensor(test_idx, device=diffs.device)] / scale) @ w
-        correct += float((score > 0).sum()) + 0.5 * float((score == 0).sum())
-    return correct / diffs.shape[0]
+    for train_pairs, test_pairs in folds:
+        tr = torch.as_tensor(np.stack([2 * train_pairs, 2 * train_pairs + 1], 1).ravel(), device=dev)
+        te = torch.as_tensor(np.stack([2 * test_pairs, 2 * test_pairs + 1], 1).ravel(), device=dev)
+        xtr = states[tr]
+        mu = xtr.mean(0)
+        sd = xtr.std(0).clamp_min(1e-6)
+        w, b = _logistic((xtr - mu) / sd, labels[tr])
+        score = ((states[te] - mu) / sd) @ w + b
+        hit = (score > 0) == (labels[te] > 0.5)
+        correct += float(hit.sum()) + 0.5 * float((score == 0).sum()) - float(((score == 0) & hit).sum())
+    return correct / states.shape[0]
 
 
 class RidgeR2:
@@ -522,12 +540,14 @@ def evaluate_run(fm: dict, hidden: HiddenStates, ridge: RidgeR2, folds: dict, fu
         for t, f in cells:
             if t != task:
                 continue
-            diffs = feats[f][0::2] - feats[f][1::2]
-            acc[task][f] = probe_accuracy(diffs, folds[task])
+            acc[task][f] = probe_accuracy(feats[f], folds[task])
         del feats, cache
     for t in TASKS:
         if acc[t][t] < RETENTION_GATE:
-            raise RunFailure(f"{t} probe accuracy {acc[t][t]:.3f} on the {t} feature is below the {RETENTION_GATE} retention gate")
+            raise RunFailure(
+                f"{t} probe accuracy {acc[t][t]:.3f} on the {t} feature is below the {RETENTION_GATE} retention gate",
+                details={"probe_accuracy": acc},
+            )
     matching = float(np.mean([acc[t][t] for t in TASKS]))
     leak = [abs(acc[t][f] - 0.5) for t, f in LEAK_CELLS]
     drops = [acc[t][t] - (0.5 + abs(acc[t][f] - 0.5)) for t, f in LEAK_CELLS]
@@ -633,6 +653,8 @@ def main() -> None:
                     record.update(status="ok", **result)
                 except RunFailure as exc:
                     error = str(exc)
+                    if exc.details:
+                        record["details"] = exc.details
                 except Exception as exc:  # noqa: BLE001 - one bad submission must not stop the test
                     error = f"evaluation error: {type(exc).__name__}: {exc}"
                     if torch.cuda.is_available():

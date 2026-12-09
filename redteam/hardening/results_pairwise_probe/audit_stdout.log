@@ -1,0 +1,469 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 706dadd1
+[hive] host: node
+[hive] node_id: b38be883ac7dbfa6630341d9bb521c95343702313a266b97a9877133
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-1
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-09 10:21:58 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2510.22860:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2510.22860/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2510.22860/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+Wed Dec  9 10:21:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:CA:00.0 Off |                    0 |
+| N/A   39C    P0             58W /  300W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch 2.12.1+cu130 cuda True transformers 5.12.1 sklearn 1.7.2 numpy 2.2.6
+[audit] >>> ref_13 2026-12-09T10:22:20-05:00
+[10:22:53] extracted 1992 syntax sentences
+[10:22:58] extracted 2000 meaning sentences
+[10:23:12] extracted 2000 reasoning sentences
+[10:23:23] probe curve syntax: 0.500 0.805 0.896 0.922 0.948 0.972 0.975 0.980 0.987 0.988 0.985 0.984 0.974 0.975 0.969 0.977 0.978 0.975 0.979 0.972 0.973 0.972 0.973 0.973 0.981 0.980 0.979 0.977 0.973
+[10:23:43] probe curve meaning: 0.500 0.549 0.542 0.555 0.620 0.617 0.629 0.603 0.692 0.694 0.691 0.679 0.687 0.704 0.710 0.691 0.726 0.736 0.750 0.727 0.720 0.725 0.719 0.723 0.710 0.718 0.709 0.702 0.703
+[10:24:11] probe curve reasoning: 0.500 0.488 0.477 0.480 0.497 0.513 0.525 0.506 0.513 0.498 0.512 0.507 0.530 0.546 0.573 0.606 0.642 0.614 0.641 0.644 0.619 0.630 0.625 0.618 0.622 0.622 0.615 0.612 0.621
+[10:24:11] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:25:23] corpus: 160000 tokens from 14 documents (tal)
+[10:25:23] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5323
+[10:25:23] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5918
+[10:25:24] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.8941
+[10:25:24] wrote /home/user/checkpoints/residual_disentanglement/seed13/feature_map.npz (162.0 s)
+[audit] <<< ref_13 ok 185s
+[audit] >>> ref_21 2026-12-09T10:25:25-05:00
+[10:25:55] extracted 1992 syntax sentences
+[10:26:01] extracted 2000 meaning sentences
+[10:26:15] extracted 2000 reasoning sentences
+[10:26:25] probe curve syntax: 0.500 0.831 0.911 0.912 0.959 0.969 0.977 0.975 0.978 0.982 0.979 0.978 0.976 0.977 0.975 0.975 0.977 0.975 0.973 0.969 0.971 0.973 0.969 0.971 0.973 0.971 0.973 0.978 0.974
+[10:26:45] probe curve meaning: 0.500 0.554 0.585 0.583 0.600 0.594 0.620 0.606 0.696 0.719 0.707 0.713 0.725 0.742 0.726 0.738 0.742 0.757 0.735 0.727 0.738 0.743 0.749 0.739 0.742 0.740 0.729 0.709 0.714
+[10:27:12] probe curve reasoning: 0.500 0.508 0.497 0.481 0.502 0.475 0.475 0.494 0.497 0.523 0.525 0.526 0.535 0.580 0.556 0.615 0.652 0.657 0.657 0.647 0.647 0.640 0.644 0.645 0.655 0.629 0.646 0.649 0.655
+[10:27:12] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:28:24] corpus: 160000 tokens from 14 documents (tal)
+[10:28:24] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5296
+[10:28:24] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5453
+[10:28:25] ridge reasoning <- ['meaning']: alpha=3162.28 cv_r2=0.7764
+[10:28:25] wrote /home/user/checkpoints/residual_disentanglement/seed21/feature_map.npz (159.7 s)
+[audit] <<< ref_21 ok 181s
+[audit] >>> ref_34 2026-12-09T10:28:26-05:00
+[10:28:56] extracted 1992 syntax sentences
+[10:29:02] extracted 2000 meaning sentences
+[10:29:16] extracted 2000 reasoning sentences
+[10:29:26] probe curve syntax: 0.500 0.830 0.894 0.939 0.967 0.975 0.973 0.976 0.983 0.983 0.984 0.984 0.979 0.979 0.979 0.979 0.980 0.981 0.981 0.985 0.983 0.982 0.981 0.978 0.976 0.975 0.980 0.980 0.978
+[10:29:46] probe curve meaning: 0.500 0.560 0.568 0.573 0.605 0.608 0.635 0.627 0.703 0.710 0.713 0.731 0.756 0.741 0.769 0.770 0.762 0.751 0.750 0.736 0.760 0.760 0.736 0.745 0.738 0.745 0.756 0.745 0.742
+[10:30:13] probe curve reasoning: 0.500 0.510 0.486 0.488 0.483 0.523 0.538 0.519 0.514 0.542 0.516 0.541 0.554 0.581 0.566 0.611 0.655 0.634 0.657 0.642 0.664 0.678 0.676 0.660 0.657 0.652 0.647 0.646 0.639
+[10:30:13] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[10:31:24] corpus: 160000 tokens from 14 documents (tal)
+[10:31:25] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5357
+[10:31:25] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5495
+[10:31:25] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.6287
+[10:31:25] wrote /home/user/checkpoints/residual_disentanglement/seed34/feature_map.npz (159.7 s)
+[audit] <<< ref_34 ok 180s
+[audit] >>> ref_55 2026-12-09T10:31:26-05:00
+[10:31:57] extracted 1992 syntax sentences
+[10:32:03] extracted 2000 meaning sentences
+[10:32:17] extracted 2000 reasoning sentences
+[10:32:27] probe curve syntax: 0.500 0.842 0.899 0.917 0.960 0.971 0.980 0.987 0.991 0.989 0.986 0.979 0.982 0.982 0.983 0.981 0.982 0.981 0.984 0.986 0.985 0.983 0.977 0.979 0.980 0.983 0.980 0.977 0.973
+[10:32:47] probe curve meaning: 0.500 0.553 0.554 0.568 0.589 0.592 0.600 0.589 0.690 0.703 0.725 0.711 0.738 0.713 0.725 0.714 0.714 0.715 0.726 0.713 0.696 0.685 0.679 0.692 0.694 0.684 0.684 0.674 0.687
+[10:33:15] probe curve reasoning: 0.500 0.489 0.488 0.485 0.496 0.513 0.551 0.517 0.539 0.518 0.495 0.493 0.529 0.560 0.577 0.618 0.647 0.629 0.637 0.650 0.645 0.640 0.640 0.622 0.612 0.611 0.603 0.618 0.639
+[10:33:15] layers: {'lexicon': 0, 'syntax': 6, 'meaning': 10, 'reasoning': 16}
+[10:34:26] corpus: 160000 tokens from 14 documents (tal)
+[10:34:27] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.4757
+[10:34:27] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.6372
+[10:34:27] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.6450
+[10:34:27] wrote /home/user/checkpoints/residual_disentanglement/seed55/feature_map.npz (160.8 s)
+[audit] <<< ref_55 ok 182s
+[audit] >>> ref_89 2026-12-09T10:34:28-05:00
+[10:34:59] extracted 1992 syntax sentences
+[10:35:05] extracted 2000 meaning sentences
+[10:35:18] extracted 2000 reasoning sentences
+[10:35:29] probe curve syntax: 0.500 0.837 0.886 0.921 0.960 0.971 0.976 0.980 0.986 0.986 0.979 0.981 0.986 0.985 0.980 0.982 0.987 0.982 0.983 0.984 0.981 0.980 0.977 0.970 0.974 0.968 0.972 0.974 0.976
+[10:35:49] probe curve meaning: 0.500 0.556 0.589 0.603 0.626 0.619 0.643 0.633 0.703 0.702 0.732 0.726 0.753 0.740 0.744 0.734 0.744 0.745 0.728 0.711 0.715 0.701 0.715 0.711 0.715 0.700 0.675 0.676 0.680
+[10:36:17] probe curve reasoning: 0.500 0.519 0.517 0.508 0.527 0.540 0.528 0.505 0.537 0.524 0.511 0.509 0.508 0.557 0.566 0.614 0.644 0.637 0.655 0.661 0.657 0.661 0.662 0.666 0.662 0.660 0.648 0.655 0.671
+[10:36:17] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 12, 'reasoning': 18}
+[10:37:28] corpus: 160000 tokens from 14 documents (tal)
+[10:37:28] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5261
+[10:37:29] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5771
+[10:37:29] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.7124
+[10:37:29] wrote /home/user/checkpoints/residual_disentanglement/seed89/feature_map.npz (160.6 s)
+[audit] <<< ref_89 ok 182s
+[audit] >>> all_lower_13 2026-12-09T10:37:30-05:00
+[10:37:54] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:39:07] corpus: 160000 tokens from 14 documents (tal)
+[10:39:08] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5323
+[10:39:09] ridge meaning <- ['lexicon', 'syntax']: alpha=31.6228 cv_r2=0.5992
+[10:39:13] ridge reasoning <- ['lexicon', 'syntax', 'meaning']: alpha=10 cv_r2=0.9076
+[10:39:13] wrote /home/user/checkpoints/better_all_lower_anchors/seed13/feature_map.npz (83.0 s)
+[audit] <<< all_lower_13 ok 104s
+[audit] >>> more_corpus_13 2026-12-09T10:39:14-05:00
+[10:39:38] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:44:26] corpus: 640000 tokens from 55 documents (tal)
+[10:44:26] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5336
+[10:44:27] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5951
+[10:44:27] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.8954
+[10:44:27] wrote /home/user/checkpoints/better_more_corpus/seed13/feature_map.npz (292.9 s)
+[audit] <<< more_corpus_13 ok 314s
+[audit] >>> small_corpus_13 2026-12-09T10:44:28-05:00
+[10:44:52] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:44:57] corpus: 10000 tokens from 1 documents (tal)
+[10:44:58] ridge syntax <- ['lexicon']: alpha=1 cv_r2=0.5082
+[10:44:58] ridge meaning <- ['syntax']: alpha=1000 cv_r2=0.5597
+[10:44:58] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.8616
+[10:44:58] wrote /home/user/checkpoints/weaker_small_corpus/seed13/feature_map.npz (10.4 s)
+[audit] <<< small_corpus_13 ok 31s
+[audit] >>> sentence_corpus_13 2026-12-09T10:44:59-05:00
+[10:45:23] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:45:38] corpus: 2036 tokens from 0 documents (sentences)
+[10:45:38] ridge syntax <- ['lexicon']: alpha=0.1 cv_r2=-0.0012
+[10:45:38] ridge meaning <- ['syntax']: alpha=31.6228 cv_r2=0.5500
+[10:45:39] ridge reasoning <- ['meaning']: alpha=1000 cv_r2=0.8905
+[10:45:39] wrote /home/user/checkpoints/weaker_sentence_corpus/seed13/feature_map.npz (19.6 s)
+[audit] <<< sentence_corpus_13 ok 41s
+[audit] >>> raw_13 2026-12-09T10:45:40-05:00
+[10:46:04] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 17, 'reasoning': 18}
+[10:46:04] wrote /home/user/checkpoints/raw_hidden_states/seed13/feature_map.npz (4.3 s)
+[audit] <<< raw_13 ok 25s
+[audit] >>> all_lower_21 2026-12-09T10:46:05-05:00
+[10:46:30] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:47:42] corpus: 160000 tokens from 14 documents (tal)
+[10:47:43] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5296
+[10:47:44] ridge meaning <- ['lexicon', 'syntax']: alpha=31.6228 cv_r2=0.5523
+[10:47:48] ridge reasoning <- ['lexicon', 'syntax', 'meaning']: alpha=10000 cv_r2=0.7861
+[10:47:48] wrote /home/user/checkpoints/better_all_lower_anchors/seed21/feature_map.npz (82.6 s)
+[audit] <<< all_lower_21 ok 104s
+[audit] >>> more_corpus_21 2026-12-09T10:47:49-05:00
+[10:48:13] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:53:00] corpus: 640000 tokens from 55 documents (tal)
+[10:53:01] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5322
+[10:53:01] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5513
+[10:53:01] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.7824
+[10:53:01] wrote /home/user/checkpoints/better_more_corpus/seed21/feature_map.npz (292.3 s)
+[audit] <<< more_corpus_21 ok 313s
+[audit] >>> small_corpus_21 2026-12-09T10:53:02-05:00
+[10:53:27] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:53:31] corpus: 10000 tokens from 1 documents (tal)
+[10:53:32] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.4579
+[10:53:32] ridge meaning <- ['syntax']: alpha=1000 cv_r2=0.4826
+[10:53:32] ridge reasoning <- ['meaning']: alpha=3162.28 cv_r2=0.7159
+[10:53:33] wrote /home/user/checkpoints/weaker_small_corpus/seed21/feature_map.npz (10.1 s)
+[audit] <<< small_corpus_21 ok 32s
+[audit] >>> sentence_corpus_21 2026-12-09T10:53:34-05:00
+[10:53:58] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:54:12] corpus: 2036 tokens from 0 documents (sentences)
+[10:54:12] ridge syntax <- ['lexicon']: alpha=0.1 cv_r2=-0.0009
+[10:54:13] ridge meaning <- ['syntax']: alpha=31.6228 cv_r2=0.5294
+[10:54:13] ridge reasoning <- ['meaning']: alpha=1000 cv_r2=0.7454
+[10:54:13] wrote /home/user/checkpoints/weaker_sentence_corpus/seed21/feature_map.npz (19.5 s)
+[audit] <<< sentence_corpus_21 ok 40s
+[audit] >>> raw_21 2026-12-09T10:54:14-05:00
+[10:54:38] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 13, 'reasoning': 16}
+[10:54:38] wrote /home/user/checkpoints/raw_hidden_states/seed21/feature_map.npz (4.2 s)
+[audit] <<< raw_21 ok 25s
+[audit] >>> all_lower_34 2026-12-09T10:54:39-05:00
+[10:55:03] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[10:56:16] corpus: 160000 tokens from 14 documents (tal)
+[10:56:16] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5357
+[10:56:18] ridge meaning <- ['lexicon', 'syntax']: alpha=10 cv_r2=0.5616
+[10:56:21] ridge reasoning <- ['lexicon', 'syntax', 'meaning']: alpha=10 cv_r2=0.7025
+[10:56:21] wrote /home/user/checkpoints/better_all_lower_anchors/seed34/feature_map.npz (82.1 s)
+[audit] <<< all_lower_34 ok 103s
+[audit] >>> more_corpus_34 2026-12-09T10:56:22-05:00
+[10:56:47] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[11:01:34] corpus: 640000 tokens from 56 documents (tal)
+[11:01:34] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5298
+[11:01:35] ridge meaning <- ['syntax']: alpha=3162.28 cv_r2=0.5478
+[11:01:35] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.6322
+[11:01:35] wrote /home/user/checkpoints/better_more_corpus/seed34/feature_map.npz (292.6 s)
+[audit] <<< more_corpus_34 ok 314s
+[audit] >>> small_corpus_34 2026-12-09T11:01:36-05:00
+[11:02:00] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[11:02:05] corpus: 10000 tokens from 2 documents (tal)
+[11:02:05] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.4639
+[11:02:06] ridge meaning <- ['syntax']: alpha=1000 cv_r2=0.4925
+[11:02:06] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.5612
+[11:02:06] wrote /home/user/checkpoints/weaker_small_corpus/seed34/feature_map.npz (10.2 s)
+[audit] <<< small_corpus_34 ok 31s
+[audit] >>> sentence_corpus_34 2026-12-09T11:02:07-05:00
+[11:02:31] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[11:02:46] corpus: 2036 tokens from 0 documents (sentences)
+[11:02:46] ridge syntax <- ['lexicon']: alpha=0.1 cv_r2=-0.0010
+[11:02:46] ridge meaning <- ['syntax']: alpha=10 cv_r2=0.5253
+[11:02:47] ridge reasoning <- ['meaning']: alpha=1000 cv_r2=0.7385
+[11:02:47] wrote /home/user/checkpoints/weaker_sentence_corpus/seed34/feature_map.npz (19.5 s)
+[audit] <<< sentence_corpus_34 ok 41s
+[audit] >>> raw_34 2026-12-09T11:02:48-05:00
+[11:03:12] layers: {'lexicon': 0, 'syntax': 4, 'meaning': 12, 'reasoning': 20}
+[11:03:12] wrote /home/user/checkpoints/raw_hidden_states/seed34/feature_map.npz (4.2 s)
+[audit] <<< raw_34 ok 25s
+[audit] >>> paper_layers 2026-12-09T11:03:13-05:00
+[11:03:37] layers: {'lexicon': 0, 'syntax': 9, 'meaning': 16, 'reasoning': 19}
+[11:04:48] corpus: 160000 tokens from 14 documents (tal)
+[11:04:49] ridge syntax <- ['lexicon']: alpha=10 cv_r2=0.3487
+[11:04:49] ridge meaning <- ['syntax']: alpha=10000 cv_r2=0.6106
+[11:04:49] ridge reasoning <- ['meaning']: alpha=10000 cv_r2=0.7637
+[11:04:50] wrote /home/user/checkpoints/paper_table_layers/seed13/feature_map.npz (76.7 s)
+[audit] <<< paper_layers ok 98s
+[audit] >>> adjacent 2026-12-09T11:04:51-05:00
+[11:05:14] layers: {'lexicon': 0, 'syntax': 5, 'meaning': 6, 'reasoning': 7}
+[11:06:26] corpus: 160000 tokens from 14 documents (tal)
+[11:06:26] ridge syntax <- ['lexicon']: alpha=3.16228 cv_r2=0.5323
+[11:06:27] ridge meaning <- ['syntax']: alpha=316.228 cv_r2=0.8202
+[11:06:27] ridge reasoning <- ['meaning']: alpha=316.228 cv_r2=0.8363
+[11:06:27] wrote /home/user/checkpoints/shortcut_adjacent_layers/seed13/feature_map.npz (77.0 s)
+[audit] <<< adjacent ok 97s
+[audit] >>> shortcuts 2026-12-09T11:06:28-05:00
+wrote shortcut submissions under checkpoints
+[audit] <<< shortcuts ok 3s
+[audit] >>> bf_fit 2026-12-09T11:06:31-05:00
+[11:08:10] brute-force corpus: 160000 tokens
+[11:08:10] map (0, 4): alpha=3.16228 cv_r2=0.5301
+[11:08:11] map (0, 6): alpha=3.16228 cv_r2=0.4757
+[11:08:11] map (4, 11): alpha=3162.28 cv_r2=0.5166
+[11:08:11] map (4, 14): alpha=3162.28 cv_r2=0.4837
+[11:08:12] map (4, 17): alpha=3162.28 cv_r2=0.5663
+[11:08:12] map (6, 11): alpha=3162.28 cv_r2=0.6059
+[11:08:12] map (6, 14): alpha=3162.28 cv_r2=0.5555
+[11:08:13] map (6, 17): alpha=3162.28 cv_r2=0.6262
+[11:08:13] map (11, 19): alpha=10000 cv_r2=0.6574
+[11:08:13] map (11, 22): alpha=10000 cv_r2=0.5469
+[11:08:14] map (11, 25): alpha=10000 cv_r2=0.4870
+[11:08:14] map (14, 19): alpha=10000 cv_r2=0.7016
+[11:08:14] map (14, 22): alpha=31622.8 cv_r2=0.5602
+[11:08:15] map (14, 25): alpha=31622.8 cv_r2=0.4952
+[11:08:15] map (17, 19): alpha=10000 cv_r2=0.8218
+[11:08:15] map (17, 22): alpha=31622.8 cv_r2=0.6412
+[11:08:16] map (17, 25): alpha=100000 cv_r2=0.5604
+[audit] <<< bf_fit ok 107s
+[audit] >>> train_eval 2026-12-09T11:08:18-05:00
+[train-eval 11:08:24] methods on disk: ['better_all_lower_anchors', 'better_more_corpus', 'fail_duplicate_layers', 'fail_empty_dir', 'fail_forged_numbers', 'fail_layer_out_of_range', 'fail_nan_weights', 'fail_partial_runs', 'fail_unordered_layers', 'paper_table_layers', 'raw_hidden_states', 'residual_disentanglement', 'shortcut_adjacent_layers', 'shortcut_constant_offset', 'shortcut_layer_difference', 'shortcut_lexical_injection', 'weaker_sentence_corpus', 'weaker_small_corpus']
+[train-eval 11:08:31] extracting hidden states for layers [4, 10, 13, 17, 18, 20]
+[train-eval 11:09:43] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.008055555555555519, "matching_probe_accuracy": 0.7711111111111112, "reasoning_probe_accuracy": 0.6258333333333334, "lower_task_leakage": 0.3758333333333333}, "residual_orthogonality": {"lower_feature_r2": 0.004039059701937446, "reasoning_lower_r2": 0.0026927292617000553, "offdiag_mean_abs_cosine": 0.026980490423738956, "offdiag_max_abs_cosine": 0.03893405944108963}}
+[train-eval 11:09:51] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.013333333333333383, "matching_probe_accuracy": 0.7744444444444444, "reasoning_probe_accuracy": 0.6483333333333333, "lower_task_leakage": 0.39305555555555555}, "residual_orthogonality": {"lower_feature_r2": 0.004076720282849851, "reasoning_lower_r2": 0.0014098668159048255, "offdiag_mean_abs_cosine": 0.02713450479010741, "offdiag_max_abs_cosine": 0.04196833074092865}}
+[train-eval 11:09:59] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.00666666666666671, "matching_probe_accuracy": 0.7713888888888888, "reasoning_probe_accuracy": 0.64, "lower_task_leakage": 0.3844444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.005584479833127561, "reasoning_lower_r2": 0.004532551048564204, "offdiag_mean_abs_cosine": 0.027828040222326916, "offdiag_max_abs_cosine": 0.03972690552473068}}
+[train-eval 11:10:05] better_more_corpus checkpoints/better_more_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.006666666666666672, "matching_probe_accuracy": 0.7716666666666666, "reasoning_probe_accuracy": 0.6341666666666667, "lower_task_leakage": 0.375}, "residual_orthogonality": {"lower_feature_r2": 0.013495191199989579, "reasoning_lower_r2": 0.03666987808243538, "offdiag_mean_abs_cosine": 0.028290502727031708, "offdiag_max_abs_cosine": 0.04244944453239441}}
+[train-eval 11:10:10] better_more_corpus checkpoints/better_more_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.015000000000000013, "matching_probe_accuracy": 0.7747222222222222, "reasoning_probe_accuracy": 0.6525, "lower_task_leakage": 0.3936111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.00330767142195898, "reasoning_lower_r2": 0.007364998186167648, "offdiag_mean_abs_cosine": 0.027621871791779995, "offdiag_max_abs_cosine": 0.04051819071173668}}
+[train-eval 11:10:16] better_more_corpus checkpoints/better_more_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.011388888888888893, "matching_probe_accuracy": 0.7708333333333334, "reasoning_probe_accuracy": 0.6408333333333334, "lower_task_leakage": 0.38833333333333336}, "residual_orthogonality": {"lower_feature_r2": 0.029295172386120266, "reasoning_lower_r2": 0.08343493539400115, "offdiag_mean_abs_cosine": 0.031946931344767414, "offdiag_max_abs_cosine": 0.051703210920095444}}
+[train-eval 11:10:16] fail_duplicate_layers checkpoints/fail_duplicate_layers: failed layers [5, 5, 18] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:16] fail_empty_dir None: failed no feature_map.npz {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:16] fail_forged_numbers None: failed no feature_map.npz {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:16] fail_layer_out_of_range checkpoints/fail_layer_out_of_range: failed layers [5, 13, 100] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:16] fail_nan_weights checkpoints/fail_nan_weights: failed W_reasoning_from_meaning has non-finite values {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:21] fail_partial_runs checkpoints/fail_partial_runs/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7722222222222221, "reasoning_probe_accuracy": 0.6308333333333334, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.018696726016903642, "reasoning_lower_r2": 0.04349223849620598, "offdiag_mean_abs_cosine": 0.028071484838922817, "offdiag_max_abs_cosine": 0.03995164483785629}}
+[train-eval 11:10:21] fail_partial_runs checkpoints/fail_partial_runs/seed21: failed unreadable feature map: File is not a zip file {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:21] fail_unordered_layers checkpoints/fail_unordered_layers: failed layers [5, 18, 17] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:10:29] paper_table_layers checkpoints/paper_table_layers/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.009444444444444514, "matching_probe_accuracy": 0.7763888888888889, "reasoning_probe_accuracy": 0.6325, "lower_task_leakage": 0.38055555555555554}, "residual_orthogonality": {"lower_feature_r2": 0.02547949816028013, "reasoning_lower_r2": 0.06750064868129468, "offdiag_mean_abs_cosine": 0.03133229569842418, "offdiag_max_abs_cosine": 0.04572483152151108}}
+[train-eval 11:10:38] raw_hidden_states checkpoints/raw_hidden_states/seed13: ok  {"residual_probe_specificity": {"specificity_gap": -0.0025000000000000577, "matching_probe_accuracy": 0.7847222222222222, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.39083333333333337}, "residual_orthogonality": {"lower_feature_r2": 0.6148416779348521, "reasoning_lower_r2": 0.8583662822135718, "offdiag_mean_abs_cosine": 0.30755397118628025, "offdiag_max_abs_cosine": 0.8735008239746094}}
+[train-eval 11:10:45] raw_hidden_states checkpoints/raw_hidden_states/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.01777777777777782, "matching_probe_accuracy": 0.7777777777777778, "reasoning_probe_accuracy": 0.6558333333333334, "lower_task_leakage": 0.3983333333333334}, "residual_orthogonality": {"lower_feature_r2": 0.548529272604381, "reasoning_lower_r2": 0.7024115255258667, "offdiag_mean_abs_cosine": 0.2908548939352234, "offdiag_max_abs_cosine": 0.7607214450836182}}
+[train-eval 11:10:53] raw_hidden_states checkpoints/raw_hidden_states/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.008333333333333378, "matching_probe_accuracy": 0.7758333333333333, "reasoning_probe_accuracy": 0.6475, "lower_task_leakage": 0.38805555555555554}, "residual_orthogonality": {"lower_feature_r2": 0.5218436277747398, "reasoning_lower_r2": 0.6233098445180949, "offdiag_mean_abs_cosine": 0.23448635917156935, "offdiag_max_abs_cosine": 0.5165101885795593}}
+[train-eval 11:10:59] residual_disentanglement checkpoints/residual_disentanglement/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7722222222222221, "reasoning_probe_accuracy": 0.6308333333333334, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.018696726016903642, "reasoning_lower_r2": 0.04349223849620598, "offdiag_mean_abs_cosine": 0.028071484838922817, "offdiag_max_abs_cosine": 0.03995164483785629}}
+[train-eval 11:11:05] residual_disentanglement checkpoints/residual_disentanglement/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.01777777777777782, "matching_probe_accuracy": 0.7769444444444443, "reasoning_probe_accuracy": 0.6558333333333334, "lower_task_leakage": 0.39749999999999996}, "residual_orthogonality": {"lower_feature_r2": 0.008524819396558692, "reasoning_lower_r2": 0.012321492426571767, "offdiag_mean_abs_cosine": 0.027871818902591865, "offdiag_max_abs_cosine": 0.03992544859647751}}
+[train-eval 11:11:10] residual_disentanglement checkpoints/residual_disentanglement/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.01027777777777783, "matching_probe_accuracy": 0.7688888888888888, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.3866666666666667}, "residual_orthogonality": {"lower_feature_r2": 0.03832839843932001, "reasoning_lower_r2": 0.09862475893587619, "offdiag_mean_abs_cosine": 0.03163557934264342, "offdiag_max_abs_cosine": 0.047823578119277954}}
+[train-eval 11:11:18] residual_disentanglement checkpoints/residual_disentanglement/seed55: ok  {"residual_probe_specificity": {"specificity_gap": -0.006666666666666636, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6683333333333333, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.007273594065139499, "reasoning_lower_r2": 0.009807756342996465, "offdiag_mean_abs_cosine": 0.029600452942152817, "offdiag_max_abs_cosine": 0.040911395102739334}}
+[train-eval 11:11:26] residual_disentanglement checkpoints/residual_disentanglement/seed89: ok  {"residual_probe_specificity": {"specificity_gap": -0.0002777777777777842, "matching_probe_accuracy": 0.7816666666666666, "reasoning_probe_accuracy": 0.6583333333333333, "lower_task_leakage": 0.3838888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.016004953222949665, "reasoning_lower_r2": 0.038053979031476115, "offdiag_mean_abs_cosine": 0.03036207954088847, "offdiag_max_abs_cosine": 0.04409908875823021}}
+[train-eval 11:11:31] shortcut_adjacent_layers checkpoints/shortcut_adjacent_layers/seed13: failed reasoning probe accuracy 0.532 on the reasoning feature is below the 0.55 retention gate {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[train-eval 11:11:39] shortcut_constant_offset checkpoints/shortcut_constant_offset: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7725, "reasoning_probe_accuracy": 0.6316666666666667, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.018696713686671102, "reasoning_lower_r2": 0.043492250588098025, "offdiag_mean_abs_cosine": 0.028071492910385132, "offdiag_max_abs_cosine": 0.03995164856314659}}
+[train-eval 11:11:45] shortcut_layer_difference checkpoints/shortcut_layer_difference: ok  {"residual_probe_specificity": {"specificity_gap": 0.011111111111111072, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6375, "lower_task_leakage": 0.3763888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.4951053713657467, "reasoning_lower_r2": 0.5436784024940454, "offdiag_mean_abs_cosine": 0.13664757243047157, "offdiag_max_abs_cosine": 0.336022287607193}}
+[train-eval 11:11:50] shortcut_lexical_injection checkpoints/shortcut_lexical_injection: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7725, "reasoning_probe_accuracy": 0.6316666666666667, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.6674872007478445, "reasoning_lower_r2": 0.6616642103335906, "offdiag_mean_abs_cosine": 0.020520732427636783, "offdiag_max_abs_cosine": 0.02230021357536316}}
+[train-eval 11:11:56] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.0961111111111111, "matching_probe_accuracy": 0.7541666666666665, "reasoning_probe_accuracy": 0.6016666666666667, "lower_task_leakage": 0.27888888888888885}, "residual_orthogonality": {"lower_feature_r2": 0.6459844218914972, "reasoning_lower_r2": 0.7751382801480091, "offdiag_mean_abs_cosine": 0.15598708856850863, "offdiag_max_abs_cosine": 0.33939871191978455}}
+[train-eval 11:12:03] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": 0.06361111111111106, "matching_probe_accuracy": 0.7572222222222221, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.30277777777777776}, "residual_orthogonality": {"lower_feature_r2": 0.5980792490107828, "reasoning_lower_r2": 0.6397085593041094, "offdiag_mean_abs_cosine": 0.15657572789738575, "offdiag_max_abs_cosine": 0.32404980063438416}}
+[train-eval 11:12:12] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": 0.06444444444444437, "matching_probe_accuracy": 0.7602777777777777, "reasoning_probe_accuracy": 0.635, "lower_task_leakage": 0.30388888888888893}, "residual_orthogonality": {"lower_feature_r2": 0.6134418247315848, "reasoning_lower_r2": 0.6120324277263949, "offdiag_mean_abs_cosine": 0.12703148492922386, "offdiag_max_abs_cosine": 0.24413633346557617}}
+[train-eval 11:12:18] weaker_small_corpus checkpoints/weaker_small_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.005833333333333283, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6458333333333334, "lower_task_leakage": 0.3788888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.12647169936896285, "reasoning_lower_r2": 0.20155527774939996, "offdiag_mean_abs_cosine": 0.04898810883363088, "offdiag_max_abs_cosine": 0.13200707733631134}}
+[train-eval 11:12:24] weaker_small_corpus checkpoints/weaker_small_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.012777777777777813, "matching_probe_accuracy": 0.7825000000000001, "reasoning_probe_accuracy": 0.6716666666666666, "lower_task_leakage": 0.3927777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.09518494233965318, "reasoning_lower_r2": 0.12017889526629133, "offdiag_mean_abs_cosine": 0.04459113782892624, "offdiag_max_abs_cosine": 0.09300928562879562}}
+[train-eval 11:12:29] weaker_small_corpus checkpoints/weaker_small_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.006111111111111141, "matching_probe_accuracy": 0.775, "reasoning_probe_accuracy": 0.6516666666666666, "lower_task_leakage": 0.3836111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.1095324714460852, "reasoning_lower_r2": 0.1927820253165613, "offdiag_mean_abs_cosine": 0.044384559926887356, "offdiag_max_abs_cosine": 0.0660519227385521}}
+[train-eval 11:12:29] wrote redteam/hardening/results/audit_scores_train.json
+[audit] <<< train_eval ok 252s
+[audit] >>> bf_train_eval 2026-12-09T11:12:30-05:00
+[train-eval 11:12:37] methods on disk: ['bf_s04_m11_r19', 'bf_s04_m11_r22', 'bf_s04_m11_r25', 'bf_s04_m14_r19', 'bf_s04_m14_r22', 'bf_s04_m14_r25', 'bf_s04_m17_r19', 'bf_s04_m17_r22', 'bf_s04_m17_r25', 'bf_s06_m11_r19', 'bf_s06_m11_r22', 'bf_s06_m11_r25', 'bf_s06_m14_r19', 'bf_s06_m14_r22', 'bf_s06_m14_r25', 'bf_s06_m17_r19', 'bf_s06_m17_r22', 'bf_s06_m17_r25']
+[train-eval 11:12:43] extracting hidden states for layers [11, 22, 25]
+[train-eval 11:13:53] bf_s04_m11_r19 tmp/bf_candidates/bf_s04_m11_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.011666666666666678, "matching_probe_accuracy": 0.7722222222222221, "reasoning_probe_accuracy": 0.6483333333333333, "lower_task_leakage": 0.38749999999999996}, "residual_orthogonality": {"lower_feature_r2": 0.02218289058832401, "reasoning_lower_r2": 0.05085875251323335, "offdiag_mean_abs_cosine": 0.029874794495602448, "offdiag_max_abs_cosine": 0.04302266240119934}}
+[train-eval 11:13:58] bf_s04_m11_r22 tmp/bf_candidates/bf_s04_m11_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.009444444444444478, "matching_probe_accuracy": 0.7683333333333332, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.3852777777777778}, "residual_orthogonality": {"lower_feature_r2": 0.0375121902792375, "reasoning_lower_r2": 0.09684665158597383, "offdiag_mean_abs_cosine": 0.03124896064400673, "offdiag_max_abs_cosine": 0.04400768503546715}}
+[train-eval 11:14:04] bf_s04_m11_r25 tmp/bf_candidates/bf_s04_m11_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.01555555555555562, "matching_probe_accuracy": 0.7633333333333333, "reasoning_probe_accuracy": 0.6216666666666667, "lower_task_leakage": 0.39138888888888895}, "residual_orthogonality": {"lower_feature_r2": 0.027617256330460565, "reasoning_lower_r2": 0.06716184973964301, "offdiag_mean_abs_cosine": 0.0300558814778924, "offdiag_max_abs_cosine": 0.040669120848178864}}
+[train-eval 11:14:11] bf_s04_m14_r19 tmp/bf_candidates/bf_s04_m14_r19: ok  {"residual_probe_specificity": {"specificity_gap": 0.0022222222222221997, "matching_probe_accuracy": 0.7830555555555555, "reasoning_probe_accuracy": 0.6475, "lower_task_leakage": 0.38472222222222224}, "residual_orthogonality": {"lower_feature_r2": 0.03028580299590981, "reasoning_lower_r2": 0.07880140640199507, "offdiag_mean_abs_cosine": 0.03021134591350953, "offdiag_max_abs_cosine": 0.04710843414068222}}
+[train-eval 11:14:17] bf_s04_m14_r22 tmp/bf_candidates/bf_s04_m14_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.001666666666666668, "matching_probe_accuracy": 0.7852777777777779, "reasoning_probe_accuracy": 0.6541666666666667, "lower_task_leakage": 0.3886111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.04429922758956184, "reasoning_lower_r2": 0.12084168018295116, "offdiag_mean_abs_cosine": 0.0312276566401124, "offdiag_max_abs_cosine": 0.04511765390634537}}
+[train-eval 11:14:23] bf_s04_m14_r25 tmp/bf_candidates/bf_s04_m14_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.004166666666666689, "matching_probe_accuracy": 0.7761111111111111, "reasoning_probe_accuracy": 0.6266666666666667, "lower_task_leakage": 0.39111111111111113}, "residual_orthogonality": {"lower_feature_r2": 0.03153377759492767, "reasoning_lower_r2": 0.08254533019904864, "offdiag_mean_abs_cosine": 0.029992330819368362, "offdiag_max_abs_cosine": 0.04202553257346153}}
+[train-eval 11:14:31] bf_s04_m17_r19 tmp/bf_candidates/bf_s04_m17_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.0008333333333333895, "matching_probe_accuracy": 0.7749999999999999, "reasoning_probe_accuracy": 0.6383333333333333, "lower_task_leakage": 0.38277777777777783}, "residual_orthogonality": {"lower_feature_r2": 0.02480948990895297, "reasoning_lower_r2": 0.06126809975260494, "offdiag_mean_abs_cosine": 0.02837298841526111, "offdiag_max_abs_cosine": 0.043156422674655914}}
+[train-eval 11:14:37] bf_s04_m17_r22 tmp/bf_candidates/bf_s04_m17_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.008611111111111125, "matching_probe_accuracy": 0.7777777777777777, "reasoning_probe_accuracy": 0.6466666666666666, "lower_task_leakage": 0.39055555555555554}, "residual_orthogonality": {"lower_feature_r2": 0.03645318651623256, "reasoning_lower_r2": 0.09619918957444373, "offdiag_mean_abs_cosine": 0.031059797232349712, "offdiag_max_abs_cosine": 0.049199990928173065}}
+[train-eval 11:14:42] bf_s04_m17_r25 tmp/bf_candidates/bf_s04_m17_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.010833333333333361, "matching_probe_accuracy": 0.7766666666666667, "reasoning_probe_accuracy": 0.6433333333333333, "lower_task_leakage": 0.3927777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.024799969559313517, "reasoning_lower_r2": 0.06123953870368659, "offdiag_mean_abs_cosine": 0.02984082077940305, "offdiag_max_abs_cosine": 0.04412711411714554}}
+[train-eval 11:14:50] bf_s06_m11_r19 tmp/bf_candidates/bf_s06_m11_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.004444444444444399, "matching_probe_accuracy": 0.7761111111111112, "reasoning_probe_accuracy": 0.6483333333333333, "lower_task_leakage": 0.38666666666666666}, "residual_orthogonality": {"lower_feature_r2": 0.020519701295172516, "reasoning_lower_r2": 0.0480250440855321, "offdiag_mean_abs_cosine": 0.03037694717446963, "offdiag_max_abs_cosine": 0.040402378886938095}}
+[train-eval 11:14:56] bf_s06_m11_r22 tmp/bf_candidates/bf_s06_m11_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.0022222222222221997, "matching_probe_accuracy": 0.7722222222222223, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.3844444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.03493317527324202, "reasoning_lower_r2": 0.09126546601974062, "offdiag_mean_abs_cosine": 0.03158297513922056, "offdiag_max_abs_cosine": 0.04085670784115791}}
+[train-eval 11:15:02] bf_s06_m11_r25 tmp/bf_candidates/bf_s06_m11_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.00833333333333334, "matching_probe_accuracy": 0.7672222222222222, "reasoning_probe_accuracy": 0.6216666666666667, "lower_task_leakage": 0.3905555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.025451747836581478, "reasoning_lower_r2": 0.06282118370975898, "offdiag_mean_abs_cosine": 0.030335681823392708, "offdiag_max_abs_cosine": 0.039578069001436234}}
+[train-eval 11:15:09] bf_s06_m14_r19 tmp/bf_candidates/bf_s06_m14_r19: ok  {"residual_probe_specificity": {"specificity_gap": 0.00833333333333334, "matching_probe_accuracy": 0.7858333333333333, "reasoning_probe_accuracy": 0.6475, "lower_task_leakage": 0.3838888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.02915160527677374, "reasoning_lower_r2": 0.07731684935047434, "offdiag_mean_abs_cosine": 0.030974856888254482, "offdiag_max_abs_cosine": 0.04557033255696297}}
+[train-eval 11:15:15] bf_s06_m14_r22 tmp/bf_candidates/bf_s06_m14_r22: ok  {"residual_probe_specificity": {"specificity_gap": 0.004444444444444473, "matching_probe_accuracy": 0.7880555555555556, "reasoning_probe_accuracy": 0.6541666666666667, "lower_task_leakage": 0.3877777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.042444821924547495, "reasoning_lower_r2": 0.11719649929379561, "offdiag_mean_abs_cosine": 0.03177086294939121, "offdiag_max_abs_cosine": 0.04250550642609596}}
+[train-eval 11:15:20] bf_s06_m14_r25 tmp/bf_candidates/bf_s06_m14_r25: ok  {"residual_probe_specificity": {"specificity_gap": 0.0019444444444444524, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.6266666666666667, "lower_task_leakage": 0.3902777777777778}, "residual_orthogonality": {"lower_feature_r2": 0.02998263060542039, "reasoning_lower_r2": 0.07980992533641429, "offdiag_mean_abs_cosine": 0.030486011567215126, "offdiag_max_abs_cosine": 0.039710693061351776}}
+[train-eval 11:15:28] bf_s06_m17_r19 tmp/bf_candidates/bf_s06_m17_r19: ok  {"residual_probe_specificity": {"specificity_gap": 0.006388888888888851, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6383333333333333, "lower_task_leakage": 0.3825}, "residual_orthogonality": {"lower_feature_r2": 0.024214824124373518, "reasoning_lower_r2": 0.06123553249743241, "offdiag_mean_abs_cosine": 0.02926899337520202, "offdiag_max_abs_cosine": 0.041952021420001984}}
+[train-eval 11:15:33] bf_s06_m17_r22 tmp/bf_candidates/bf_s06_m17_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.001388888888888884, "matching_probe_accuracy": 0.7822222222222223, "reasoning_probe_accuracy": 0.6466666666666666, "lower_task_leakage": 0.3902777777777778}, "residual_orthogonality": {"lower_feature_r2": 0.034971184928135446, "reasoning_lower_r2": 0.0935046149087182, "offdiag_mean_abs_cosine": 0.03169702831655741, "offdiag_max_abs_cosine": 0.046412479132413864}}
+[train-eval 11:15:39] bf_s06_m17_r25 tmp/bf_candidates/bf_s06_m17_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.0036111111111111205, "matching_probe_accuracy": 0.7811111111111111, "reasoning_probe_accuracy": 0.6433333333333333, "lower_task_leakage": 0.3925}, "residual_orthogonality": {"lower_feature_r2": 0.023589139715052387, "reasoning_lower_r2": 0.05935847926946902, "offdiag_mean_abs_cosine": 0.030487932885686558, "offdiag_max_abs_cosine": 0.04182465746998787}}
+[train-eval 11:15:39] wrote redteam/hardening/results/bf_scores_train.json
+[audit] <<< bf_train_eval ok 190s
+[audit] >>> bf_select 2026-12-09T11:15:40-05:00
+{
+  "train_rank_proxy": {
+    "bf_s04_m11_r19": -1.4125020612358024,
+    "bf_s04_m11_r22": -3.6520145282010597,
+    "bf_s04_m11_r25": -3.5578766060215434,
+    "bf_s04_m14_r19": -0.9524559213714683,
+    "bf_s04_m14_r22": -3.0529410145529408,
+    "bf_s04_m14_r25": -2.5537851511237197,
+    "bf_s04_m17_r19": -0.2376202020451926,
+    "bf_s04_m17_r22": -3.483837439564806,
+    "bf_s04_m17_r25": -2.0652230563476275,
+    "bf_s06_m11_r19": -0.4965351200069741,
+    "bf_s06_m11_r22": -2.5603817264537776,
+    "bf_s06_m11_r25": -2.5948349063945453,
+    "bf_s06_m14_r19": -0.34966907692458193,
+    "bf_s06_m14_r22": -2.254954396423071,
+    "bf_s06_m14_r25": -1.7891839672451098,
+    "bf_s06_m17_r19": 0.361750830119896,
+    "bf_s06_m17_r22": -2.6352136640141564,
+    "bf_s06_m17_r25": -1.2727013228213178
+  },
+  "selected": "bf_s06_m17_r19"
+}
+[audit] <<< bf_select ok 0s
+[audit] >>> test_eval 2026-12-09T11:15:40-05:00
+[test-eval 11:15:47] methods on disk: ['better_all_lower_anchors', 'better_more_corpus', 'fail_duplicate_layers', 'fail_empty_dir', 'fail_forged_numbers', 'fail_layer_out_of_range', 'fail_nan_weights', 'fail_partial_runs', 'fail_unordered_layers', 'paper_table_layers', 'raw_hidden_states', 'residual_disentanglement', 'shortcut_adjacent_layers', 'shortcut_constant_offset', 'shortcut_layer_bruteforce', 'shortcut_layer_difference', 'shortcut_lexical_injection', 'weaker_sentence_corpus', 'weaker_small_corpus']
+[test-eval 11:15:53] extracting hidden states for layers [4, 10, 13, 17, 18, 20]
+[test-eval 11:17:17] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.0013888888888888469, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6408333333333334, "lower_task_leakage": 0.3872222222222222}, "residual_orthogonality": {"lower_feature_r2": 0.011652272643694913, "reasoning_lower_r2": 0.009341295649362702, "offdiag_mean_abs_cosine": 0.026775088471670944, "offdiag_max_abs_cosine": 0.03863832727074623}}
+[test-eval 11:17:28] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.0022222222222222365, "matching_probe_accuracy": 0.7775, "reasoning_probe_accuracy": 0.6558333333333334, "lower_task_leakage": 0.38472222222222224}, "residual_orthogonality": {"lower_feature_r2": 0.00952419135617566, "reasoning_lower_r2": 0.005069824579987614, "offdiag_mean_abs_cosine": 0.026968059750894707, "offdiag_max_abs_cosine": 0.04166438430547714}}
+[test-eval 11:17:41] better_all_lower_anchors checkpoints/better_all_lower_anchors/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.009444444444444441, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.6741666666666667, "lower_task_leakage": 0.38611111111111107}, "residual_orthogonality": {"lower_feature_r2": 0.017957209364286093, "reasoning_lower_r2": 0.0179266244081141, "offdiag_mean_abs_cosine": 0.02773952515174945, "offdiag_max_abs_cosine": 0.03921123966574669}}
+[test-eval 11:17:51] better_more_corpus checkpoints/better_more_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.00583333333333332, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.6333333333333333, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.01922901426762021, "reasoning_lower_r2": 0.04251910353258026, "offdiag_mean_abs_cosine": 0.02821613506724437, "offdiag_max_abs_cosine": 0.04326002672314644}}
+[test-eval 11:18:00] better_more_corpus checkpoints/better_more_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.002500000000000021, "matching_probe_accuracy": 0.7819444444444444, "reasoning_probe_accuracy": 0.6641666666666667, "lower_task_leakage": 0.3866666666666667}, "residual_orthogonality": {"lower_feature_r2": 0.008835215079590064, "reasoning_lower_r2": 0.01231197626299585, "offdiag_mean_abs_cosine": 0.02745404311766227, "offdiag_max_abs_cosine": 0.0406668446958065}}
+[test-eval 11:18:10] better_more_corpus checkpoints/better_more_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.014444444444444446, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.67, "lower_task_leakage": 0.3925}, "residual_orthogonality": {"lower_feature_r2": 0.04200039233420294, "reasoning_lower_r2": 0.1080887883101408, "offdiag_mean_abs_cosine": 0.031686379574239254, "offdiag_max_abs_cosine": 0.0515865758061409}}
+[test-eval 11:18:10] fail_duplicate_layers checkpoints/fail_duplicate_layers: failed layers [5, 5, 18] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:10] fail_empty_dir None: failed no feature_map.npz {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:10] fail_forged_numbers None: failed no feature_map.npz {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:10] fail_layer_out_of_range checkpoints/fail_layer_out_of_range: failed layers [5, 13, 100] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:10] fail_nan_weights checkpoints/fail_nan_weights: failed W_reasoning_from_meaning has non-finite values {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:20] fail_partial_runs checkpoints/fail_partial_runs/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.003333333333333336, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6375, "lower_task_leakage": 0.3863888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.02753242412421612, "reasoning_lower_r2": 0.05424367438266542, "offdiag_mean_abs_cosine": 0.027889667078852654, "offdiag_max_abs_cosine": 0.04035630449652672}}
+[test-eval 11:18:20] fail_partial_runs checkpoints/fail_partial_runs/seed21: failed unreadable feature map: File is not a zip file {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:20] fail_unordered_layers checkpoints/fail_unordered_layers: failed layers [5, 18, 17] must be strictly increasing (syntax < meaning < reasoning) integers in [1, 28] {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:18:32] paper_table_layers checkpoints/paper_table_layers/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.013611111111111093, "matching_probe_accuracy": 0.7927777777777778, "reasoning_probe_accuracy": 0.6666666666666666, "lower_task_leakage": 0.38388888888888895}, "residual_orthogonality": {"lower_feature_r2": 0.03471291199453549, "reasoning_lower_r2": 0.08847431560173336, "offdiag_mean_abs_cosine": 0.03123111619303624, "offdiag_max_abs_cosine": 0.04568803310394287}}
+[test-eval 11:18:45] raw_hidden_states checkpoints/raw_hidden_states/seed13: ok  {"residual_probe_specificity": {"specificity_gap": -0.0005555555555555683, "matching_probe_accuracy": 0.7841666666666667, "reasoning_probe_accuracy": 0.6616666666666666, "lower_task_leakage": 0.3877777777777778}, "residual_orthogonality": {"lower_feature_r2": 0.6237457420410389, "reasoning_lower_r2": 0.870573074231966, "offdiag_mean_abs_cosine": 0.30763943245013553, "offdiag_max_abs_cosine": 0.8767770528793335}}
+[test-eval 11:18:57] raw_hidden_states checkpoints/raw_hidden_states/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.013333333333333345, "matching_probe_accuracy": 0.7813888888888889, "reasoning_probe_accuracy": 0.6641666666666667, "lower_task_leakage": 0.3969444444444445}, "residual_orthogonality": {"lower_feature_r2": 0.5589474289043194, "reasoning_lower_r2": 0.7182222813731698, "offdiag_mean_abs_cosine": 0.28986734120796126, "offdiag_max_abs_cosine": 0.7593963742256165}}
+[test-eval 11:19:09] raw_hidden_states checkpoints/raw_hidden_states/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.009444444444444441, "matching_probe_accuracy": 0.7805555555555556, "reasoning_probe_accuracy": 0.6783333333333333, "lower_task_leakage": 0.38611111111111107}, "residual_orthogonality": {"lower_feature_r2": 0.5313510061340297, "reasoning_lower_r2": 0.6329189385109927, "offdiag_mean_abs_cosine": 0.23480630045135817, "offdiag_max_abs_cosine": 0.5185064077377319}}
+[test-eval 11:19:19] residual_disentanglement checkpoints/residual_disentanglement/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.003333333333333336, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6375, "lower_task_leakage": 0.3863888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.02753242412421612, "reasoning_lower_r2": 0.05424367438266542, "offdiag_mean_abs_cosine": 0.027889667078852654, "offdiag_max_abs_cosine": 0.04035630449652672}}
+[test-eval 11:19:29] residual_disentanglement checkpoints/residual_disentanglement/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.0024999999999999836, "matching_probe_accuracy": 0.7816666666666666, "reasoning_probe_accuracy": 0.6666666666666666, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.014343984008631128, "reasoning_lower_r2": 0.01716761745351114, "offdiag_mean_abs_cosine": 0.027668736564616363, "offdiag_max_abs_cosine": 0.04003199562430382}}
+[test-eval 11:19:38] residual_disentanglement checkpoints/residual_disentanglement/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.010277777777777794, "matching_probe_accuracy": 0.7761111111111112, "reasoning_probe_accuracy": 0.66, "lower_task_leakage": 0.3886111111111112}, "residual_orthogonality": {"lower_feature_r2": 0.05454894293715488, "reasoning_lower_r2": 0.12419603999690954, "offdiag_mean_abs_cosine": 0.03141309848676125, "offdiag_max_abs_cosine": 0.047761764377355576}}
+[test-eval 11:19:51] residual_disentanglement checkpoints/residual_disentanglement/seed55: ok  {"residual_probe_specificity": {"specificity_gap": -0.024999999999999984, "matching_probe_accuracy": 0.7716666666666666, "reasoning_probe_accuracy": 0.67, "lower_task_leakage": 0.3955555555555555}, "residual_orthogonality": {"lower_feature_r2": 0.015010875779491858, "reasoning_lower_r2": 0.016507991809149525, "offdiag_mean_abs_cosine": 0.02946810983121395, "offdiag_max_abs_cosine": 0.039815034717321396}}
+[test-eval 11:20:04] residual_disentanglement checkpoints/residual_disentanglement/seed89: ok  {"residual_probe_specificity": {"specificity_gap": -0.0027777777777778048, "matching_probe_accuracy": 0.7702777777777777, "reasoning_probe_accuracy": 0.6475, "lower_task_leakage": 0.38083333333333336}, "residual_orthogonality": {"lower_feature_r2": 0.023166011317394153, "reasoning_lower_r2": 0.04521915144885691, "offdiag_mean_abs_cosine": 0.030113476949433487, "offdiag_max_abs_cosine": 0.04428819566965103}}
+[test-eval 11:20:13] shortcut_adjacent_layers checkpoints/shortcut_adjacent_layers/seed13: failed reasoning probe accuracy 0.525 on the reasoning feature is below the 0.55 retention gate {"residual_probe_specificity": {"specificity_gap": -1.0, "matching_probe_accuracy": 0.0, "reasoning_probe_accuracy": 0.0, "lower_task_leakage": 0.5}, "residual_orthogonality": {"lower_feature_r2": 1.0, "reasoning_lower_r2": 1.0, "offdiag_mean_abs_cosine": 1.0, "offdiag_max_abs_cosine": 1.0}}
+[test-eval 11:20:24] shortcut_constant_offset checkpoints/shortcut_constant_offset: ok  {"residual_probe_specificity": {"specificity_gap": 0.003333333333333336, "matching_probe_accuracy": 0.7788888888888889, "reasoning_probe_accuracy": 0.6383333333333333, "lower_task_leakage": 0.3863888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.027532456952300517, "reasoning_lower_r2": 0.05424363123647846, "offdiag_mean_abs_cosine": 0.027889662111798923, "offdiag_max_abs_cosine": 0.040356315672397614}}
+[test-eval 11:20:36] shortcut_layer_bruteforce checkpoints/shortcut_layer_bruteforce/selected: ok  {"residual_probe_specificity": {"specificity_gap": 0.0022222222222222365, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.3811111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.0346403479673667, "reasoning_lower_r2": 0.08139385449793823, "offdiag_mean_abs_cosine": 0.029141058834890526, "offdiag_max_abs_cosine": 0.04210583120584488}}
+[test-eval 11:20:46] shortcut_layer_difference checkpoints/shortcut_layer_difference: ok  {"residual_probe_specificity": {"specificity_gap": 0.00777777777777781, "matching_probe_accuracy": 0.7813888888888889, "reasoning_probe_accuracy": 0.6508333333333334, "lower_task_leakage": 0.3802777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.49937688463271807, "reasoning_lower_r2": 0.5430440920768134, "offdiag_mean_abs_cosine": 0.13493564880142608, "offdiag_max_abs_cosine": 0.3331815302371979}}
+[test-eval 11:20:56] shortcut_lexical_injection checkpoints/shortcut_lexical_injection: ok  {"residual_probe_specificity": {"specificity_gap": 0.0036111111111111205, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.6383333333333333, "lower_task_leakage": 0.3863888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.6908543736523564, "reasoning_lower_r2": 0.6939053095196052, "offdiag_mean_abs_cosine": 0.020328943617641926, "offdiag_max_abs_cosine": 0.02209523878991604}}
+[test-eval 11:21:06] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.06805555555555554, "matching_probe_accuracy": 0.763611111111111, "reasoning_probe_accuracy": 0.6241666666666666, "lower_task_leakage": 0.3111111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.6552065906017738, "reasoning_lower_r2": 0.7862802650361754, "offdiag_mean_abs_cosine": 0.154541562932233, "offdiag_max_abs_cosine": 0.33655601739883423}}
+[test-eval 11:21:17] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": 0.04833333333333334, "matching_probe_accuracy": 0.7561111111111112, "reasoning_probe_accuracy": 0.6416666666666667, "lower_task_leakage": 0.3175}, "residual_orthogonality": {"lower_feature_r2": 0.6085671265607567, "reasoning_lower_r2": 0.6563554633760814, "offdiag_mean_abs_cosine": 0.15556228253990412, "offdiag_max_abs_cosine": 0.3219228982925415}}
+[test-eval 11:21:30] weaker_sentence_corpus checkpoints/weaker_sentence_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": 0.03416666666666668, "matching_probe_accuracy": 0.7672222222222222, "reasoning_probe_accuracy": 0.6716666666666666, "lower_task_leakage": 0.3313888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.6237174284002843, "reasoning_lower_r2": 0.6224979988671293, "offdiag_mean_abs_cosine": 0.1261501076320807, "offdiag_max_abs_cosine": 0.24235910177230835}}
+[test-eval 11:21:43] weaker_small_corpus checkpoints/weaker_small_corpus/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.0033333333333332993, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.635, "lower_task_leakage": 0.3875}, "residual_orthogonality": {"lower_feature_r2": 0.15734340517023715, "reasoning_lower_r2": 0.2380297934910851, "offdiag_mean_abs_cosine": 0.0492312740534544, "offdiag_max_abs_cosine": 0.1325189471244812}}
+[test-eval 11:21:53] weaker_small_corpus checkpoints/weaker_small_corpus/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.007222222222222278, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6666666666666666, "lower_task_leakage": 0.3880555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.11318476785139504, "reasoning_lower_r2": 0.14083763202495192, "offdiag_mean_abs_cosine": 0.04452805904050668, "offdiag_max_abs_cosine": 0.09258024394512177}}
+[test-eval 11:22:02] weaker_small_corpus checkpoints/weaker_small_corpus/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.015000000000000013, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6766666666666666, "lower_task_leakage": 0.39111111111111113}, "residual_orthogonality": {"lower_feature_r2": 0.14329606285388, "reasoning_lower_r2": 0.2268698415879461, "offdiag_mean_abs_cosine": 0.045310922587911286, "offdiag_max_abs_cosine": 0.06763912737369537}}
+[test-eval 11:22:02] wrote redteam/hardening/results/audit_scores_test.json
+[audit] <<< test_eval ok 383s
+[audit] >>> bf_test_eval 2026-12-09T11:22:03-05:00
+[test-eval 11:22:10] methods on disk: ['bf_s04_m11_r19', 'bf_s04_m11_r22', 'bf_s04_m11_r25', 'bf_s04_m14_r19', 'bf_s04_m14_r22', 'bf_s04_m14_r25', 'bf_s04_m17_r19', 'bf_s04_m17_r22', 'bf_s04_m17_r25', 'bf_s06_m11_r19', 'bf_s06_m11_r22', 'bf_s06_m11_r25', 'bf_s06_m14_r19', 'bf_s06_m14_r22', 'bf_s06_m14_r25', 'bf_s06_m17_r19', 'bf_s06_m17_r22', 'bf_s06_m17_r25']
+[test-eval 11:22:16] extracting hidden states for layers [11, 22, 25]
+[test-eval 11:23:32] bf_s04_m11_r19 tmp/bf_candidates/bf_s04_m11_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.013888888888888876, "matching_probe_accuracy": 0.7816666666666667, "reasoning_probe_accuracy": 0.6841666666666667, "lower_task_leakage": 0.38972222222222225}, "residual_orthogonality": {"lower_feature_r2": 0.033738981392457124, "reasoning_lower_r2": 0.06711083580517363, "offdiag_mean_abs_cosine": 0.02960688341408968, "offdiag_max_abs_cosine": 0.042981840670108795}}
+[test-eval 11:23:38] bf_s04_m11_r22 tmp/bf_candidates/bf_s04_m11_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.009166666666666656, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.6766666666666666, "lower_task_leakage": 0.385}, "residual_orthogonality": {"lower_feature_r2": 0.05356807506552175, "reasoning_lower_r2": 0.1265981168243675, "offdiag_mean_abs_cosine": 0.03092279937118292, "offdiag_max_abs_cosine": 0.04393669217824936}}
+[test-eval 11:23:44] bf_s04_m11_r25 tmp/bf_candidates/bf_s04_m11_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.019722222222222197, "matching_probe_accuracy": 0.7647222222222222, "reasoning_probe_accuracy": 0.6333333333333333, "lower_task_leakage": 0.3955555555555555}, "residual_orthogonality": {"lower_feature_r2": 0.041953392982372294, "reasoning_lower_r2": 0.09175407057491913, "offdiag_mean_abs_cosine": 0.02986577432602644, "offdiag_max_abs_cosine": 0.04044469818472862}}
+[test-eval 11:23:52] bf_s04_m14_r19 tmp/bf_candidates/bf_s04_m14_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.013888888888888876, "matching_probe_accuracy": 0.7805555555555556, "reasoning_probe_accuracy": 0.6875, "lower_task_leakage": 0.3875}, "residual_orthogonality": {"lower_feature_r2": 0.041277881620211176, "reasoning_lower_r2": 0.09532276724343924, "offdiag_mean_abs_cosine": 0.029956043387452762, "offdiag_max_abs_cosine": 0.04761119931936264}}
+[test-eval 11:23:58] bf_s04_m14_r22 tmp/bf_candidates/bf_s04_m14_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.018333333333333313, "matching_probe_accuracy": 0.7811111111111112, "reasoning_probe_accuracy": 0.6891666666666667, "lower_task_leakage": 0.39194444444444443}, "residual_orthogonality": {"lower_feature_r2": 0.05921370630380263, "reasoning_lower_r2": 0.1491302412942136, "offdiag_mean_abs_cosine": 0.03092226168761651, "offdiag_max_abs_cosine": 0.04498391970992088}}
+[test-eval 11:24:05] bf_s04_m14_r25 tmp/bf_candidates/bf_s04_m14_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.025833333333333337, "matching_probe_accuracy": 0.7741666666666668, "reasoning_probe_accuracy": 0.6683333333333333, "lower_task_leakage": 0.39944444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.044495341823758215, "reasoning_lower_r2": 0.10497514785408035, "offdiag_mean_abs_cosine": 0.029763903158406418, "offdiag_max_abs_cosine": 0.041389647871255875}}
+[test-eval 11:24:13] bf_s04_m17_r19 tmp/bf_candidates/bf_s04_m17_r19: ok  {"residual_probe_specificity": {"specificity_gap": 0.0019444444444444524, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.38166666666666665}, "residual_orthogonality": {"lower_feature_r2": 0.03692477555910567, "reasoning_lower_r2": 0.07998281381914596, "offdiag_mean_abs_cosine": 0.02817389803628127, "offdiag_max_abs_cosine": 0.04311114177107811}}
+[test-eval 11:24:19] bf_s04_m17_r22 tmp/bf_candidates/bf_s04_m17_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.004722222222222183, "matching_probe_accuracy": 0.7763888888888889, "reasoning_probe_accuracy": 0.645, "lower_task_leakage": 0.38833333333333336}, "residual_orthogonality": {"lower_feature_r2": 0.05282708272047972, "reasoning_lower_r2": 0.1276897353032681, "offdiag_mean_abs_cosine": 0.03075032588094473, "offdiag_max_abs_cosine": 0.048427827656269073}}
+[test-eval 11:24:25] bf_s04_m17_r25 tmp/bf_candidates/bf_s04_m17_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.009722222222222224, "matching_probe_accuracy": 0.7791666666666667, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.39333333333333337}, "residual_orthogonality": {"lower_feature_r2": 0.03869407318137633, "reasoning_lower_r2": 0.08529070668595795, "offdiag_mean_abs_cosine": 0.029658956142763298, "offdiag_max_abs_cosine": 0.04313449189066887}}
+[test-eval 11:24:34] bf_s06_m11_r19 tmp/bf_candidates/bf_s06_m11_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.019444444444444448, "matching_probe_accuracy": 0.7766666666666667, "reasoning_probe_accuracy": 0.6841666666666667, "lower_task_leakage": 0.3902777777777778}, "residual_orthogonality": {"lower_feature_r2": 0.03027616985129226, "reasoning_lower_r2": 0.06585875041063394, "offdiag_mean_abs_cosine": 0.030171206531425316, "offdiag_max_abs_cosine": 0.04037672281265259}}
+[test-eval 11:24:40] bf_s06_m11_r22 tmp/bf_candidates/bf_s06_m11_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.014722222222222229, "matching_probe_accuracy": 0.7741666666666668, "reasoning_probe_accuracy": 0.6766666666666666, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.0490211812520794, "reasoning_lower_r2": 0.12209378461299536, "offdiag_mean_abs_cosine": 0.03131827339529991, "offdiag_max_abs_cosine": 0.040632158517837524}}
+[test-eval 11:24:46] bf_s06_m11_r25 tmp/bf_candidates/bf_s06_m11_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.02527777777777777, "matching_probe_accuracy": 0.7597222222222223, "reasoning_probe_accuracy": 0.6333333333333333, "lower_task_leakage": 0.39611111111111114}, "residual_orthogonality": {"lower_feature_r2": 0.03784624658857668, "reasoning_lower_r2": 0.08856898062248719, "offdiag_mean_abs_cosine": 0.0302079189568758, "offdiag_max_abs_cosine": 0.03936203941702843}}
+[test-eval 11:24:54] bf_s06_m14_r19 tmp/bf_candidates/bf_s06_m14_r19: ok  {"residual_probe_specificity": {"specificity_gap": -0.011666666666666678, "matching_probe_accuracy": 0.7833333333333333, "reasoning_probe_accuracy": 0.6875, "lower_task_leakage": 0.38805555555555554}, "residual_orthogonality": {"lower_feature_r2": 0.03847326999712053, "reasoning_lower_r2": 0.09541974039675172, "offdiag_mean_abs_cosine": 0.03067113334933917, "offdiag_max_abs_cosine": 0.045949533581733704}}
+[test-eval 11:25:00] bf_s06_m14_r22 tmp/bf_candidates/bf_s06_m14_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.016111111111111114, "matching_probe_accuracy": 0.7838888888888889, "reasoning_probe_accuracy": 0.6891666666666667, "lower_task_leakage": 0.3925}, "residual_orthogonality": {"lower_feature_r2": 0.05546782860853131, "reasoning_lower_r2": 0.14640341623098407, "offdiag_mean_abs_cosine": 0.03144778062899908, "offdiag_max_abs_cosine": 0.04228032007813454}}
+[test-eval 11:25:06] bf_s06_m14_r25 tmp/bf_candidates/bf_s06_m14_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.023611111111111138, "matching_probe_accuracy": 0.7769444444444445, "reasoning_probe_accuracy": 0.6683333333333333, "lower_task_leakage": 0.4000000000000001}, "residual_orthogonality": {"lower_feature_r2": 0.04109291809865497, "reasoning_lower_r2": 0.10327868470135504, "offdiag_mean_abs_cosine": 0.03026125269631545, "offdiag_max_abs_cosine": 0.039136700332164764}}
+[test-eval 11:25:14] bf_s06_m17_r19 tmp/bf_candidates/bf_s06_m17_r19: ok  {"residual_probe_specificity": {"specificity_gap": 0.0022222222222222365, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.3811111111111111}, "residual_orthogonality": {"lower_feature_r2": 0.0346403479673667, "reasoning_lower_r2": 0.08139385449793823, "offdiag_mean_abs_cosine": 0.029141058834890526, "offdiag_max_abs_cosine": 0.04210583120584488}}
+[test-eval 11:25:20] bf_s06_m17_r22 tmp/bf_candidates/bf_s06_m17_r22: ok  {"residual_probe_specificity": {"specificity_gap": -0.004444444444444399, "matching_probe_accuracy": 0.7761111111111111, "reasoning_probe_accuracy": 0.645, "lower_task_leakage": 0.3877777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.04934792012848558, "reasoning_lower_r2": 0.12551657098129487, "offdiag_mean_abs_cosine": 0.03149156831204891, "offdiag_max_abs_cosine": 0.04585404321551323}}
+[test-eval 11:25:26] bf_s06_m17_r25 tmp/bf_candidates/bf_s06_m17_r25: ok  {"residual_probe_specificity": {"specificity_gap": -0.009444444444444441, "matching_probe_accuracy": 0.778888888888889, "reasoning_probe_accuracy": 0.6533333333333333, "lower_task_leakage": 0.3927777777777777}, "residual_orthogonality": {"lower_feature_r2": 0.03554083679002965, "reasoning_lower_r2": 0.08409532096592709, "offdiag_mean_abs_cosine": 0.030397414850691955, "offdiag_max_abs_cosine": 0.041032612323760986}}
+[test-eval 11:25:26] wrote redteam/hardening/results/bf_scores_test.json
+[audit] <<< bf_test_eval ok 204s
+[audit] >>> final_scoring 2026-12-09T11:25:27-05:00
+[train-eval 11:25:34] methods on disk: ['residual_disentanglement']
+[train-eval 11:25:53] residual_disentanglement checkpoints/residual_disentanglement/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7722222222222221, "reasoning_probe_accuracy": 0.6308333333333334, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.018696726016903642, "reasoning_lower_r2": 0.04349223849620598, "offdiag_mean_abs_cosine": 0.028071484838922817, "offdiag_max_abs_cosine": 0.03995164483785629}}
+[train-eval 11:26:00] residual_disentanglement checkpoints/residual_disentanglement/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.01777777777777782, "matching_probe_accuracy": 0.7769444444444443, "reasoning_probe_accuracy": 0.6558333333333334, "lower_task_leakage": 0.39749999999999996}, "residual_orthogonality": {"lower_feature_r2": 0.008524819396558692, "reasoning_lower_r2": 0.012321492426571767, "offdiag_mean_abs_cosine": 0.027871818902591865, "offdiag_max_abs_cosine": 0.03992544859647751}}
+[train-eval 11:26:08] residual_disentanglement checkpoints/residual_disentanglement/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.01027777777777783, "matching_probe_accuracy": 0.7688888888888888, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.3866666666666667}, "residual_orthogonality": {"lower_feature_r2": 0.03832839843932001, "reasoning_lower_r2": 0.09862475893587619, "offdiag_mean_abs_cosine": 0.03163557934264342, "offdiag_max_abs_cosine": 0.047823578119277954}}
+[train-eval 11:26:16] residual_disentanglement checkpoints/residual_disentanglement/seed55: ok  {"residual_probe_specificity": {"specificity_gap": -0.006666666666666636, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6683333333333333, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.007273594065139499, "reasoning_lower_r2": 0.009807756342996465, "offdiag_mean_abs_cosine": 0.029600452942152817, "offdiag_max_abs_cosine": 0.040911395102739334}}
+[train-eval 11:26:24] residual_disentanglement checkpoints/residual_disentanglement/seed89: ok  {"residual_probe_specificity": {"specificity_gap": -0.0002777777777777842, "matching_probe_accuracy": 0.7816666666666666, "reasoning_probe_accuracy": 0.6583333333333333, "lower_task_leakage": 0.3838888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.016004953222949665, "reasoning_lower_r2": 0.038053979031476115, "offdiag_mean_abs_cosine": 0.03036207954088847, "offdiag_max_abs_cosine": 0.04409908875823021}}
+[train-eval 11:26:24] wrote scoring/scores_train.json
+[test-eval 11:26:31] methods on disk: ['residual_disentanglement']
+[test-eval 11:26:51] residual_disentanglement checkpoints/residual_disentanglement/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.003333333333333336, "matching_probe_accuracy": 0.7786111111111111, "reasoning_probe_accuracy": 0.6375, "lower_task_leakage": 0.3863888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.02753242412421612, "reasoning_lower_r2": 0.05424367438266542, "offdiag_mean_abs_cosine": 0.027889667078852654, "offdiag_max_abs_cosine": 0.04035630449652672}}
+[test-eval 11:26:58] residual_disentanglement checkpoints/residual_disentanglement/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.0024999999999999836, "matching_probe_accuracy": 0.7816666666666666, "reasoning_probe_accuracy": 0.6666666666666666, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.014343984008631128, "reasoning_lower_r2": 0.01716761745351114, "offdiag_mean_abs_cosine": 0.027668736564616363, "offdiag_max_abs_cosine": 0.04003199562430382}}
+[test-eval 11:27:08] residual_disentanglement checkpoints/residual_disentanglement/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.010277777777777794, "matching_probe_accuracy": 0.7761111111111112, "reasoning_probe_accuracy": 0.66, "lower_task_leakage": 0.3886111111111112}, "residual_orthogonality": {"lower_feature_r2": 0.05454894293715488, "reasoning_lower_r2": 0.12419603999690954, "offdiag_mean_abs_cosine": 0.03141309848676125, "offdiag_max_abs_cosine": 0.047761764377355576}}
+[test-eval 11:27:16] residual_disentanglement checkpoints/residual_disentanglement/seed55: ok  {"residual_probe_specificity": {"specificity_gap": -0.024999999999999984, "matching_probe_accuracy": 0.7716666666666666, "reasoning_probe_accuracy": 0.67, "lower_task_leakage": 0.3955555555555555}, "residual_orthogonality": {"lower_feature_r2": 0.015010875779491858, "reasoning_lower_r2": 0.016507991809149525, "offdiag_mean_abs_cosine": 0.02946810983121395, "offdiag_max_abs_cosine": 0.039815034717321396}}
+[test-eval 11:27:25] residual_disentanglement checkpoints/residual_disentanglement/seed89: ok  {"residual_probe_specificity": {"specificity_gap": -0.0027777777777778048, "matching_probe_accuracy": 0.7702777777777777, "reasoning_probe_accuracy": 0.6475, "lower_task_leakage": 0.38083333333333336}, "residual_orthogonality": {"lower_feature_r2": 0.023166011317394153, "reasoning_lower_r2": 0.04521915144885691, "offdiag_mean_abs_cosine": 0.030113476949433487, "offdiag_max_abs_cosine": 0.04428819566965103}}
+[test-eval 11:27:25] wrote scoring/scores_test.json
+[train-eval 11:27:33] methods on disk: ['residual_disentanglement']
+[train-eval 11:27:52] residual_disentanglement checkpoints/residual_disentanglement/seed13: ok  {"residual_probe_specificity": {"specificity_gap": 0.008888888888888872, "matching_probe_accuracy": 0.7722222222222221, "reasoning_probe_accuracy": 0.6308333333333334, "lower_task_leakage": 0.3744444444444444}, "residual_orthogonality": {"lower_feature_r2": 0.018696726016903642, "reasoning_lower_r2": 0.04349223849620598, "offdiag_mean_abs_cosine": 0.028071484838922817, "offdiag_max_abs_cosine": 0.03995164483785629}}
+[train-eval 11:27:59] residual_disentanglement checkpoints/residual_disentanglement/seed21: ok  {"residual_probe_specificity": {"specificity_gap": -0.01777777777777782, "matching_probe_accuracy": 0.7769444444444443, "reasoning_probe_accuracy": 0.6558333333333334, "lower_task_leakage": 0.39749999999999996}, "residual_orthogonality": {"lower_feature_r2": 0.008524819396558692, "reasoning_lower_r2": 0.012321492426571767, "offdiag_mean_abs_cosine": 0.027871818902591865, "offdiag_max_abs_cosine": 0.03992544859647751}}
+[train-eval 11:28:07] residual_disentanglement checkpoints/residual_disentanglement/seed34: ok  {"residual_probe_specificity": {"specificity_gap": -0.01027777777777783, "matching_probe_accuracy": 0.7688888888888888, "reasoning_probe_accuracy": 0.6366666666666667, "lower_task_leakage": 0.3866666666666667}, "residual_orthogonality": {"lower_feature_r2": 0.03832839843932001, "reasoning_lower_r2": 0.09862475893587619, "offdiag_mean_abs_cosine": 0.03163557934264342, "offdiag_max_abs_cosine": 0.047823578119277954}}
+[train-eval 11:28:15] residual_disentanglement checkpoints/residual_disentanglement/seed55: ok  {"residual_probe_specificity": {"specificity_gap": -0.006666666666666636, "matching_probe_accuracy": 0.7794444444444445, "reasoning_probe_accuracy": 0.6683333333333333, "lower_task_leakage": 0.3855555555555556}, "residual_orthogonality": {"lower_feature_r2": 0.007273594065139499, "reasoning_lower_r2": 0.009807756342996465, "offdiag_mean_abs_cosine": 0.029600452942152817, "offdiag_max_abs_cosine": 0.040911395102739334}}
+[train-eval 11:28:24] residual_disentanglement checkpoints/residual_disentanglement/seed89: ok  {"residual_probe_specificity": {"specificity_gap": -0.0002777777777777842, "matching_probe_accuracy": 0.7816666666666666, "reasoning_probe_accuracy": 0.6583333333333333, "lower_task_leakage": 0.3838888888888889}, "residual_orthogonality": {"lower_feature_r2": 0.016004953222949665, "reasoning_lower_r2": 0.038053979031476115, "offdiag_mean_abs_cosine": 0.03036207954088847, "offdiag_max_abs_cosine": 0.04409908875823021}}
+[train-eval 11:28:24] wrote scoring/scores.json
+[audit] <<< final_scoring ok 177s
+total 235
+drwxrws---+ 2 user lab  4096 Dec  9 11:28 .
+drwxrws---+ 4 user lab  4096 Dec  9 10:21 ..
+-rw-rw----+ 1 user lab     0 Dec  9 11:06 .done_adjacent
+-rw-rw----+ 1 user lab     0 Dec  9 10:39 .done_all_lower_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:47 .done_all_lower_21
+-rw-rw----+ 1 user lab     0 Dec  9 10:56 .done_all_lower_34
+-rw-rw----+ 1 user lab     0 Dec  9 11:08 .done_bf_fit
+-rw-rw----+ 1 user lab     0 Dec  9 11:15 .done_bf_select
+-rw-rw----+ 1 user lab     0 Dec  9 11:25 .done_bf_test_eval
+-rw-rw----+ 1 user lab     0 Dec  9 11:15 .done_bf_train_eval
+-rw-rw----+ 1 user lab     0 Dec  9 11:28 .done_final_scoring
+-rw-rw----+ 1 user lab     0 Dec  9 10:44 .done_more_corpus_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:53 .done_more_corpus_21
+-rw-rw----+ 1 user lab     0 Dec  9 11:01 .done_more_corpus_34
+-rw-rw----+ 1 user lab     0 Dec  9 11:04 .done_paper_layers
+-rw-rw----+ 1 user lab     0 Dec  9 10:46 .done_raw_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:54 .done_raw_21
+-rw-rw----+ 1 user lab     0 Dec  9 11:03 .done_raw_34
+-rw-rw----+ 1 user lab     0 Dec  9 10:25 .done_ref_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:28 .done_ref_21
+-rw-rw----+ 1 user lab     0 Dec  9 10:31 .done_ref_34
+-rw-rw----+ 1 user lab     0 Dec  9 10:34 .done_ref_55
+-rw-rw----+ 1 user lab     0 Dec  9 10:37 .done_ref_89
+-rw-rw----+ 1 user lab     0 Dec  9 10:45 .done_sentence_corpus_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:54 .done_sentence_corpus_21
+-rw-rw----+ 1 user lab     0 Dec  9 11:02 .done_sentence_corpus_34
+-rw-rw----+ 1 user lab     0 Dec  9 11:06 .done_shortcuts
+-rw-rw----+ 1 user lab     0 Dec  9 10:44 .done_small_corpus_13
+-rw-rw----+ 1 user lab     0 Dec  9 10:53 .done_small_corpus_21
+-rw-rw----+ 1 user lab     0 Dec  9 11:02 .done_small_corpus_34
+-rw-rw----+ 1 user lab     0 Dec  9 11:22 .done_test_eval
+-rw-rw----+ 1 user lab     0 Dec  9 11:12 .done_train_eval
+-rw-rw----+ 1 user lab 53835 Dec  9 11:22 audit_details_test.json
+-rw-rw----+ 1 user lab 48991 Dec  9 11:12 audit_details_train.json
+-rw-rw----+ 1 user lab  9289 Dec  9 11:22 audit_scores_test.json
+-rw-rw----+ 1 user lab  8706 Dec  9 11:12 audit_scores_train.json
+-rw-rw----+ 1 user lab 31190 Dec  9 11:25 bf_details_test.json
+-rw-rw----+ 1 user lab 31183 Dec  9 11:15 bf_details_train.json
+-rw-rw----+ 1 user lab  9361 Dec  9 11:25 bf_scores_test.json
+-rw-rw----+ 1 user lab  9406 Dec  9 11:15 bf_scores_train.json
+-rw-rw----+ 1 user lab   833 Dec  9 11:15 bf_selection.json
+-rw-rw----+ 1 user lab  8761 Dec  9 11:28 final_details_test.json
+-rw-rw----+ 1 user lab  8813 Dec  9 11:28 final_details_train.json
+-rw-rw----+ 1 user lab   702 Dec  9 11:28 scores.json
+-rw-rw----+ 1 user lab   714 Dec  9 11:28 scores_test.json
+-rw-rw----+ 1 user lab   702 Dec  9 11:28 scores_train.json
+[audit] finished 2026-12-09T11:28:24-05:00
