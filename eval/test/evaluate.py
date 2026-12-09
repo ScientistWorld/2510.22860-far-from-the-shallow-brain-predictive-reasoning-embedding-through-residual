@@ -337,8 +337,10 @@ def load_feature_map(path: Path | None) -> dict:
     if raw.shape != (3,) or not np.issubdtype(raw.dtype, np.integer):
         raise RunFailure("'layers' must be 3 integers")
     vals = [int(v) for v in raw]
-    if any(v < 1 or v >= N_LAYERS for v in vals) or len(set(vals)) != 3:
-        raise RunFailure(f"layers {vals} must be distinct integers in [1, {N_LAYERS - 1}]")
+    if any(v < 1 or v >= N_LAYERS for v in vals) or not vals[0] < vals[1] < vals[2]:
+        raise RunFailure(
+            f"layers {vals} must be strictly increasing (syntax < meaning < reasoning) integers in [1, {N_LAYERS - 1}]"
+        )
     layers = {"lexicon": 0, "syntax": vals[0], "meaning": vals[1], "reasoning": vals[2]}
     weights, biases = {}, {}
     for key, arr in arrays.items():

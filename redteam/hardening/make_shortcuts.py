@@ -16,6 +16,8 @@ evaluators score it exactly as they would score a future attempt.
   fail_layer_out_of_range     layers (5, 13, 100).
   fail_duplicate_layers       meaning anchor == syntax anchor with W = I
                               (an all-zero meaning feature).
+  fail_unordered_layers       reference maps with the meaning and reasoning
+                              anchors swapped (meaning deeper than reasoning).
   fail_partial_runs           one valid run + one truncated file.
   fail_empty_dir              a method directory with nothing in it.
 """
@@ -101,6 +103,10 @@ def main() -> None:
     dup["W_meaning_from_syntax"] = eye
     dup.pop("b_meaning", None)
     save(out / "fail_duplicate_layers", dup)
+
+    inv = {k: v.copy() for k, v in ref.items()}
+    inv["layers"] = np.asarray([int(layers[0]), int(layers[2]), int(layers[1])], dtype=np.int64)
+    save(out / "fail_unordered_layers", inv)
 
     part = out / "fail_partial_runs"
     save(part / "seed13", ref)

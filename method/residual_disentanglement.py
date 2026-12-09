@@ -210,15 +210,19 @@ def saturation_layer(curve: list[float], epsilon: float, min_layer: int = 1) -> 
 
 
 def select_layers(curves: dict[str, list[float]], epsilon: float, n_layers: int) -> dict[str, int]:
+    """Saturation layer of each feature, searched above the previous feature's anchor.
+
+    The paper's hierarchy (lexicon < syntax < meaning < reasoning) is a premise of
+    the residual chain E_r = H_r - g(H_m) etc., so each anchor is the saturation
+    layer of its probe curve restricted to layers deeper than the shallower anchor.
+    """
     layers = {"lexicon": 0}
-    used = {0}
-    for task in TASKS:
-        layer = saturation_layer(curves[task], epsilon)
-        # Anchors must be distinct; on an exact tie move to the next free layer.
-        while layer in used and layer < n_layers - 1:
-            layer += 1
+    prev = 0
+    for i, task in enumerate(TASKS):
+        highest = n_layers - 1 - (len(TASKS) - 1 - i)  # leave room for deeper features
+        layer = min(saturation_layer(curves[task], epsilon, min_layer=prev + 1), highest)
         layers[task] = layer
-        used.add(layer)
+        prev = layer
     return layers
 
 
